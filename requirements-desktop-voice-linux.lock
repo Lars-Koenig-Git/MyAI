@@ -1,0 +1,4 @@
+# Linux x86-64 Piper in the installed desktop virtual environment.
+# onnxruntime and its dependencies come from requirements-demo.lock.
+pathvalidate==3.3.1 --hash=sha256:5263baab691f8e1af96092fa5137ee17df5bdfbd6cff1fcac4d6ef4bc2e1735f
+piper-tts==1.8.0 --hash=sha256:25b4d3f31ff70c8fa7151908e00aaa5650cbdf16bca8fcf21299f3941b89a7d3

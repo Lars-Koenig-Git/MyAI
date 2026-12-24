@@ -1,0 +1,44 @@
+[
+ {
+  "name": "bold, italic and a list",
+  "markdown": "Hallo **Anna**,\n\nhier *kurz* die Punkte:\n\n- Termin am ~~Montag~~ Dienstag\n- Raum `B 12`\n\nViele Grüße",
+  "html": "<p>Hallo <strong>Anna</strong>,</p><p>hier <em>kurz</em> die Punkte:</p><ul><li>Termin am <s>Montag</s> Dienstag</li><li>Raum <code>B 12</code></li></ul><p>Viele Grüße</p>",
+  "text": "Hallo Anna,\n\nhier kurz die Punkte:\n\n- Termin am Montag Dienstag\n- Raum B 12\n\nViele Grüße"
+ },
+ {
+  "name": "numbered list from three, nested list, heading, quote",
+  "markdown": "## Plan\n\n3. erstens\n4. zweitens\n   - darunter\n\n> Zitat\n\n---\n\nEnde",
+  "html": "<h2>Plan</h2><ol start=\"3\"><li>erstens</li><li>zweitens<ul><li>darunter</li></ul></li></ol><blockquote><p>Zitat</p></blockquote><hr><p>Ende</p>",
+  "text": "Plan\n\n3. erstens\n4. zweitens\n   - darunter\n\n> Zitat\n\n---\n\nEnde"
+ },
+ {
+  "name": "links: web and mail only",
+  "markdown": "Siehe [Seite](https://example.org/?a=1&b=2), <mailto:anna@example.org>, [lokal](/api/x) und [böse](javascript:alert(1)).",
+  "html": "<p>Siehe <a href=\"https://example.org/?a=1&amp;b=2\">Seite</a>, <a href=\"mailto:anna@example.org\">mailto:anna@example.org</a>, lokal und böse.</p>",
+  "text": "Siehe Seite <https://example.org/?a=1&b=2>, mailto:anna@example.org, lokal und böse."
+ },
+ {
+  "name": "special characters stay text",
+  "markdown": "<b>kein Fett</b> & \"Anführung\" it's 1 < 2\nzweite Zeile",
+  "html": "<p>&lt;b&gt;kein Fett&lt;/b&gt; &amp; &quot;Anführung&quot; it&#39;s 1 &lt; 2<br>zweite Zeile</p>",
+  "text": "<b>kein Fett</b> & \"Anführung\" it's 1 < 2\nzweite Zeile"
+ },
+ {
+  "name": "pictures, code and tables",
+  "markdown": "![Logo](/api/upload/logo.png)\n\n```\nif (a < b) {}\n```\n\n| Name | Wert |\n|---|---|\n| A | 1 |",
+  "html": "<p>Logo</p><pre>if (a &lt; b) {}</pre><table><tr><th>Name</th><th>Wert</th></tr><tr><td>A</td><td>1</td></tr></table>",
+  "text": "Logo\n\nif (a < b) {}\n\nName | Wert\nA | 1"
+ },
+ {
+  "name": "to-do list keeps its boxes, a link inside a link stays one link",
+  "markdown": "- [x] erledigt\n- [ ] offen\n\n[https://bank.example](https://evil.example)",
+  "html": "<ul><li>☑ erledigt</li><li>☐ offen</li></ul><p><a href=\"https://evil.example\">https://bank.example</a></p>",
+  "text": "- ☑ erledigt\n- ☐ offen\n\nhttps://bank.example <https://evil.example>"
+ },
+ {
+  "name": "control characters go, Windows line ends become line ends",
+  "markdown": "a\u0000b\r\nc\u0007",
+  "html": "<p>ab<br>c</p>",
+  "text": "ab\nc"
+ }
+]

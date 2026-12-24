@@ -1,0 +1,135 @@
+/* Foto-Zusätze (myaiPhotoExtras.js): Ereignisse, Text und Beschreibung beim Foto, Zusatzfunktionen.
+ * Beim ersten Gebrauch geladen. Schrift, Ecken, Schatten und Farben kommen aus tokens.css. */
+
+.photo-extras,
+.photo-extras-dialog { font-family: var(--font-ui); color: var(--myai-ink); }
+.photo-extras { display: flex; flex-direction: column; gap: 12px; padding: 4px 2px 12px; }
+.photo-extras [hidden] { display: none !important; }
+
+.photo-extras-button {
+  appearance: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+  color: var(--myai-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.photo-extras-button:hover:not(:disabled) { background: var(--myai-hover); }
+.photo-extras-button:disabled { opacity: .5; cursor: default; }
+.photo-extras-danger { border-color: var(--red); }
+.photo-extras-more { align-self: center; }
+.photo-extras :focus-visible,
+.photo-extras-dialog :focus-visible { outline: 2px solid var(--myai-violet); outline-offset: 2px; }
+.photo-extras-note { margin: 0; color: var(--myai-muted); line-height: 1.5; }
+
+.photo-extras-events { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px 10px; }
+.photo-extras-card {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.photo-extras-cover { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-m); background: var(--myai-hover); }
+.photo-extras-cover img,
+.photo-extras-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo-extras-title { font-weight: 600; overflow-wrap: anywhere; }
+.photo-extras-count { color: var(--myai-muted); font-size: 13px; }
+
+.photo-extras-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.photo-extras-head h3 { margin: 0; font-size: 17px; overflow-wrap: anywhere; }
+.photo-extras-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+.photo-extras-photo { appearance: none; aspect-ratio: 1; width: 100%; height: auto; min-width: 0; padding: 0; overflow: hidden; border: 0; border-radius: var(--radius-s); background: var(--myai-hover); cursor: pointer; }
+
+.photo-extras-words .photo-extras-text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 30vh; overflow: auto; }
+.photo-extras-words .photo-extras-button { margin-top: 6px; }
+
+/* Dieselben zwei Abschnitte unter dem großen Foto im Reiter „Suchen“ (photoSearch.js). */
+.photo-view-text { padding: 8px 12px 0; border-top: 1px solid var(--myai-line); }
+.photo-view-text:empty,
+.photo-view-text[hidden] { display: none; }
+/* Mit Text wird das Fenster länger: die Meldung unten („liegt in deinem Download-Ordner“) bleibt sichtbar. */
+.photo-view footer { position: sticky; bottom: 0; z-index: 2; background: var(--myai-surface); }
+
+.photo-extras-dialog {
+  box-sizing: border-box;
+  width: min(560px, 96vw);
+  max-height: 90dvh;
+  padding: 12px 14px;
+  overflow: auto;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-l);
+  background: var(--myai-surface);
+  font-size: 14px;
+  box-shadow: var(--shadow-l);
+}
+.photo-extras-dialog::backdrop { background: color-mix(in srgb, var(--myai-canvas) 72%, transparent); }
+.photo-extras-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.photo-extras-dialog h3 { margin: 0; font-size: 16px; }
+.photo-extras-viewer { width: min(900px, 96vw); }
+.photo-extras-viewer > img { display: block; max-width: 100%; max-height: 60dvh; margin: 0 auto; }
+.photo-extras-viewer-words { margin-top: 10px; }
+
+.photo-extras-body { display: flex; flex-direction: column; gap: 18px; }
+.photo-extras-feature { display: flex; flex-direction: column; gap: 6px; }
+.photo-extras-feature-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; }
+.photo-extras-feature h4 { margin: 0; font-size: 14px; }
+.photo-extras-state { color: var(--myai-muted); }
+.photo-extras-feature summary { min-height: 44px; line-height: 44px; cursor: pointer; color: var(--myai-muted); }
+.photo-extras-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.photo-extras-toggle input { width: 20px; height: 20px; }
+.photo-extras-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.photo-extras-confirm p { flex: 1 1 100%; margin: 0; }
+.photo-extras-people { margin: 0; padding: 0; list-style: none; }
+.photo-extras-person { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 0; }
+.photo-extras-name { flex: 1 1 120px; border-color: transparent; background: transparent; padding: 0; text-align: left; overflow-wrap: anywhere; }
+.photo-extras-name::after { content: ' ›'; color: var(--myai-muted); }
+.photo-extras-dialog [hidden] { display: none !important; }
+.photo-extras-form { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 8px; }
+.photo-extras-form input,
+.photo-extras-form select {
+  flex: 1 1 160px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+  color: var(--myai-ink);
+  font: inherit;
+}
+.photo-extras-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 0; min-height: 1.4em; color: var(--myai-muted); }
+
+/* Gesichter zuordnen */
+.photo-extras-assign:empty { display: none; }
+.photo-extras-assign { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.photo-extras-group { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; }
+.photo-extras-faces { display: flex; flex-wrap: wrap; gap: 6px; }
+.photo-extras-face { position: relative; width: 72px; height: 72px; overflow: hidden; border-radius: var(--radius-m); background: var(--myai-hover); }
+.photo-extras-face img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+/* Die allgemeinen Aufklapp-Kästen der App gelten hier nicht: „Details“ ist nur eine Zeile. */
+.photo-extras-dialog details,
+.photo-extras-dialog details[open] { margin: 0; padding: 0; border: 0; background: transparent; }
+.photo-extras-dialog details summary { margin: 0; padding: 0; border: 0; background: transparent; }
+
+#gallery-modal #gallery-extras-btn { min-height: 44px; padding: 0 11px; font-size: 12px; }
+#gallery-modal #gallery-more-btn { display: none; min-width: 44px; min-height: 44px; margin-left: auto; align-items: center; justify-content: center; font-size: 18px; }
+/* Vier Reiter passen auch auf das Handy. */
+@media (max-width: 600px) {
+  #gallery-modal .gallery-tabs .gallery-tab { flex: 1 1 auto; min-width: 0; min-height: 44px; padding-left: 4px; padding-right: 4px; }
+  /* Am Handy steht der Name in einer eigenen Zeile über Anzahl und Knöpfen. */
+  .photo-extras-name { flex-basis: 100%; }
+}

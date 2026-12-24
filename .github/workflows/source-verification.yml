@@ -1,0 +1,52 @@
+name: Source verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python: '3.13'
+            lock: requirements-demo.lock
+          - os: windows-2025
+            python: '3.14'
+            lock: requirements-windows.lock
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install pinned dependencies
+        run: >-
+          python -m pip --isolated install --disable-pip-version-check
+          --no-cache-dir --no-compile --only-binary=:all: --require-hashes
+          --index-url https://pypi.org/simple
+          -r "${{ matrix.lock }}" -r requirements-brain-db.lock
+
+      - name: Set up Node.js
+        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Run Python and JavaScript tests in the exported source
+        run: python tools/check_source.py

@@ -1,0 +1,34 @@
+# Format und Lint für make check.
+line-length = 120
+target-version = "py313"
+extend-exclude = ["runtime-data", "runtime-assets", "dist", ".work"]
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
+
+[lint.per-file-ignores]
+# SQLAlchemy-Filter wie `Spalte == True` oder `Spalte != None` bauen SQL; `is` würde sie verändern.
+"myai/base/**" = ["E711", "E712"]
+"myai/engine/**" = ["E711", "E712"]
+"myai/api/**" = ["E711", "E712"]
+"myai/services/**" = ["E711", "E712"]
+# Diese Dateien setzen Pfade, Umgebung oder Fallbacks vor ihren Importen.
+"myai/app/application.py" = ["E402", "E711", "E712"]
+"myai/base/auth.py" = ["E402"]
+"myai/base/database.py" = ["E402"]
+"myai/api/calendar_routes.py" = ["E402"]
+"myai/api/contacts/contacts_routes.py" = ["E402"]
+"myai/api/document_helpers.py" = ["E402"]
+"myai/api/document_routes.py" = ["E402"]
+"myai/api/gallery/gallery_helpers.py" = ["E402"]
+"myai/engine/agent_tools/__init__.py" = ["E402"]
+"myai/engine/ai_interaction.py" = ["E402"]
+"myai/engine/upload_handler.py" = ["E402"]
+# pytest-Fixtures werden importiert und als Parameter benutzt; Tests setzen sys.path vor Importen.
+"tests/**" = ["F401", "F811", "E402", "E731"]
+"tools/**" = ["E402", "E731"]
+# Eigenständiger Worker: setzt sys.path und Plattformpfade vor seinen Importen.
+"myai/app/piper_worker.py" = ["E402"]
+
+[format]
+quote-style = "preserve"

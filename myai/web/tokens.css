@@ -1,0 +1,191 @@
+/* MyAI Grundwerte: der EINE Ort für Schrift, Ecken, Schatten und Farben.
+ *
+ * Alle anderen Stylesheets nutzen nur diese Variablen; feste Zahlen gehören nicht in Regeln.
+ * theme.js ändert die Werte zur Laufzeit (Farbschema, Schriftwahl, Eckenstil, Abstände).
+ *
+ * Schrift   --font-ui      Bedienung (Menüs, Knöpfe, Beschriftungen)
+ *           --font-family  Text (Chat, Dokumente), wie --font-ui; die Schriftwahl (Klassen font-…) ersetzt beide
+ *           --font-mono    nur Code und feste Breite
+ *           --font-paper   Schrift auf einer PDF-Seite; --font-signature  getippte Unterschrift
+ * Ecken     --radius-s/m/l/xl   Stufen (4/8/12/20 px, werden mit --radius-scale skaliert)
+ *           --radius-full  Kapseln (Knöpfe, Etiketten); --radius-circle  echte Kreise
+ * Schatten  --shadow-s/m/l
+ * Farben    --bg, --fg, --panel, --border, --red (Kern), --myai-* (Studio), --hl-* (Code), --color-*,
+ *           --paper, --paper-ink, --signature-ink (PDF-Seiten)
+ */
+
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  src: url('/static/fonts/NotoSansDevanagari-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+A8E0-A8FF, U+1CD0-1CFF;
+}
+@font-face { font-family: 'Inter'; font-weight: 400; font-style: normal; font-display: swap; src: url('/static/fonts/Inter-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; font-style: normal; font-display: swap; src: url('/static/fonts/Inter-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 600; font-style: normal; font-display: swap; src: url('/static/fonts/Inter-SemiBold.woff2') format('woff2'); }
+/* Schriften (mitgeliefert, keine Verbindung ins Netz nötig) */
+@font-face { font-family: 'Fira Code'; font-weight: 300; font-style: normal; font-display: swap; src: url('/static/fonts/FiraCode-Light.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Code'; font-weight: 400; font-style: normal; font-display: swap; src: url('/static/fonts/FiraCode-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Code'; font-weight: 600; font-style: normal; font-display: swap; src: url('/static/fonts/FiraCode-SemiBold.woff2') format('woff2'); }
+
+/* Self-hosted OpenDyslexic — dyslexia-friendly accessibility font option (SIL OFL 1.1) */
+@font-face { font-family: 'OpenDyslexic'; font-weight: 400; font-style: normal; font-display: swap; src: url('/static/fonts/OpenDyslexic-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'OpenDyslexic'; font-weight: 700; font-style: normal; font-display: swap; src: url('/static/fonts/OpenDyslexic-Bold.woff2') format('woff2'); }
+
+/* Caveat: Handschrift für eine getippte Unterschrift im PDF (SIL OFL 1.1); wird erst geladen, wenn sie gebraucht wird */
+@font-face { font-family: 'Caveat'; font-weight: 400; font-style: normal; font-display: swap; src: url('/static/fonts/Caveat-Regular.woff2') format('woff2'); }
+
+:root {
+  /* Schrift */
+  --font-ui: Inter, 'Noto Sans Devanagari', ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family: var(--font-ui);
+  --font-mono: 'Fira Code', 'Noto Sans Devanagari', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-signature: 'Caveat', cursive;
+  /* Schrift auf einer PDF-Seite: wie die Schrift, die MyAI ins PDF schreibt (Helvetica) */
+  --font-paper: Helvetica, Arial, 'Liberation Sans', sans-serif;
+
+  /* Ecken: Stufen mal Eckenstil (eckig 0, normal 1, rund 1.5) */
+  --radius-scale: 1;
+  --radius-s: calc(4px * var(--radius-scale));
+  --radius-m: calc(8px * var(--radius-scale));
+  --radius-l: calc(12px * var(--radius-scale));
+  --radius-xl: calc(20px * var(--radius-scale));
+  --radius-full: 999px;
+  --radius-circle: 50%;
+
+  /* Schatten */
+  --shadow-s: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-m: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-l: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Schriftwahl, gewählt im Theme-Editor (theme.js setzt die Klasse font-… an <html>; "Standard" ist :root oben) */
+:root.font-sans { --font-ui: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Devanagari', sans-serif; --font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Devanagari', sans-serif; }
+:root.font-serif { --font-ui: Georgia, 'Times New Roman', 'Noto Sans Devanagari', serif; --font-family: Georgia, 'Times New Roman', 'Noto Sans Devanagari', serif; }
+:root.font-opendyslexic { --font-ui: 'OpenDyslexic', 'Noto Sans Devanagari', sans-serif; --font-family: 'OpenDyslexic', 'Noto Sans Devanagari', sans-serif; }
+:root.font-typewriter { --font-ui: 'Fira Code', 'Noto Sans Devanagari', monospace; --font-family: 'Fira Code', 'Noto Sans Devanagari', monospace; }
+
+/* Eckenstil, gewählt im Theme-Editor */
+:root.corners-square { --radius-scale: 0; --radius-full: 0px; }
+:root.corners-round { --radius-scale: 1.5; }
+
+/* ── Farben (Kern, Code, Meldungen) ──
+ * theme.js überschreibt --bg, --fg, --panel, --border, --red und --hl-* je nach Farbschema. */
+
+:root {
+  /* Kern */
+  --bg: #282c34;
+  --fg: #9cdef2;
+  --panel: #111;
+  --border: #355a66;
+  --red: #e06c75;
+  --green: #50fa7b;
+  --warn: #f0ad4e;
+
+  /* Code-Farben */
+  --hl-bg: #1e2228;
+  --hl-fg: #9cdef2;
+  --hl-keyword: #c678dd;
+  --hl-string: #e5c07b;
+  --hl-comment: #828997;
+  --hl-function: #61afef;
+  --hl-number: #d19a66;
+  --hl-builtin: #56b6c2;
+  --hl-variable: #abb2bf;
+  --hl-params: #a8c0d4;
+
+  /* Meldungen */
+  --color-error: #ff4444;
+  --color-success: #4caf50;
+  --color-warning: #f0ad4e;
+  --color-danger: #c0392b;
+  --color-muted: #888;
+  --color-muted-alt: #6b7280;
+  --color-accent: #00aaff;
+  --color-save-green: var(--color-success);
+  --muted: var(--myai-muted);
+  --color-link-hover: #66c7ff;
+  --color-subheader: #6b8a94;
+  /* Papier: eine PDF-Seite ist in jedem Farbschema weiß mit dunkler Schrift; Unterschriften sind tintenblau */
+  --paper: #fff;
+  --paper-ink: #111;
+  --signature-ink: #14267a;
+  --select-bg: var(--bg);
+  --select-fg: var(--fg);
+  --select-option-bg: color-mix(in srgb, var(--panel) 74%, var(--bg));
+  --select-option-fg: var(--fg);
+  --select-option-active-bg: color-mix(in srgb, var(--accent, var(--red)) 24%, var(--panel));
+}
+
+:root.light {
+  --bg: #f5f5f5;
+  --fg: #2b2b2b;
+  --panel: #fff;
+  --border: #bbb;
+  --hl-bg: #f9f9f9;
+  --hl-fg: #2b2b2b;
+  --hl-keyword: #7928a1;
+  --hl-string: #986801;
+  --hl-comment: #6a737d;
+  --hl-function: #005cc5;
+  --hl-number: #986801;
+  --hl-builtin: #0070a0;
+  --hl-variable: #383a42;
+  --hl-params: #4a4f5c;
+  --select-bg: #eaeaea;
+  --select-fg: var(--fg);
+  --select-option-bg: var(--panel);
+  --select-option-fg: var(--fg);
+  --select-option-active-bg: color-mix(in srgb, var(--red) 16%, var(--panel));
+}
+
+html.myai-profile {
+  /* Studio Dunkel (Standard). theme.js überschreibt diese Werte je nach gewähltem Farbschema. */
+  --myai-surface: #0f1c2b;
+  --myai-surface-raised: #08111c;
+  --myai-surface-inset: #0f1c2b;
+  --myai-canvas: #0f1c2b;
+  --myai-line: #1f3346;
+  --myai-ink: #eaf3fa;
+  --myai-muted: #a8bed2;
+  --myai-muted-strong: #d3e3f0;
+  --myai-hover: #16273a;
+  --myai-magenta: #34a8c9;
+  --myai-violet: #5fcbe8;
+  --myai-amber: #e0a862;
+  /* Gehirn: „Über dich“ und „Das Modell“ */
+  --myai-you: #4fc0e2;
+  --myai-model: #b99cf2;
+  --myai-success: #6cc78c;
+  --myai-danger: #e4737c;
+  --myai-radius-lg: calc(var(--radius-xl) * 1.4);
+  --myai-radius-md: var(--radius-xl);
+  --myai-pill: var(--radius-full);
+
+  --bg: var(--myai-surface);
+  --panel: var(--myai-surface-raised);
+  --border: var(--myai-line);
+  --fg: var(--myai-ink);
+  --red: var(--myai-magenta);
+  --green: var(--myai-success);
+  --warn: var(--myai-amber);
+  color-scheme: dark;
+}
+
+/* Flächen nebeneinander (Chat, Kalender, Mail …): jede Fläche ist eine Karte, dazwischen scheint der dunklere Hintergrund. */
+html.myai-profile {
+  --myai-gap-size: 8px;
+  --myai-strip-size: 42px;
+  --myai-tile: color-mix(in srgb, var(--myai-surface) 50%, var(--myai-surface-raised));
+  --myai-card: var(--myai-surface);
+  --myai-gap: color-mix(in srgb, var(--myai-surface) 56%, #000);
+  /* Zarter heller Rand, damit die Kartengrenze auch bei wenig Kontrast sichtbar bleibt (minimal heller). */
+  --myai-card-edge: rgba(255, 255, 255, 0.12);
+}
+html.myai-profile[data-myai-studio-theme="light"] {
+  --myai-gap: color-mix(in srgb, var(--myai-surface) 84%, #000);
+  --myai-card-edge: rgba(0, 0, 0, 0.12);
+  --myai-you: #0b6a8a;
+  --myai-model: #5b3fa8;
+}

@@ -1,0 +1,44 @@
+{
+  "format": "myai-photo-search-runtime-v1",
+  "model": "google/siglip2-base-patch16-224",
+  "variant": "fp16",
+  "dimension": 768,
+  "source": {
+    "repo": "onnx-community/siglip2-base-patch16-224-ONNX",
+    "revision": "ba1f3b0843f24bc5417d38e19c37b287d719b2f4",
+    "license": "apache-2.0",
+    "license_source": "https://huggingface.co/google/siglip2-base-patch16-224",
+    "variant": "image and text encoder, 16-bit weights (fp16); chosen with tools/photo_eval (Stufe 1, 7.12.2026)"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/resolve/ba1f3b0843f24bc5417d38e19c37b287d719b2f4/README.md",
+      "bytes": 555,
+      "sha256": "399820e83f2cb2fbca17a6bc76949aacf9ee1caf99e55e6f7f744b24cd23764a"
+    },
+    {
+      "path": "tokenizer.json",
+      "role": "tokenizer",
+      "url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/resolve/ba1f3b0843f24bc5417d38e19c37b287d719b2f4/tokenizer.json",
+      "bytes": 34363039,
+      "sha256": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322"
+    },
+    {
+      "path": "vision_model_fp16.onnx",
+      "role": "vision",
+      "source": "onnx/vision_model_fp16.onnx",
+      "url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/resolve/ba1f3b0843f24bc5417d38e19c37b287d719b2f4/onnx/vision_model_fp16.onnx",
+      "bytes": 186039516,
+      "sha256": "a1959f7bd3993a607e48839f6d01e25b876fe76afda301b028b78eef68aabd95"
+    },
+    {
+      "path": "text_model_fp16.onnx",
+      "role": "text",
+      "source": "onnx/text_model_fp16.onnx",
+      "url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/resolve/ba1f3b0843f24bc5417d38e19c37b287d719b2f4/onnx/text_model_fp16.onnx",
+      "bytes": 564862230,
+      "sha256": "711da56ada0a4aa11c7dd3320df741081a3cae4f0ae1b5e5c6d5b294738d0eb0"
+    }
+  ]
+}

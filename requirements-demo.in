@@ -1,0 +1,38 @@
+# Existing Odysseus application, without optional vector servers or agent cores.
+# These are restored application dependencies, not a new agent framework.
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+httpx
+httpcore>=1.0,<2.0
+pydantic>=2.13.4
+pydantic-settings>=2.14.1
+SQLAlchemy>=2,<2.1
+pypdf
+beautifulsoup4
+charset-normalizer
+numpy
+youtube-transcript-api
+markdown
+nh3
+icalendar
+defusedxml
+python-dateutil
+# 14c: Excel files for „Herunterladen“ (pure Python, no dependency).
+XlsxWriter
+caldav
+cryptography
+bcrypt
+mcp
+pyotp
+qrcode[pil]
+# U7: SPAKE2 for signing in on a new device with the account password (pure Python).
+spake2
+pytest
+pytest-asyncio
+httpx2
+
+# Local memory search runs the EmbeddingGemma 2 encoder directly (myai/memory_recall.py).
+onnxruntime
+tokenizers

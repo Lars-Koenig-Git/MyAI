@@ -1,0 +1,26 @@
+{
+  "project": "ggml-org/whisper.cpp",
+  "commit": "f92e1e4d1056700c39d4e86c1140f0a088fe1ab6",
+  "source": "https://github.com/ggml-org/whisper.cpp/archive/f92e1e4d1056700c39d4e86c1140f0a088fe1ab6.tar.gz",
+  "source_sha256": "bd4d9a164a0aa0e7ba8122f46ae582372312fc83967dc23a6942f0fb82f0989d",
+  "license": "MIT",
+  "recipe": "tools/build_desktop_whisper_linux.sh",
+  "build": {
+    "system": "Ubuntu 24.04 x86-64",
+    "gcc": "13.3.0",
+    "cmake": "3.31.10",
+    "cmake_wheel_sha256": "2f766bb46367e5e0559fa33184653754bce044583a06014dcaebf8e6dff8a1f1"
+  },
+  "binary": {
+    "bytes": 2659768,
+    "sha256": "e56ec2537f50b90707b6fcfbcfc820c11ff245cda8cdbc4eb6c1cd9e19fd3e4c",
+    "glibc": "2.38",
+    "glibcxx": "3.4.32"
+  },
+  "avx2_binary": {
+    "bytes": 2979256,
+    "sha256": "00ce44016878e184e6a33a25412ee2c05f08bc2a461c07eed289b9f710685b84",
+    "glibc": "2.38",
+    "glibcxx": "3.4.32"
+  }
+}

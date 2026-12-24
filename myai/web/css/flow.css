@@ -1,0 +1,271 @@
+/* Abläufe (myaiFlowEditor.js): die Liste der Abläufe und der Editor für Auslöser, Schritte, Filter und Grenzen.
+ * Wird beim ersten Öffnen geladen. Schrift, Ecken, Schatten und Farben kommen aus tokens.css. */
+
+.flow-editor {
+  /* Its hidden radios and the live line stay inside the scrolling list, never widening the area around it. */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 2px 16px;
+  font-family: var(--font-ui);
+  color: var(--myai-ink);
+}
+.flow-editor [hidden] { display: none !important; }
+.flow-view, .flow-list, .flow-edit, .flow-body { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* Knöpfe: alle mindestens 44 px, damit sie mit dem Daumen gut zu treffen sind */
+.flow-button,
+.flow-card-open,
+.flow-kind,
+.flow-menu-item {
+  appearance: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+  color: var(--myai-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.flow-editor button:hover:not(:disabled) { background: var(--myai-hover); }
+.flow-editor button:disabled { opacity: .5; cursor: default; }
+.flow-editor :is(button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--myai-violet);
+  outline-offset: 2px;
+}
+.flow-primary {
+  border-color: var(--myai-violet);
+  background: color-mix(in srgb, var(--myai-violet) 24%, var(--myai-surface-raised));
+  font-weight: 600;
+}
+.flow-quiet { border-color: transparent; background: transparent; color: var(--myai-muted-strong); }
+.flow-danger { border-color: var(--myai-danger); color: var(--myai-danger); }
+.flow-danger-text { color: var(--myai-danger); }
+.flow-icon { padding: 0; font-size: 18px; line-height: 1; }
+.flow-more { padding: 0; font-size: 20px; line-height: 1; }
+
+/* Kopf: Titel bzw. Name, Zustand, die eine Hauptaktion und „⋯“ */
+.flow-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.flow-editor-head { flex-direction: column; align-items: stretch; }
+.flow-head-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.flow-title { margin: 0; font-size: 1.25rem; font-weight: 600; }
+.flow-spacer { flex: 1 1 auto; }
+.flow-name {
+  flex: 1 1 200px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--myai-ink);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.flow-name:hover, .flow-name:focus { border-color: var(--myai-line); background: var(--myai-surface-raised); }
+
+.flow-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  font-size: .85rem;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--myai-muted) 18%, transparent);
+  color: var(--myai-muted-strong);
+}
+.flow-pill-active, .flow-pill-done { background: color-mix(in srgb, var(--myai-success) 20%, transparent); color: var(--myai-success); }
+.flow-pill-open, .flow-pill-decision { background: color-mix(in srgb, var(--myai-amber) 20%, transparent); color: var(--myai-amber); }
+.flow-pill-failed { background: color-mix(in srgb, var(--myai-danger) 20%, transparent); color: var(--myai-danger); }
+
+/* Menü „⋯“ */
+.flow-menu-wrap { position: relative; }
+.flow-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  max-width: min(320px, 90vw);
+  padding: 4px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+  box-shadow: var(--shadow-m);
+}
+.flow-menu-item { border: 0; background: transparent; text-align: left; }
+
+/* Liste */
+.flow-cards { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.flow-card { display: flex; flex-direction: column; gap: 8px; }
+.flow-card-row { display: flex; align-items: stretch; gap: 4px; }
+.flow-card-open {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-l);
+  background: var(--myai-surface);
+  text-align: left;
+}
+.flow-card-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flow-card-line { grid-column: 1; color: var(--myai-muted); font-size: .9rem; }
+.flow-card-open .flow-pill { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.flow-card-row .flow-more { border-color: transparent; background: transparent; }
+.flow-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px 0; }
+.flow-empty p { margin: 0; color: var(--myai-muted-strong); }
+
+/* Bereiche: Auslöser, Schritte, Grenzen – Weißraum statt Kästen */
+.flow-section { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.flow-section-title { margin: 0 0 2px; padding: 0; font-size: 1rem; font-weight: 600; }
+.flow-limits > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--myai-muted-strong); }
+.flow-fields { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.flow-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.flow-label { color: var(--myai-muted); font-size: .85rem; font-weight: 500; }
+.flow-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--select-bg);
+  color: var(--select-fg);
+  font: inherit;
+}
+/* „Automationen“ gibt jedem Eingabefeld 6px Rand (myai-base.css); im Ablauf stünde es versetzt und ragte über den Rand. */
+#myai-automations-body input.flow-input { margin: 0; }
+textarea.flow-input { resize: vertical; line-height: 1.4; }
+.flow-insert { width: auto; max-width: 100%; align-self: flex-start; color: var(--myai-muted-strong); }
+.flow-muted { margin: 0; color: var(--myai-muted); }
+.flow-check { margin: 0; color: var(--myai-amber); }
+.flow-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--myai-danger);
+}
+.flow-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.flow-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.flow-chip,
+.flow-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+.flow-toggle { border-color: transparent; padding: 0 4px; border-radius: var(--radius-m); }
+.flow-chip-on { border-color: var(--myai-violet); background: color-mix(in srgb, var(--myai-violet) 16%, transparent); }
+.flow-radio { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.flow-chip:has(.flow-radio:focus-visible) { outline: 2px solid var(--myai-violet); outline-offset: 2px; }
+.flow-check-box { width: 20px; height: 20px; margin: 0; accent-color: var(--myai-violet); }
+
+/* UND/ODER-Bedingungen */
+.flow-rules { display: flex; flex-direction: column; gap: 8px; }
+.flow-rule-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.flow-rule { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.flow-rule > .flow-input { flex: 1 1 140px; width: auto; }
+.flow-rules > .flow-quiet { align-self: flex-start; }
+
+/* Schritte als ruhige Karten */
+.flow-steps { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.flow-step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-l);
+  background: var(--myai-surface);
+}
+.flow-step-head { display: flex; align-items: center; gap: 6px; }
+.flow-step-no {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-circle);
+  background: color-mix(in srgb, var(--myai-violet) 20%, transparent);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.flow-step-kind { font-weight: 600; }
+.flow-step-head .flow-icon { border-color: transparent; background: transparent; }
+.flow-arm { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.flow-add { align-self: flex-start; }
+.flow-kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.flow-kind { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 14px; text-align: left; }
+.flow-kind-name { font-weight: 600; }
+.flow-kind-hint { color: var(--myai-muted); font-size: .85rem; }
+.flow-undo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--myai-muted-strong); }
+
+/* Einblendungen: Änderungen, Testlauf, Import, Rückfragen */
+.flow-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-l);
+  background: var(--myai-surface-raised);
+}
+.flow-panel-head { display: flex; align-items: center; gap: 8px; }
+.flow-actions, .flow-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.flow-confirm { padding: 0 4px; }
+.flow-changes { display: flex; flex-direction: column; gap: 6px; margin: 0; padding-left: 20px; }
+.flow-file { min-height: 44px; color: var(--myai-muted-strong); font: inherit; }
+.flow-samples { display: flex; flex-direction: column; gap: 12px; }
+.flow-sample { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.flow-sample-item {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--myai-line);
+}
+.flow-trace-wrap { display: flex; flex-direction: column; gap: 8px; }
+.flow-trace { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.flow-trace-item { display: flex; flex-direction: column; gap: 4px; padding-left: 12px; border-left: 3px solid var(--myai-line); }
+.flow-trace-done { border-left-color: var(--myai-success); }
+.flow-trace-decision { border-left-color: var(--myai-amber); }
+.flow-trace-failed { border-left-color: var(--myai-danger); }
+.flow-trace-skipped { opacity: .75; }
+.flow-trace-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.flow-trace-name { font-weight: 600; }
+.flow-trace-note { margin: 0; overflow-wrap: anywhere; }
+.flow-run p { margin: 0; }
+.flow-trace-text {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-m);
+  background: var(--myai-surface);
+  font-family: var(--font-family);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.flow-trace-items { margin: 0; padding-left: 20px; color: var(--myai-muted-strong); }
+
+/* Handy (390 px): Kopf in zwei Zeilen, Hauptaktion breit, Felder untereinander */
+@media (max-width: 520px) {
+  .flow-head-row:last-child .flow-primary { flex: 1 1 auto; }
+  .flow-kinds { grid-template-columns: 1fr; }
+  .flow-rule > .flow-input { flex-basis: 100%; }
+  .flow-sample-item { grid-template-columns: 1fr; }
+  .flow-step { padding: 10px; }
+}

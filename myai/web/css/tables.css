@@ -1,0 +1,1179 @@
+/* Tabellen (myaiTables.js und die Module myaiTables*.js). Schrift, Größen und Farben kommen aus tokens.css. */
+
+[data-table-part] {
+  min-width: 0;
+}
+
+@keyframes myai-tbl-pulse {
+  50% { opacity: .3; }
+}
+
+.myai-tbl-empty {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 12px 0;
+}
+.myai-tbl-empty p {
+  margin: 0;
+  color: var(--myai-muted-strong);
+  font: 400 14px/1.5 var(--font-ui);
+}
+/* Vorgang (A3): eine Zeile an der Stelle der Tabelle, rechts „Abbrechen“; am Handy darunter. */
+.myai-tbl-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.myai-tbl-progress-cancel {
+  min-height: 44px;
+}
+.myai-tbl-progress-text {
+  flex: 1 1 240px;
+  margin: 0;
+  color: var(--myai-muted-strong);
+  font: 400 14px/1.5 var(--font-ui);
+}
+.myai-tbl-progress-text::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--myai-violet);
+  vertical-align: 1px;
+  animation: myai-tbl-pulse 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+.myai-tbl-progress-text::before { animation: none; }
+}
+.myai-tbl-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.myai-tbl-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  border-bottom: 1px solid var(--myai-line);
+}
+.myai-tbl-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: none;
+  color: var(--myai-ink);
+  font: 500 14px/1.4 var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+}
+.myai-tbl-open:hover, .myai-tbl-open:focus-visible {
+  background: var(--myai-hover);
+}
+/* Lange, ähnliche Namen bleiben ganz lesbar: sie brechen um statt abgeschnitten zu werden. */
+.myai-tbl-open span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* ---------------------------------------------------------------- Tabellen im Vorhaben (14a) */
+.myai-tbl-tables {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+.myai-tbl-table-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.myai-tbl-table-title {
+  flex: 1;
+  min-width: 0;
+}
+.myai-tbl-table-meta, .myai-tbl-table-note {
+  margin: 2px 0 0;
+  color: var(--myai-muted-strong);
+  font: 400 13px/1.45 var(--font-ui);
+}
+/* 14b: die Tabelle nach der Datenansicht von MyDL Studio (data.css.html): fester Kopf, feste Spalte „Zeile“, jede
+   Zeile mindestens 34 px hoch (tabelle.js zeichnet in Fenstern und misst höhere), lange Texte höchstens 220 px, bis
+   man die Spalte ganz zeigt. */
+.myai-tbl-table {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+.myai-tbl-scroll {
+  max-width: 100%;
+  max-height: min(65vh, 640px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-left: var(--mkt-c0, 60px);  /* ein Kopf mit Fokus steht nie unter der Spalte „Zeile“ */
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+}
+.myai-tbl-scroll:focus-visible {
+  outline: 2px solid var(--myai-violet);
+  outline-offset: 2px;
+}
+.myai-tbl-grid {
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--myai-ink);
+  font: 400 14px/1.4 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.myai-tbl-grid th, .myai-tbl-grid td {
+  box-sizing: border-box;
+  height: 34px;
+  max-width: 220px;
+  padding: 0 10px;
+  overflow: hidden;
+  border-right: 1px solid var(--myai-line);
+  border-bottom: 1px solid var(--myai-line);
+  background: var(--myai-surface-raised);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.myai-tbl-grid tbody td {
+  cursor: pointer;
+}
+.myai-tbl-grid tbody > tr > * {
+  padding-top: 7px;
+  padding-bottom: 6px;
+  vertical-align: top;
+}
+/* „Spalte ganz zeigen“: die Breite setzt tabelle.js, lange Texte brechen um. */
+.myai-tbl-grid td.is-whole {
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+}
+.myai-tbl-grid tbody .is-cursor:focus {
+  outline: none;
+}
+.myai-tbl-grid tbody .is-cursor:focus-visible {
+  outline: 2px solid var(--myai-violet);
+  outline-offset: -2px;
+}
+.myai-tbl-grid .is-num {
+  text-align: right;
+}
+.myai-tbl-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: auto;
+  max-width: none;
+  padding: 0;
+  vertical-align: bottom;
+  background: var(--myai-surface);
+  font-weight: 600;
+}
+.myai-tbl-grid .myai-tbl-c0 {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: var(--mkt-c0, 60px);
+  color: var(--myai-muted-strong);
+  font-weight: 400;
+  text-align: right;
+  cursor: pointer;
+}
+.myai-tbl-grid thead .myai-tbl-c0 {
+  z-index: 3;
+  padding: 0 10px 12px;
+  font-weight: 600;
+  cursor: default;
+}
+@media (hover: hover) and (pointer: fine) {
+.myai-tbl-grid tbody tr:hover > * {
+    background: var(--myai-hover);
+  }
+}
+.myai-tbl-th {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+.myai-tbl-col {
+  display: grid;
+  flex: 1 0 auto;
+  align-content: end;
+  gap: 1px;
+  min-height: 44px;
+  padding: 6px 4px 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--myai-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* So breit wie der Name, höchstens 200 px: die Spalte wird nie schmaler als ihr Name. */
+.myai-tbl-col-name, .myai-tbl-col-kind {
+  width: max-content;
+  max-width: 200px;
+  overflow-x: clip;  /* nur seitlich kürzen, Unterlängen (g, p) bleiben ganz */
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.myai-tbl-col-name {
+  text-decoration: underline;
+  text-decoration-color: var(--myai-line);
+  text-underline-offset: 3px;
+}
+.myai-tbl-col-kind {
+  color: var(--myai-muted-strong);
+  font-size: 12px;
+  font-weight: 400;
+}
+.myai-tbl-col-kind.is-open, .myai-tbl-grid td.is-open {
+  color: var(--myai-muted);
+}
+.myai-tbl-sort {
+  flex: none;
+  min-width: 32px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--myai-muted-strong);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+th[aria-sort="ascending"] .myai-tbl-sort, th[aria-sort="descending"] .myai-tbl-sort {
+  color: var(--myai-ink);
+}
+.myai-tbl-col:focus-visible, .myai-tbl-sort:focus-visible {
+  outline: 2px solid var(--myai-violet);
+  outline-offset: -2px;
+}
+@media (hover: hover) and (pointer: fine) {
+.myai-tbl-col:hover, .myai-tbl-sort:hover {
+    background: var(--myai-hover);
+  }
+}
+.myai-tbl-spacer td {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+/* 14a A2: was MyAI nicht als Buchung verwendet, ist gedämpft und in der Spalte „Zeile“ gezeichnet (Σ ? –). */
+.myai-tbl-grid tr.is-dim > * {
+  color: var(--myai-muted);
+}
+.myai-tbl-grid tr[data-art="header"] > td, .myai-tbl-grid tr[data-art="above"] > td {
+  font-style: italic;
+}
+.myai-tbl-mark {
+  color: var(--myai-ink);
+  font-weight: 600;
+}
+/* Der ganze Text einer Zelle, nach Tippen. */
+.myai-tbl-popup {
+  position: fixed;
+  inset: auto;
+  max-width: min(320px, 85vw);
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+  box-shadow: var(--shadow-m);
+  color: var(--myai-ink);
+  font: 400 14px/1.45 var(--font-ui);
+}
+.myai-tbl-popup strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--myai-muted-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+.myai-tbl-popup p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.myai-tbl-popup .myai-tbl-popup-why {
+  margin-top: 6px;
+  color: var(--myai-muted-strong);
+  font-size: 12px;
+}
+/* Alles zur Spalte (MyDL „dp-col-dlg“): Kennwerte, Häufigkeiten, Verteilungen, fehlende Werte, „Diese Spalte ist …“.
+   Am Handy ein Blatt von unten. */
+.myai-tbl-dialog {
+  box-sizing: border-box;
+  width: min(560px, 94vw);
+  max-height: 88dvh;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-l);
+  background: var(--myai-surface);
+  box-shadow: var(--shadow-l);
+  color: var(--myai-ink);
+  font: 400 14px/1.45 var(--font-ui);
+}
+.myai-tbl-dialog::backdrop {
+  background: color-mix(in srgb, var(--myai-surface-raised) 72%, transparent);
+}
+.myai-tbl-dialog > :not(.myai-tbl-dialog-acts, .myai-tbl-sheet-grip) {
+  margin: 0 20px;
+}
+.myai-tbl-dialog-head {
+  padding-top: 18px;
+}
+.myai-tbl-dialog h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.myai-tbl-dialog h2:focus {
+  outline: none;
+}
+.myai-tbl-dialog h3 {
+  margin: 18px 0 6px;
+  color: var(--myai-muted-strong);
+  font-size: 13px;
+  font-weight: 600;
+}
+.myai-tbl-dialog-kind, .myai-tbl-dialog-note {
+  margin: 2px 0 0;
+  color: var(--myai-muted-strong);
+}
+.myai-tbl-summary > .myai-tbl-dialog-note {
+  margin-top: 14px;
+}
+.myai-tbl-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 14px 0 0;
+}
+.myai-tbl-facts dt {
+  color: var(--myai-muted-strong);
+  font-size: 12px;
+}
+.myai-tbl-facts dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.myai-tbl-stats {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.myai-tbl-stats th, .myai-tbl-stats td {
+  padding: 4px 8px 4px 0;
+  border-bottom: 1px solid var(--myai-line);
+  text-align: left;
+}
+.myai-tbl-stats thead th {
+  color: var(--myai-muted-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+.myai-tbl-stats .is-num {
+  width: 1%;
+  padding-left: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+.myai-tbl-stats-name {
+  overflow-wrap: anywhere;
+}
+.myai-tbl-stats tr.is-more td {
+  color: var(--myai-muted-strong);
+  font-style: italic;
+}
+.myai-tbl-barcell {
+  width: 30%;
+  padding-left: 12px;
+}
+.myai-tbl-bar {
+  display: block;
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--myai-hover);
+}
+.myai-tbl-bar i {
+  display: block;
+  height: 100%;
+  background: var(--myai-violet);
+}
+.myai-tbl-fold-line {
+  margin: 14px 0 0;
+  color: var(--myai-muted-strong);
+}
+.myai-tbl-fold-line strong {
+  color: var(--myai-ink);
+  font-weight: 600;
+}
+.myai-tbl-fold .myai-tbl-choices {
+  margin-top: 8px;
+}
+.myai-tbl-choices[hidden] {
+  display: none;
+}
+.myai-tbl-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.myai-tbl-choice {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-full);
+  background: var(--myai-surface-raised);
+  color: var(--myai-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.myai-tbl-choice.is-on {
+  border-color: var(--myai-violet);
+  background: color-mix(in srgb, var(--myai-violet) 22%, var(--myai-surface-raised));
+  font-weight: 600;
+}
+.myai-tbl-choice:focus-visible {
+  outline: 2px solid var(--myai-violet);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+.myai-tbl-choice:not(.is-on):hover {
+    background: var(--myai-hover);
+  }
+}
+.myai-tbl-dialog-acts {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--myai-line);
+  background: var(--myai-surface);
+}
+.myai-tbl-dialog-acts [aria-pressed="true"] {
+  font-weight: 600;
+}
+/* 14b: unter der Tabelle, wo man steht („Zeilen 1–131 von 200.000“), und „Anfang“ / „Ende“. */
+.myai-tbl-table-block {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.myai-tbl-foot {
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+  color: var(--myai-muted-strong);
+  font: 400 13px/1.45 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.myai-tbl-foot[hidden] {
+  display: none;
+}
+.myai-tbl-foot-rows {
+  flex: 1 1 0;
+  min-width: 0;  /* am Handy bricht der Text um, „Anfang“ und „Ende“ bleiben in der Zeile */
+}
+.myai-tbl-foot-status:empty {
+  display: none;
+}
+.myai-tbl-sheets {
+  display: grid;
+  gap: 8px;
+}
+.myai-tbl-sheets > p {
+  margin: 0;
+  color: var(--myai-muted-strong);
+  font: 400 14px/1.5 var(--font-ui);
+}
+/* ---------------------------------------------------------------- Daten aktualisieren (14a, A3) */
+.myai-tbl-update-title {
+  margin: 0;
+  color: var(--myai-ink);
+  font: 600 16px/1.4 var(--font-ui);
+}
+.myai-tbl-update-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 16px;
+  margin: 0;
+  font: 400 14px/1.45 var(--font-ui);
+}
+.myai-tbl-update-facts dt {
+  color: var(--myai-muted-strong);
+}
+.myai-tbl-update-facts dd {
+  margin: 0;
+  color: var(--myai-ink);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+.myai-tbl-update-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+.myai-tbl-update-facts dd {
+    margin-bottom: 6px;
+  }
+}
+/* ---------------------------------------------------------------- Wie MyAI die Tabelle versteht (14a, A2) */
+.myai-tbl-reading {
+  display: grid;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+}
+.myai-tbl-readline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  height: auto; /* sonst gilt die Höhe aller Knöpfe: umbrochener Text liefe aus dem Kasten */
+  min-height: 36px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--myai-ink);
+  font: 500 15px/1.45 var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+}
+.myai-tbl-readline-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.myai-tbl-readline-more, .myai-tbl-link, .myai-tbl-later {
+  border: 0;
+  background: none;
+  color: var(--myai-muted-strong);
+  font: 500 13px/1.4 var(--font-ui);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.myai-tbl-link, .myai-tbl-later {
+  min-height: 32px;
+  padding: 4px 2px;
+}
+.myai-tbl-same-build {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+}
+.myai-tbl-same-build-text {
+  flex: 1 1 180px;
+  margin: 0;
+  font: 500 14px/1.4 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+.myai-tbl-question {
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--myai-line);
+}
+.myai-tbl-question p {
+  margin: 0;
+}
+.myai-tbl-question-count {
+  color: var(--myai-muted-strong);
+  font: 500 12px/1.4 var(--font-ui);
+}
+.myai-tbl-question-text {
+  color: var(--myai-ink);
+  font: 500 15px/1.45 var(--font-ui);
+}
+/* Antworten sind gewöhnliche MyAI-Knöpfe nebeneinander, die erste deutlich. */
+.myai-tbl-answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.myai-tbl-answer {
+  display: inline-grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 14px;
+  text-align: center;
+}
+.myai-tbl-single {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.myai-tbl-single-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--myai-line);
+}
+.myai-tbl-single-text {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.myai-tbl-single-choice {
+  display: flex;
+  gap: 8px;
+}
+.myai-tbl-single-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.myai-tbl-single-pages:empty {
+  display: none;
+}
+.myai-tbl-answer-sub {
+  color: var(--myai-muted-strong);
+  font: 400 12px/1.35 var(--font-ui);
+}
+.myai-tbl-later, .myai-tbl-question > .myai-tbl-link {
+  justify-self: start;
+}
+.myai-tbl-notice {
+  margin: 6px 0 0;
+  color: var(--myai-muted-strong);
+  font: 400 13px/1.45 var(--font-ui);
+}
+/* 14c: die Antwort über der Tabelle (antwort.js) */
+.myai-tbl-result {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.myai-tbl-result[data-loading] .myai-tbl-result-chart {
+  opacity: .6;
+}
+.myai-tbl-result-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.myai-tbl-result-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--myai-ink);
+  font: 600 16px/1.35 var(--font-ui);
+}
+.myai-tbl-marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.myai-tbl-mark {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-full);
+  background: var(--myai-surface-raised);
+}
+.myai-tbl-mark-text, .myai-tbl-mark-off, .myai-tbl-mark-add {
+  min-height: 36px;
+  border: 0;
+  background: none;
+  color: var(--myai-ink);
+  font: 500 13px/1.3 var(--font-ui);
+  cursor: pointer;
+}
+.myai-tbl-mark-text {
+  padding: 4px 4px 4px 12px;
+}
+.myai-tbl-mark-off {
+  min-width: 36px;
+  padding: 4px 10px 4px 4px;
+  color: var(--myai-muted-strong);
+}
+.myai-tbl-mark-add {
+  padding: 4px 10px;
+  border: 1px dashed var(--myai-line);
+  border-radius: var(--radius-full);
+  color: var(--myai-muted-strong);
+}
+.myai-tbl-result-chart {
+  min-width: 0;
+}
+.myai-tbl-result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 14px/1.4 var(--font-ui);
+}
+.myai-tbl-result-table td {
+  padding: 2px 4px;
+  border-bottom: 1px solid var(--myai-line);
+}
+.myai-tbl-result-table td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.myai-tbl-result-total {
+  margin: 0;
+  color: var(--myai-ink);
+  font: 600 24px/1.2 var(--font-ui);
+}
+.myai-tbl-result-line, .myai-tbl-result-wait {
+  margin: 0;
+  color: var(--myai-muted-strong);
+  font: 400 13px/1.45 var(--font-ui);
+}
+.myai-tbl-how-list {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--myai-ink);
+  font: 400 13px/1.5 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+.myai-tbl-also {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin: 0;
+  color: var(--myai-muted);
+  font: 400 13px/1.45 var(--font-ui);
+}
+.myai-tbl-back {
+  justify-self: start;
+  min-height: 36px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--myai-ink);
+  font: 500 14px/1.4 var(--font-ui);
+  cursor: pointer;
+}
+.myai-tbl-result.is-narrow > .myai-project-btn {
+  justify-self: start;
+}
+.myai-tbl-only {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  color: var(--myai-muted-strong);
+  font: 400 13px/1.45 var(--font-ui);
+}
+.myai-tbl-table-area {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.myai-tbl-table-area.has-understood {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  align-items: start;
+}
+.myai-tbl-understood {
+  display: grid;
+  gap: 10px;
+  padding: 10px 12px;
+  border-left: 1px solid var(--myai-line);
+  color: var(--myai-ink);
+  font: 400 14px/1.5 var(--font-ui);
+}
+.myai-tbl-understood-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.myai-tbl-understood-head h3 {
+  flex: 1;
+  margin: 0;
+  font: 600 15px/1.35 var(--font-ui);
+}
+.myai-tbl-close {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: var(--myai-muted-strong);
+  font: 500 13px/1.4 var(--font-ui);
+  cursor: pointer;
+}
+.myai-tbl-sheet-grip {
+  display: none;
+}
+.myai-tbl-sentences {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Text links, die Aktion („Zeilen zeigen“, „Ändern“) rechts daneben, am PC wie am Handy. */
+.myai-tbl-sentence {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.myai-tbl-sentence-text {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.myai-tbl-sentence > .myai-tbl-link {
+  flex: none;
+}
+.myai-tbl-details summary {
+  min-height: 32px;
+  color: var(--myai-muted-strong);
+  font: 500 13px/2 var(--font-ui);
+  cursor: pointer;
+}
+.myai-tbl-details ul {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0 0 0 16px;
+  color: var(--myai-muted-strong);
+  font: 400 13px/1.45 var(--font-ui);
+}
+@media (max-width: 768px) {
+.myai-tbl-answer, .myai-tbl-single-choice .myai-project-btn, .myai-tbl-foot-btn,
+  .myai-tbl-mark-text, .myai-tbl-mark-off, .myai-tbl-mark-add {
+    min-height: 44px;
+  }
+.myai-tbl-mark-off {
+    min-width: 44px;
+  }
+.myai-tbl-progress-cancel {
+    flex: 1 1 100%;
+  }
+.myai-tbl-foot-btn {
+    padding: 4px 10px;
+  }
+.myai-tbl-table-area.has-understood {
+    grid-template-columns: minmax(0, 1fr);
+  }
+.myai-tbl-sort {
+    min-width: 44px;
+  }
+.myai-tbl-choice {
+    min-height: 44px;
+  }
+.myai-tbl-dialog {
+    width: 100%;
+    max-width: 100%;
+    max-height: 85dvh;
+    margin: auto 0 0;
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+  }
+.myai-tbl-dialog > .myai-tbl-dialog-head {
+    padding-top: 0;
+  }
+.myai-tbl-dialog > .myai-tbl-sheet-grip {
+    margin: 8px auto 10px;
+  }
+.myai-tbl-dialog > :not(.myai-tbl-dialog-acts, .myai-tbl-sheet-grip) {
+    margin: 0 16px;
+  }
+.myai-tbl-dialog-acts {
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+.myai-tbl-dialog-acts .myai-project-btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+/* Handy: „So habe ich …“ als Blatt von unten mit Griff; nur die Tabelle scrollt seitlich. */
+.myai-tbl-understood {
+    position: fixed;
+    right: 0;
+    bottom: var(--myai-phone-bar-space, 0px);  /* über der unteren Leiste von MyAI */
+    left: 0;
+    z-index: 40;
+    max-height: calc(80vh - var(--myai-phone-bar-space, 0px));
+    overflow-y: auto;
+    padding: 6px 16px calc(16px + env(safe-area-inset-bottom));
+    border: 1px solid var(--myai-line);
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+    background: var(--myai-surface-raised);
+    box-shadow: var(--shadow-l);
+  }
+.myai-tbl-sheet-grip {
+    display: block;
+    justify-self: center;
+    width: 40px;
+    height: 4px;
+    margin: 4px 0;
+    border-radius: var(--radius-full);
+    background: var(--myai-line);
+  }
+.myai-tbl-close, .myai-tbl-link, .myai-tbl-later, .myai-tbl-readline {
+    min-height: 44px;
+  }
+}
+/* 14c: Behalten. Die Leiste unter der Antwort („Auf die Pinnwand“, „Änderung behalten“) */
+.myai-tbl-keep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 4px;
+}
+.myai-tbl-keep .myai-project-btn {
+  min-height: 44px;
+}
+.myai-tbl-kept {
+  margin: 0;
+  color: var(--myai-muted-strong);
+  font: 500 13px/1.4 var(--font-ui);
+}
+/* Die Kachel einer gemerkten Ansicht (kachel.js): die ganze Fläche öffnet ihren Reiter */
+.myai-tbl-view-tile {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--myai-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.myai-tbl-view-tile:focus-visible {
+  border-radius: var(--radius-s);
+  background: var(--myai-hover);
+}
+@media (hover: hover) {
+.myai-tbl-view-tile:hover {
+    border-radius: var(--radius-s);
+    background: var(--myai-hover);
+  }
+}
+.myai-tbl-view-source {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.myai-tbl-view-total {
+  margin: 0;
+  font: 600 24px/1.2 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+/* Keine Buchung passt: ein Satz, keine große Zahl */
+.myai-tbl-view-total.is-empty {
+  color: var(--myai-muted);
+  font: 400 14px/1.45 var(--font-ui);
+}
+.myai-tbl-view-chart {
+  min-width: 0;
+  min-height: 56px;
+}
+.myai-tbl-view-source, .myai-tbl-view-change, .myai-tbl-view-state {
+  margin: 0;
+  color: var(--myai-muted-strong);
+  font: 400 13px/1.45 var(--font-ui);
+}
+/* „Daten aktualisieren“: welche Kacheln mit der neuen Datei rechnen (Häkchen, Daumen-groß) */
+.myai-tbl-update-views {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.myai-tbl-update-views legend {
+  padding: 0 0 4px;
+  color: var(--myai-muted-strong);
+  font: 500 13px/1.4 var(--font-ui);
+}
+.myai-tbl-update-view {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--myai-ink);
+  font: 400 14px/1.4 var(--font-ui);
+  cursor: pointer;
+}
+.myai-tbl-update-view input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+/* Paket 15: „Alle Ansichten“ (ansichten.js): eine Liste, höchstens 720 px breit, Zeilen mindestens 56 px hoch */
+.myai-tbl-views {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+}
+.myai-tbl-views-search {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-full);
+  background: var(--myai-surface);
+  color: var(--myai-ink);
+  font: 400 15px/1.4 var(--font-ui);
+}
+.myai-tbl-views-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.myai-tbl-views-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--myai-line);
+}
+.myai-tbl-views-open {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--myai-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.myai-tbl-views-open:focus-visible {
+  background: var(--myai-hover);
+}
+@media (hover: hover) {
+.myai-tbl-views-open:hover {
+    background: var(--myai-hover);
+  }
+}
+.myai-tbl-views-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+.myai-tbl-views-title {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  font: 600 15px/1.35 var(--font-ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.myai-tbl-views-number {
+  flex: none;
+  font: 600 15px/1.35 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.myai-tbl-views-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
+  color: var(--myai-muted-strong);
+  font: 400 13px/1.4 var(--font-ui);
+}
+.myai-tbl-views-source {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.myai-tbl-views-pinned {
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  background: var(--myai-hover);
+  color: var(--myai-ink);
+  font: 500 12px/1.5 var(--font-ui);
+  white-space: nowrap;
+}
+.myai-tbl-views-more {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--myai-muted-strong);
+  cursor: pointer;
+}
+.myai-tbl-views-more svg {
+  width: 20px;
+  height: 20px;
+}
+.myai-tbl-views-more:focus-visible, .myai-tbl-views-more:hover {
+  background: var(--myai-hover);
+  color: var(--myai-ink);
+}
+.myai-tbl-views-empty {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 24px 4px;
+  color: var(--myai-muted-strong);
+  font: 400 14px/1.45 var(--font-ui);
+}
+.myai-tbl-views-empty p {
+  margin: 0;
+}
+.myai-tbl-views-foot:empty {
+  display: none;
+}
+.myai-tbl-view-carry {
+  justify-self: start;
+}
+/* Seite „Datenquellen“: den Namen trägt schon die Seite. */
+.myai-tbl-quellen .myai-ds-head {
+  display: none;
+}

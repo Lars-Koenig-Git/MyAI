@@ -1,0 +1,272 @@
+/* PDF ansehen, ausfüllen und unterschreiben (myaiPdf.js, myaiSignature.js).
+ * Wird erst mit dem ersten PDF geladen. Schrift, Ecken, Schatten und Farben kommen aus tokens.css.
+ * --pt ist die Breite eines PDF-Punkts auf dem Bildschirm; myaiPdf.js setzt sie je Seite. */
+
+.myai-pdf {
+  box-sizing: border-box;
+  width: min(1040px, 96vw);
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-l);
+  background: var(--myai-surface);
+  color: var(--myai-ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  box-shadow: var(--shadow-l);
+  overflow: hidden;
+}
+.myai-pdf[open] { display: flex; flex-direction: column; }
+/* Zwei Finger zoomen nur die Seiten (myaiPdf.js), nie die ganze Ansicht mit Kopf und Leiste. */
+.myai-pdf { touch-action: pan-x pan-y; }
+.myai-pdf::backdrop, .myai-pdf-sheet::backdrop { background: color-mix(in srgb, var(--myai-surface-raised) 72%, transparent); }
+
+.myai-pdf button {
+  appearance: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+  color: var(--myai-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.myai-pdf button:hover:not(:disabled) { background: var(--myai-hover); }
+.myai-pdf button:disabled { opacity: .5; cursor: default; }
+.myai-pdf :is(button, input, textarea, select, canvas, [tabindex]):focus-visible { outline: 2px solid var(--myai-violet); outline-offset: 2px; }
+.myai-pdf button.myai-pdf-primary { border-color: var(--myai-violet); background: color-mix(in srgb, var(--myai-violet) 24%, var(--myai-surface-raised)); }
+.myai-pdf button.myai-pdf-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--myai-violet) 34%, var(--myai-surface-raised)); }
+.myai-pdf button[aria-pressed="true"] { border-color: var(--myai-violet); background: color-mix(in srgb, var(--myai-violet) 30%, var(--myai-surface-raised)); }
+
+.myai-pdf-header { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--myai-line); }
+.myai-pdf-title { flex: 1; min-width: 0; overflow: hidden; font-size: 15px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.myai-pdf button.myai-pdf-close { padding: 0; border-color: transparent; background: none; color: var(--myai-muted-strong); font-size: 22px; font-weight: 400; }
+
+.myai-pdf-pages { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px; background: var(--myai-surface-raised); }
+.myai-pdf-page { position: relative; margin: 0 auto 12px; background: var(--paper); box-shadow: var(--shadow-s); }
+.myai-pdf-page:last-child { margin-bottom: 0; }
+.myai-pdf-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.myai-pdf-layer { position: absolute; inset: 0; }
+.myai-pdf-pages[data-pdf-mode="text"] .myai-pdf-layer { cursor: text; }
+.myai-pdf-pages:is([data-pdf-mode="cross"], [data-pdf-mode="signature"]) .myai-pdf-layer { cursor: crosshair; }
+.myai-pdf-problem { max-width: 420px; margin: 20vh auto 0; color: var(--myai-ink); font-size: 15px; line-height: 1.45; text-align: center; }
+
+/* Formularfelder des PDFs */
+.myai-pdf .myai-pdf-field {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 calc(var(--pt) * 2);
+  border: 1px solid color-mix(in srgb, var(--myai-magenta) 60%, transparent);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--myai-magenta) 12%, var(--paper));
+  color: var(--paper-ink);
+  font-family: var(--font-paper);
+  line-height: 1.15;
+  resize: none;
+}
+.myai-pdf textarea.myai-pdf-field { padding-top: calc(var(--pt) * 2); }
+.myai-pdf .myai-pdf-field:focus { background: var(--paper); outline: 2px solid var(--myai-magenta); outline-offset: 0; }
+.myai-pdf .myai-pdf-field.is-fixed { border-color: transparent; background: none; opacity: 1; }
+.myai-pdf button.myai-pdf-box {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--myai-magenta) 60%, transparent);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--myai-magenta) 12%, var(--paper));
+}
+.myai-pdf button.myai-pdf-box:hover:not(:disabled) { background: color-mix(in srgb, var(--myai-magenta) 24%, var(--paper)); }
+.myai-pdf button.myai-pdf-box[role="radio"] { border-radius: var(--radius-circle); }
+.myai-pdf button.myai-pdf-box.is-fixed { border-color: transparent; background: none; opacity: 1; }
+/* Kleine Kästchen bleiben mit dem Finger treffbar. */
+.myai-pdf-box::after, .myai-pdf-piece[data-kind="cross"] .myai-pdf-piece-cross::after { content: ''; position: absolute; inset: -9px; }
+.myai-pdf-box svg { width: 78%; height: 78%; visibility: hidden; }
+.myai-pdf-box[aria-checked="true"] svg { visibility: visible; }
+.myai-pdf-box svg path, .myai-pdf-piece-cross svg path { fill: none; stroke: var(--paper-ink); stroke-width: 1.1; stroke-linecap: round; }
+
+/* Text, Kreuz und Unterschrift, die auf der Seite liegen */
+.myai-pdf-piece { position: absolute; }
+.myai-pdf-piece.is-selected { outline: 1px dashed var(--myai-magenta); outline-offset: 3px; z-index: 2; }
+.myai-pdf .myai-pdf-piece-text {
+  display: block;
+  box-sizing: content-box;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--paper-ink);
+  font-family: var(--font-paper);
+  line-height: 1.2;
+  white-space: pre;
+  overflow: hidden;
+  resize: none;
+}
+.myai-pdf .myai-pdf-piece-text:focus { outline: none; }
+.myai-pdf-piece:not(.is-selected) .myai-pdf-piece-text { outline: 1px dotted color-mix(in srgb, var(--myai-magenta) 50%, transparent); outline-offset: 2px; }
+.myai-pdf-piece-cross { position: relative; width: 100%; height: 100%; cursor: move; }
+.myai-pdf-piece-cross svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.myai-pdf-piece-signature { display: block; width: 100%; height: 100%; cursor: move; user-select: none; -webkit-user-drag: none; }
+
+.myai-pdf-piece-bar {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  display: none;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface);
+  box-shadow: var(--shadow-m);
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+.myai-pdf-piece.is-selected .myai-pdf-piece-bar { display: flex; }
+.myai-pdf-piece.is-low .myai-pdf-piece-bar { top: calc(100% + 6px); bottom: auto; }
+.myai-pdf-piece.is-right .myai-pdf-piece-bar { right: 0; left: auto; }
+.myai-pdf .myai-pdf-piece-bar button { min-width: 40px; min-height: 40px; padding: 0 6px; border-color: transparent; background: none; white-space: nowrap; }
+.myai-pdf .myai-pdf-piece-bar button.myai-pdf-grip { cursor: move; color: var(--myai-muted-strong); font-size: 18px; }
+.myai-pdf button.myai-pdf-corner {
+  position: absolute;
+  right: -15px;
+  bottom: -15px;
+  display: none;
+  min-width: 0;
+  min-height: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid var(--myai-surface);
+  border-radius: var(--radius-circle);
+  background: var(--myai-magenta);
+  cursor: nwse-resize;
+}
+.myai-pdf button.myai-pdf-corner:hover:not(:disabled) { background: var(--myai-violet); }
+.myai-pdf-piece.is-selected .myai-pdf-corner { display: block; }
+
+/* Meldung und Werkzeuge */
+.myai-pdf-status { min-height: 1.4em; margin: 0; padding: 6px 16px 0; color: var(--myai-muted); font-size: 13px; line-height: 1.4; }
+.myai-pdf-tools { display: flex; align-items: center; gap: 6px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
+.myai-pdf-tools[hidden] { display: none; }
+.myai-pdf-tools-gap { flex: 1; }
+.myai-pdf button.myai-pdf-sign { border-color: var(--myai-violet); background: color-mix(in srgb, var(--myai-violet) 22%, var(--myai-surface-raised)); font-weight: 600; }
+.myai-pdf button.myai-pdf-zoom, .myai-pdf button.myai-pdf-more { padding: 0; font-size: 18px; }
+
+/* Kleine Blätter: „Fertig“, „⋯“, Nachfrage beim Schließen, Unterschrift */
+.myai-pdf-sheet {
+  box-sizing: border-box;
+  width: min(420px, 92vw);
+  max-height: 92dvh;
+  padding: 16px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-l);
+  background: var(--myai-surface);
+  color: var(--myai-ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  box-shadow: var(--shadow-l);
+  overflow: auto;
+}
+.myai-pdf-sheet h2 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+.myai-pdf-sheet-note, .myai-sign-note { margin: 0 0 12px; color: var(--myai-muted); font-size: 13px; line-height: 1.45; }
+.myai-pdf-sheet-list { display: grid; gap: 8px; }
+.myai-pdf-sheet-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.myai-pdf-sheet-status { min-height: 1.4em; margin: 0; color: var(--myai-muted-strong); font-size: 13px; line-height: 1.4; }
+.myai-pdf .myai-pdf-sheet-status button { min-height: 32px; margin-left: 4px; padding: 0 10px; }
+
+.myai-sign-sheet { width: min(520px, 94vw); }
+.myai-sign-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.myai-pdf .myai-sign-tabs button { flex: 1; }
+.myai-pdf .myai-sign-tabs button[aria-selected="true"] { border-color: var(--myai-violet); background: color-mix(in srgb, var(--myai-violet) 24%, var(--myai-surface-raised)); }
+.myai-sign-pane { display: grid; gap: 8px; justify-items: start; margin-bottom: 12px; }
+.myai-sign-pane[hidden] { display: none; }
+.myai-sign-pad { box-sizing: border-box; width: 100%; height: 170px; border: 1px solid var(--myai-line); border-radius: var(--radius-m); background: var(--paper); cursor: crosshair; }
+.myai-sign-pane input[type="text"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+  color: var(--myai-ink);
+  font: inherit;
+  font-size: 16px;
+}
+.myai-sign-typed {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 84px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--paper);
+  color: var(--signature-ink);
+  font-family: var(--font-signature);
+  font-size: 44px;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.myai-sign-pane .myai-sign-note { margin: 0; }
+.myai-sign-photo { box-sizing: border-box; width: 100%; max-height: 120px; padding: 8px 14px; border: 1px solid var(--myai-line); border-radius: var(--radius-m); background: var(--paper); object-fit: contain; }
+.myai-sign-photo[hidden] { display: none; }
+.myai-sign-remember { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; margin-bottom: 8px; cursor: pointer; }
+.myai-sign-remember input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--myai-violet); }
+.myai-sign-remember small { display: block; color: var(--myai-muted); font-size: 13px; line-height: 1.4; }
+.myai-sign-kept { margin-bottom: 12px; }
+.myai-sign-kept[hidden] { display: none; }
+.myai-sign-kept-title { margin: 0 0 6px; color: var(--myai-muted); font-size: 13px; font-weight: 600; }
+.myai-sign-kept-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.myai-pdf button.myai-sign-kept-pick { flex: 1; min-width: 0; height: 64px; padding: 6px 10px; background: var(--paper); }
+.myai-pdf button.myai-sign-kept-pick:hover:not(:disabled) { background: var(--paper); border-color: var(--myai-violet); }
+.myai-sign-kept-pick img { display: block; max-width: 100%; max-height: 100%; margin: 0 auto; }
+
+@media (max-width: 768px) {
+  .myai-pdf { width: 100vw; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .myai-pdf-pages { padding: 8px; }
+  .myai-pdf-tools { padding-left: 8px; padding-right: 8px; }
+  .myai-pdf button { padding: 0 10px; }
+  /* Platz für „Unterschreiben“: ein Knopf für die Größe, erst +, danach −; freier geht es mit zwei Fingern. */
+  .myai-pdf-tools > button { flex: none; }
+  .myai-pdf-zoom[data-pdf-zoom="out"]:disabled, .myai-pdf-zoom[data-pdf-zoom="out"]:not(:disabled) + .myai-pdf-zoom { display: none; }
+  .myai-pdf-sheet { width: 100vw; max-width: 100vw; margin: auto 0 0; border-width: 1px 0 0; border-radius: var(--radius-l) var(--radius-l) 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .myai-sign-pad { height: 150px; }
+}
+
+.doc-pdf-pane {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+
+body:is([data-myai-embedded="document"], [data-myai-pane~="document"]) #doc-pdf-pane {
+  inset: auto;
+  left: var(--myai-embed-left, 0px);
+  top: var(--myai-embed-top, 0px);
+  width: var(--myai-embed-width, 100%);
+  height: var(--myai-embed-height, 100dvh);
+}
+
+.doc-pdf-pane > .myai-pdf {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-shadow: none;
+}

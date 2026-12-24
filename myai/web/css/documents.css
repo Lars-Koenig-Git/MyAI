@@ -1,0 +1,293 @@
+/* Dokumente: die Liste wie eine gewohnte Dateiablage. Suche und „Neu“ oben, Ordner links,
+   ruhige Zeilen mit Name, Ort und Datum. Farben und Größen nur aus tokens.css. */
+
+#doclib-modal .doclib-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;
+}
+#doclib-modal .doclib-head .memory-search-input {
+  flex: 1 1 240px; max-width: 460px; min-height: 40px; margin: 0; padding: 0 14px;
+  border: 1px solid var(--myai-line); border-radius: var(--radius-full);
+  background: var(--myai-surface-raised); color: var(--myai-ink); font: inherit; font-size: 14px;
+}
+#doclib-modal .doclib-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.doclib-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--myai-line); border-radius: var(--radius-full); background: transparent;
+  color: var(--myai-ink); font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer;
+}
+.doclib-action svg { flex: 0 0 auto; color: var(--myai-muted-strong); }
+.doclib-action:hover { background: var(--myai-hover); }
+.doclib-action:focus-visible,
+.doclib-quiet-btn:focus-visible { outline: 2px solid var(--myai-magenta); outline-offset: 1px; }
+.doclib-action-main {
+  border-color: var(--myai-magenta); background: var(--myai-magenta); color: var(--bg); font-weight: 650;
+}
+.doclib-action-main svg { color: inherit; }
+.doclib-action-main:hover { background: color-mix(in srgb, var(--myai-magenta) 86%, var(--myai-ink)); }
+.doclib-action.doclib-busy { opacity: .6; pointer-events: none; }
+
+/* Ordner links, darunter Archiv und Papierkorb; rechts die Liste. */
+#doclib-modal .doclib-folder-layout {
+  display: grid; grid-template-columns: 216px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0 18px;
+}
+#doclib-modal .doclib-folder-layout > .myai-folders-host { grid-column: 1; grid-row: 1; overflow: hidden auto; }
+#doclib-modal .doclib-folder-layout > .doclib-folder-main { grid-column: 2; grid-row: 1 / span 2; }
+#doclib-modal .doclib-places {
+  display: grid; grid-column: 1; grid-row: 2; gap: 2px; margin-top: 8px; padding-top: 8px;
+  border-top: 1px solid var(--myai-line);
+}
+#doclib-modal .doclib-places .myai-folder svg { width: 16px; height: 16px; }
+#doclib-modal .myai-folder.doclib-drop,
+#doclib-modal .doclib-places .doclib-drop {
+  background: color-mix(in srgb, var(--myai-magenta) 17%, transparent); color: var(--myai-violet);
+  outline: 2px dashed var(--myai-magenta); outline-offset: -2px;
+}
+
+.doclib-listhead {
+  display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 0 8px 6px;
+  border-bottom: 1px solid var(--myai-line); color: var(--myai-muted); font-size: 13px;
+}
+.doclib-count { flex: 1 1 auto; min-width: 0; white-space: nowrap; }
+.doclib-sort-field { display: inline-flex; align-items: center; gap: 6px; }
+.doclib-sort-field select {
+  min-height: 32px; padding: 0 8px; border: 0; border-radius: var(--radius-m); background: transparent;
+  color: var(--myai-ink); font: inherit; font-size: 13px; cursor: pointer;
+}
+.doclib-sort-field select:hover { background: var(--myai-hover); }
+.doclib-quiet-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 0;
+  border-radius: var(--radius-m); background: transparent; color: var(--myai-ink); font: inherit; font-size: 13px;
+  white-space: nowrap; cursor: pointer;
+}
+/* Hebt „.modal-body button { margin-top }“ auf, damit alles auf einer Linie steht. */
+#doclib-modal :is(.doclib-quiet-btn, .doclib-action, .doclib-row button) { margin-top: 0; }
+.doclib-quiet-btn:hover { background: var(--myai-hover); }
+.doclib-quiet-btn svg { flex: 0 0 auto; color: var(--myai-muted-strong); }
+.doclib-quiet-btn.danger, .doclib-quiet-btn.danger svg { color: var(--myai-danger); }
+
+/* Auswahl: dieselbe Zeile wie der Listenkopf, mit dem, was man mit der Auswahl tun kann. */
+.doclib-bulk {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 44px; padding: 4px 8px;
+  border-bottom: 1px solid var(--myai-line); border-radius: var(--radius-m) var(--radius-m) 0 0;
+  background: color-mix(in srgb, var(--myai-magenta) 10%, transparent); color: var(--myai-ink); font-size: 13px;
+}
+.doclib-bulk.hidden { display: none; }
+.doclib-bulk-all { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.doclib-bulk-buttons { display: flex; flex-wrap: wrap; gap: 2px; margin-left: auto; }
+
+/* Zeilen: Name, wo es liegt, wann zuletzt geändert, „⋯“. Kein Rahmen je Zeile. Alle Listen dieser Fläche. */
+#doclib-modal .doclib-list { gap: 0; max-height: none; padding: 0 0 8px; }
+/* „Alle Chats“, Archiv und Papierkorb: wie die Liste, darunter die Wege zueinander. */
+#doclib-modal [data-doclib-panel]:not([data-doclib-panel="documents"]) .doclib-list { flex: 1 1 0; min-height: 0; overflow: hidden auto; }
+#doclib-modal [data-doclib-panel]:not([data-doclib-panel="documents"]) .doclib-places { display: flex; gap: 6px; }
+#doclib-modal [data-doclib-panel]:not([data-doclib-panel="documents"]) .doclib-places .myai-folder { flex: 0 0 auto; width: auto; }
+#doclib-modal [data-doclib-panel]:has(.doclib-bulk:not(.hidden)) .doclib-listhead { display: none; }
+#doclib-modal .doclib-lang-chips { flex: 0 0 auto; margin: 6px 0; }
+#doclib-modal .doclib-lang-chips .memory-cat-chip { min-height: 32px; font-size: 13px; text-transform: none; }
+.doclib-note { margin: 6px 8px; color: var(--myai-muted); font-size: 13px; }
+.doclib-quiet-btn.hidden { display: none; }
+#doclib-modal .doclib-list .doclib-row {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; padding: 0 4px 0 8px;
+  border: 0; border-bottom: 1px solid color-mix(in srgb, var(--myai-line) 60%, transparent); border-radius: 0;
+  background: transparent; outline: 0; font-family: var(--font-ui); cursor: pointer; transition: none;
+}
+#doclib-modal .doclib-list .doclib-row { flex-wrap: wrap; }
+#doclib-modal .doclib-list .doclib-row .doclib-outside { flex: 1 1 100%; margin: 0 0 8px 28px; }
+#doclib-modal .doclib-list .doclib-row:hover { background: var(--myai-hover); }
+#doclib-modal .doclib-list .doclib-row.selected,
+#doclib-modal .doclib-list .doclib-row:has(.memory-select-cb:checked) {
+  border-color: color-mix(in srgb, var(--myai-line) 60%, transparent); outline: 0;
+  background: color-mix(in srgb, var(--myai-magenta) 13%, transparent);
+}
+#doclib-modal .doclib-list .doclib-row.doclib-dragging { opacity: .5; }
+/* Kästchen in üblicher Größe, mit Haken. */
+#doclib-modal .memory-select-cb {
+  position: static; top: auto; flex: 0 0 auto; box-sizing: border-box; width: 18px !important; height: 18px !important;
+  min-width: 18px; min-height: 18px; max-width: 18px; max-height: 18px; margin: 0;
+  border: 1.5px solid var(--myai-muted); border-radius: var(--radius-s); background: transparent;
+}
+#doclib-modal .memory-select-cb:checked {
+  border-color: var(--myai-magenta);
+  background: var(--myai-magenta) linear-gradient(45deg, transparent 0) center / 100% no-repeat;
+}
+#doclib-modal .memory-select-cb:checked::after {
+  content: ""; display: block; width: 4px; height: 9px; margin: 1px auto 0; border: solid var(--bg);
+  border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+#doclib-modal .doclib-list .doclib-row-main {
+  display: flex; flex: 1 1 0; align-items: center; gap: 10px; min-width: 0; min-height: 44px; outline: 0;
+}
+#doclib-modal .doclib-list .doclib-row-main:focus-visible { outline: 2px solid var(--myai-magenta); outline-offset: -2px; border-radius: var(--radius-s); }
+#doclib-modal .doclib-list .doclib-row .memory-item-title {
+  min-width: 0; margin: 0; overflow: hidden; color: var(--myai-ink); font-size: 14px; font-weight: 500;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.doclib-row-icon { display: inline-flex; flex: 0 0 auto; color: var(--myai-muted-strong); }
+.doclib-row-icon[data-kind="pdf"] { color: var(--myai-danger); }
+.doclib-row-icon[data-kind="table"] { color: var(--myai-success); }
+.doclib-row-icon[data-kind="text"] { color: var(--myai-violet); }
+#doclib-modal .doclib-list .doclib-row-place {
+  display: flex; flex: 0 1 190px; align-items: center; gap: 6px; min-width: 0; margin: 0; overflow: hidden;
+  color: var(--myai-muted); font-size: 12px; white-space: nowrap;
+}
+#doclib-modal .doclib-list .doclib-row-place > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.doclib-row-dot { flex: 0 0 auto; }
+.doclib-row-date { flex: 0 0 104px; color: var(--myai-muted); font-size: 12px; text-align: right; white-space: nowrap; }
+#doclib-modal .doclib-list .doclib-row .memory-item-actions { position: static; flex: 0 0 auto; margin: 0; }
+#doclib-modal .doclib-list .doclib-row .memory-item-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0;
+  border-radius: var(--radius-full); background: transparent; color: var(--myai-muted-strong); cursor: pointer;
+  font-size: 20px; line-height: 1;
+}
+#doclib-modal .doclib-list .doclib-row .memory-item-btn:hover { background: color-mix(in srgb, var(--myai-ink) 10%, transparent); color: var(--myai-ink); }
+
+/* Mit der Maus: das Kästchen zeigt sich erst beim Überfahren oder sobald etwas ausgewählt ist. */
+@media (hover: hover) and (pointer: fine) {
+  #doclib-modal .doclib-list .doclib-row > .memory-select-cb { opacity: 0; }
+  #doclib-modal .doclib-list .doclib-row:hover > .memory-select-cb,
+  #doclib-modal .doclib-list .doclib-row > .memory-select-cb:focus-visible,
+  #doclib-modal .doclib-list .doclib-row > .memory-select-cb:checked,
+  #doclib-modal [data-doclib-panel]:has(.doclib-bulk:not(.hidden)) .doclib-list .doclib-row > .memory-select-cb { opacity: 1; }
+}
+
+.doclib-more {
+  align-self: center; min-height: 40px; margin: 12px auto 4px; padding: 0 18px; border: 1px solid var(--myai-line);
+  border-radius: var(--radius-full); background: transparent; color: var(--myai-ink); font: inherit; font-size: 13px;
+  cursor: pointer;
+}
+.doclib-more:hover { background: var(--myai-hover); }
+
+#doclib-modal .doclib-empty { padding: 40px 16px; color: var(--myai-muted); font-size: 14px; font-style: normal; text-align: center; }
+.doclib-empty-start { display: grid; justify-items: center; gap: 14px; }
+.doclib-empty-start p { margin: 0; }
+/* Wie der leere Zustand bei Mail: Zeichen, Überschrift, ein Satz, ein Knopf. */
+#doclib-modal .doclib-empty-start { padding-block: 72px; }
+.doclib-empty-start h2 { margin: 0; color: var(--myai-ink); font-size: 22px; }
+.doclib-empty-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-l); background: color-mix(in srgb, var(--myai-violet) 14%, transparent); color: var(--myai-ink); font-size: 24px; }
+
+/* Dateien vom Rechner in die Liste ziehen. */
+#doclib-modal [data-doclib-panel="documents"].doclib-file-drop .doclib-folder-main {
+  outline: 2px dashed var(--myai-magenta); outline-offset: -2px; border-radius: var(--radius-l);
+  background: color-mix(in srgb, var(--myai-magenta) 6%, transparent);
+}
+
+/* Archiv und Papierkorb: zurück mit Pfeil, „Zurückholen“ sichtbar, Leeren ruhig. */
+#doclib-modal .doclib-back-btn::before { content: "←"; margin-right: 6px; }
+#doclib-modal ._trash-restore { color: var(--myai-violet); font-weight: 650; }
+#doclib-modal .doclib-list .memory-item-actions { display: flex; align-items: center; gap: 4px; visibility: visible; opacity: 1; }
+#doclib-modal .myai-pending-chat .session-star { display: inline-block; vertical-align: middle; }
+
+/* Schmal ist nicht nur das Handy: auch ein Reiter „Nebeneinander“ am PC. Darum richtet sich die Liste nach
+   ihrer eigenen Breite, nicht nach der des Fensters. */
+#doclib-modal [data-doclib-panel] { container: doclib / inline-size; }
+@container doclib (max-width: 640px) {
+  #doclib-modal .myai-folders { display: none; }
+  #doclib-modal .myai-folders-host { flex: 0 0 auto; overflow: visible; }
+  #doclib-modal .myai-folders-select { display: grid; }
+  #doclib-modal .doclib-head { gap: 8px; margin-bottom: 8px; }
+  #doclib-modal .doclib-head .memory-search-input { flex-basis: 100%; max-width: none; min-height: 44px; font-size: 16px; }
+  #doclib-modal .doclib-actions { flex-wrap: nowrap; width: 100%; gap: 6px; }
+  .doclib-action { flex: 1 1 auto; min-height: 44px; padding: 0 8px; font-size: 13px; }
+  .doclib-action:not(.doclib-action-main) svg { display: none; }
+  #doclib-modal .doclib-folder-layout { display: flex; flex-direction: column; gap: 6px; }
+  #doclib-modal .myai-folders-select { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+  #doclib-modal .doclib-places {
+    display: flex; flex: 0 0 auto; gap: 6px; margin: 0; padding-top: 6px;
+  }
+  #doclib-modal .doclib-places .myai-folder { flex: 1 1 0; justify-content: center; min-height: 44px; }
+  .doclib-listhead { flex-wrap: wrap; gap: 2px 6px; padding: 0 2px 4px; }
+  #doclib-modal .doclib-places { display: flex; }
+  .doclib-back-btn { min-height: 44px; }
+  .doclib-sort-field > span { display: none; }
+  .doclib-sort-field { min-width: 0; }
+  .doclib-sort-field select { min-width: 0; max-width: 100%; }
+  .doclib-sort-field select, .doclib-quiet-btn { min-height: 44px; }
+  /* Auswahl am Handy: oben „Alle“, Anzahl und „Fertig“, darunter in einer Zeile, was man tun kann. */
+  .doclib-bulk { gap: 0 8px; padding: 0 4px; }
+  .doclib-bulk-buttons { display: contents; }
+  .doclib-bulk-all { order: 1; min-height: 44px; }
+  #doclib-selected-count, .doclib-bulk-count { order: 2; flex: 1 1 auto; }
+  #doclib-bulk-cancel, .doclib-bulk-done { order: 3; font-weight: 650; }
+  .doclib-bulk::after { content: ""; order: 3; flex-basis: 100%; }
+  .doclib-bulk-buttons .doclib-quiet-btn:not(#doclib-bulk-cancel, .doclib-bulk-done) { order: 4; flex: 1 1 auto; justify-content: center; padding: 0 6px; }
+  .doclib-bulk-buttons .doclib-quiet-btn svg { display: none; }
+  #doclib-modal .doclib-list .doclib-row {
+    display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-rows: auto auto;
+    column-gap: 8px; min-height: 56px; padding: 6px 0 6px 4px;
+  }
+  #doclib-modal .doclib-list .doclib-row > .memory-select-cb { grid-column: 1; grid-row: 1 / span 2; }
+  #doclib-modal .doclib-list .doclib-row-main { grid-column: 2 / span 2; grid-row: 1; min-height: 24px; }
+  #doclib-modal .doclib-list .doclib-row .memory-item-title { font-size: 15px; }
+  #doclib-modal .doclib-list .doclib-row-date { grid-column: 2; grid-row: 2; flex: none; padding-left: 28px; text-align: left; }
+  #doclib-modal .doclib-list .doclib-row-place { grid-column: 3; grid-row: 2; flex: none; }
+  #doclib-modal .doclib-list .doclib-row .memory-item-actions { grid-column: 4; grid-row: 1 / span 2; }
+  #doclib-modal .doclib-list .doclib-row .doclib-outside { grid-column: 1 / -1; grid-row: 3; }
+  #doclib-modal .doclib-list .doclib-row .memory-item-btn { width: 44px; height: 44px; }
+}
+
+/* Über dem Text: „Herunterladen“ und „⋯“ rechts neben dem Speicherstand. */
+.doc-writing-actions .doc-more-btn { justify-content: center; min-width: 34px; font-size: 18px; line-height: 1; }
+
+/* Frühere Fassungen: rechts neben dem Text; am Handy von unten. Datum zuerst, die Fassung zum Lesen darunter. */
+.doc-version-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 200; display: flex; flex-direction: column;
+  width: min(360px, 100vw); border-left: 1px solid var(--myai-line); background: var(--myai-surface-raised);
+  box-shadow: var(--shadow-l); color: var(--myai-ink); font-family: var(--font-ui); font-size: 14px;
+  animation: doc-version-in .18s ease-out;
+}
+.doc-version-panel.hidden { display: none; }
+@keyframes doc-version-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes doc-version-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.doc-version-header {
+  display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 16px;
+  border-bottom: 1px solid var(--myai-line); font-size: 15px; font-weight: 650;
+}
+.doc-version-header .doc-action-icon-btn { min-width: 36px; min-height: 36px; justify-content: center; }
+.doc-version-list { flex: 1 1 0; min-height: 96px; padding: 6px 8px; overflow-y: auto; }
+.doc-version-item {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; padding: 10px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--myai-line) 60%, transparent); border-radius: var(--radius-m);
+  cursor: pointer;
+}
+.doc-version-item:hover { background: var(--myai-hover); }
+.doc-version-item.active { background: color-mix(in srgb, var(--myai-magenta) 13%, transparent); }
+.doc-version-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; grid-column: 1; }
+.doc-version-time { font-weight: 600; }
+.doc-version-latest {
+  padding: 1px 8px; border-radius: var(--radius-full); background: color-mix(in srgb, var(--myai-magenta) 17%, transparent);
+  color: var(--myai-violet); font-size: 12px; font-weight: 650;
+}
+.doc-version-summary { grid-column: 1; color: var(--myai-muted); font-size: 13px; }
+.doc-version-restore {
+  grid-column: 2; grid-row: 1 / span 2; min-height: 36px; padding: 0 12px; border: 1px solid var(--myai-line);
+  border-radius: var(--radius-full); background: transparent; color: var(--myai-ink); font: inherit; font-size: 13px;
+  cursor: pointer;
+}
+.doc-version-restore:hover { background: var(--myai-hover); }
+.doc-version-list [data-older-versions] {
+  display: block; min-height: 40px; margin: 10px auto; padding: 0 16px; border: 1px solid var(--myai-line);
+  border-radius: var(--radius-full); background: transparent; color: var(--myai-ink); font: inherit; font-size: 13px;
+  cursor: pointer;
+}
+#doc-version-preview {
+  flex: 0 1 auto; max-height: 45%; margin: 0; padding: 12px 16px; overflow: auto; border-top: 1px solid var(--myai-line);
+  background: var(--myai-surface); color: var(--myai-ink); font: 14px/1.5 var(--font-ui);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+#doc-version-preview:empty { display: none; }
+@media (max-width: 768px) {
+  .doc-version-panel {
+    top: auto; left: 0; width: 100%; height: 70vh; border-left: 0; border-top: 1px solid var(--myai-line);
+    border-radius: var(--radius-l) var(--radius-l) 0 0; animation-name: doc-version-up;
+    /* Über der Leiste unten: das Blatt gehört ganz dem, was man gerade ansieht. */
+    z-index: 270; padding-bottom: env(safe-area-inset-bottom);
+  }
+  .doc-writing-actions { gap: 4px; padding-inline: 6px; }
+  /* First line: the title and the saved state; second line: every button. */
+  .doc-writing-actions .doc-title-field { order: -2; flex-basis: calc(100% - 7rem); max-width: none; }
+  .doc-writing-actions .doc-text-save-status { order: -1; }
+  #doc-download-open-btn { margin-inline-start: auto; }
+  #doc-download-open-btn > span { display: none; }
+  #doc-download-open-btn, .doc-writing-actions .doc-more-btn { min-width: 44px; min-height: 44px; justify-content: center; }
+  .doc-version-restore { min-height: 44px; }
+}

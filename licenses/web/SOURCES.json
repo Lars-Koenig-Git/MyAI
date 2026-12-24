@@ -1,0 +1,260 @@
+{
+  "format": "myai-web-notices-v1",
+  "components": [
+    {
+      "name": "Apache ECharts",
+      "version": "6.1.0",
+      "assets": {
+        "static/lib/echarts.simple.min.js": "5eef51bee09fb9cc234c4179a58ae0150126f49f88c992efe2d6bca81d8dd03b"
+      },
+      "license": "Apache-2.0",
+      "notice": "licenses/web/echarts-6.1.0-Apache-2.0.txt",
+      "notice_sha256": "ed87b0e86a19c71f70aaf9630ac3715a399ff0c31e08e0b694ad766e0c97b6a2",
+      "notice_url": "https://registry.npmjs.org/echarts/-/echarts-6.1.0.tgz",
+      "asset_url": "https://registry.npmjs.org/echarts/-/echarts-6.1.0.tgz",
+      "verification": "Verified npm SHA-512 integrity. Unmodified dist/echarts.simple.min.js, NOTICE and LICENSE from the same package."
+    },
+    {
+      "name": "ZRender",
+      "version": "6.1.0",
+      "assets": {
+        "static/lib/echarts.simple.min.js": "5eef51bee09fb9cc234c4179a58ae0150126f49f88c992efe2d6bca81d8dd03b"
+      },
+      "license": "BSD-3-Clause",
+      "notice": "licenses/web/zrender-6.1.0-BSD-3-Clause.txt",
+      "notice_sha256": "a681e9d183c72b4af4856935893805eb48c08f0f5a3f260203db7444c20fb98a",
+      "notice_url": "https://registry.npmjs.org/zrender/-/zrender-6.1.0.tgz",
+      "verification": "Bundled inside echarts.simple.min.js (ECharts 6.1.0 depends on zrender 6.1.0). Verified npm SHA-512 integrity; LICENSE unmodified from the same package."
+    },
+    {
+      "name": "highlight.js",
+      "version": "11.9.0",
+      "assets": {
+        "static/lib/highlight.min.js": "837a6fa5b0c736b52bbde2b2b6190f305da3fc9ed41681db5321507057b5c846"
+      },
+      "license": "BSD-3-Clause",
+      "notice": "licenses/web/highlight.js-11.9.0-BSD-3-Clause.txt",
+      "notice_sha256": "6c081431591d9df696c82dc598fe1423765b8a299b200ed00b281afd0f64c490",
+      "notice_url": "https://raw.githubusercontent.com/highlightjs/highlight.js/11.9.0/LICENSE"
+    },
+    {
+      "name": "SheetJS CE",
+      "version": "0.20.3",
+      "assets": {
+        "static/lib/xlsx.full.min.js": "cc015130aa8521e7f088f88898eba949ccdcbfb38df0bd129b44b7273c3a6f41"
+      },
+      "license": "Apache-2.0",
+      "notice": "licenses/web/SheetJS-Apache-2.0.txt",
+      "notice_sha256": "4d2a38ac35cda06a555c84074a819d413339cd3691b822cae50f8f322fe01f64",
+      "notice_url": "https://git.sheetjs.com/api/v1/repos/sheetjs/sheetjs/raw/LICENSE?ref=v0.20.3",
+      "asset_url": "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js",
+      "license_reference": "https://docs.sheetjs.com/docs/miscellany/license/",
+      "version_reference": "https://docs.sheetjs.com/docs/getting-started/installation/standalone/",
+      "verification": "The pinned standalone script matches the official 0.20.3 CDN file. The included license matches the official v0.20.3 source tag."
+    },
+    {
+      "name": "docx",
+      "version": "9.16.2",
+      "assets": {
+        "static/lib/docx.umd.min.js": "36a9b7902389ad781de63517b2ea5c315f73234acbfb2b40e789fc58821aa5ed",
+        "static/lib/docx.charts.umd.js": "0fa716f1b001eff4a79f58c1b7a9157a977d5c350c41a4ff5195f765367234f6"
+      },
+      "license": "MIT",
+      "notice": "licenses/web/docx-9.16.2-MIT.txt",
+      "notice_sha256": "b5b2364c0c95a26b2a2399d7e706a61acac680be1d5b180b00592ee85830bffb",
+      "notice_url": "https://raw.githubusercontent.com/dolanmiu/docx/9.16.2/LICENSE",
+      "asset_url": "https://registry.npmjs.org/docx/-/docx-9.16.2.tgz",
+      "verification": "Verified npm SHA-512 integrity. Unmodified dist/index.umd.cjs, dist/charts.umd.cjs and LICENSE from the same package."
+    },
+    {
+      "name": "Mammoth",
+      "version": "1.8.0",
+      "assets": {
+        "static/lib/mammoth.browser.min.js": "deb07bf230d1cb3e190bc5adc6743f35c6531b6571d1e5469b24f452a7f0f4ab"
+      },
+      "license": "BSD-2-Clause",
+      "notice": "licenses/web/mammoth-1.8.0-BSD-2-Clause.txt",
+      "notice_sha256": "6663bbd049205d38a496ccacb412a151980b444627d38de218b3b809aef330f1",
+      "notice_url": "https://raw.githubusercontent.com/mwilliamson/mammoth.js/1.8.0/LICENSE"
+    },
+    {
+      "name": "html2pdf.js",
+      "version": "0.10.2",
+      "license": "See upstream bundle notices",
+      "notice": "myai/web/lib/html2pdf.bundle.min.js.LICENSE.txt",
+      "notice_sha256": "c0ce2705cb3d7b050d96f08bd9578d53388b075e25ee9919e7bcbd853f3824c9",
+      "notice_url": "https://raw.githubusercontent.com/eKoopmans/html2pdf.js/v0.10.2/dist/html2pdf.bundle.min.js.LICENSE.txt",
+      "asset_url": "https://raw.githubusercontent.com/eKoopmans/html2pdf.js/v0.10.2/dist/html2pdf.bundle.min.js",
+      "upstream_sha256": "73b512869d64d0f2828e436b24b23b7d84f24b7028bba6c49cb4d1c988103da4",
+      "inherited_change": "myai/web/lib/html2pdf.bundle.min.js equals the v0.10.2 file (upstream_sha256) except for two changes: the Swedish (Sweden) locale label reads 'Swedish (SE)', and MyAI appends a cache query '?v=<date>v<n>' to the 28 module paths inside the bundle, which changes with each cache renewal. A fixed checksum of the shipped file is therefore not recorded. The upstream bundle notices are verbatim (notice_sha256)."
+    },
+    {
+      "name": "pdfmake",
+      "version": "0.3.16",
+      "assets": {
+        "static/lib/pdfmake.min.js": "28badb36711234eadc7b7e02fbf645de1a33ded496db18fb975fd82d888a35e4"
+      },
+      "license": "MIT",
+      "notice": "licenses/web/pdfmake-0.3.16-MIT.txt",
+      "notice_sha256": "ab919430421c2e244dbb8694d70916eae16235b75c0ea07e9a6c67cd4265c954",
+      "notice_url": "https://registry.npmjs.org/pdfmake/-/pdfmake-0.3.16.tgz",
+      "asset_url": "https://registry.npmjs.org/pdfmake/-/pdfmake-0.3.16.tgz",
+      "archive_sha256": "f00274ce5c589691609bd9c2c4d6fa7532b18238fa5716d231b660ebe07f6990",
+      "verification": "Verified npm SHA-512 integrity (sha512-wrdckurUpvIl8xcROjIoC1bCN5/t8+sezUR2yeKYqS+QE7HDWFom5acWmWEKZ5V1sIq5k/jCc68qvg+G1qzI/w==). Unmodified build/pdfmake.min.js and LICENSE from the same package. Loaded only when a Markdown document is downloaded as PDF."
+    },
+    {
+      "name": "pdfmake bundled packages (pdfkit 0.21.0, fontkit 3.0.0, linebreak 2.2.0, fflate 0.8.4, png-js 3.0.0, restructure 3.0.2, unicode-properties 2.0.2, unicode-trie, xmldoc 2.0.3, svg-to-pdfkit 0.2.0, noble-hashes 2.5.0, noble-ciphers 2.5.0, sax 1.6.1)",
+      "version": "as installed by pdfmake 0.3.16",
+      "assets": {
+        "static/lib/pdfmake.min.js": "28badb36711234eadc7b7e02fbf645de1a33ded496db18fb975fd82d888a35e4"
+      },
+      "license": "MIT (sax: BlueOak-1.0.0)",
+      "notice": "licenses/web/pdfmake-0.3.16-bundled-notices.txt",
+      "notice_sha256": "86a09ba9ce651796931b937a1eba0fcfc5cbeddc6fac4a9389ebdd0fe98a5ed5",
+      "notice_url": "https://registry.npmjs.org/pdfmake/-/pdfmake-0.3.16.tgz",
+      "verification": "Bundled inside pdfmake.min.js. Each licence text in the notice file is copied unchanged from the LICENSE file of the npm package that pdfmake 0.3.16 installs (npm install pdfmake@0.3.16); brotli 2.2.0 and dfa 2.0.0 (MIT) ship no licence file."
+    },
+    {
+      "name": "Roboto (regular, italic, medium, medium italic; embedded in PDFs)",
+      "version": "3.016",
+      "assets": {
+        "static/lib/pdfmake.vfs_fonts.js": "f3db5ac36ce8c9a6a3f55d5d00c2a0e21a3d7698db149dff22f4e670ffcfd5c4"
+      },
+      "license": "OFL-1.1",
+      "notice": "licenses/web/Roboto-3.016-OFL.txt",
+      "notice_sha256": "061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41",
+      "notice_url": "https://raw.githubusercontent.com/googlefonts/roboto-classic/v3.016/OFL.txt",
+      "asset_url": "https://registry.npmjs.org/pdfmake/-/pdfmake-0.3.16.tgz",
+      "verification": "build/vfs_fonts.js of the pinned pdfmake 0.3.16 npm archive (SHA-512 integrity verified), unmodified and renamed; it holds the four Roboto TTF files as base64. The font name table reads Version 3.016 under the SIL Open Font License 1.1; the licence text is OFL.txt of the roboto-classic tag v3.016."
+    },
+    {
+      "name": "Fira Code",
+      "version": "6.2",
+      "assets": {
+        "static/fonts/FiraCode-Light.woff2": "e3aa3db06cfb19dfc0b0f1f38355add3e8d1ef45d3af39ce95d9ca7d96114e6c",
+        "static/fonts/FiraCode-Regular.woff2": "a6ce59520b90e15d7062ffef214f94c8add5a4085c0bbb1683602ef227a4d1fe",
+        "static/fonts/FiraCode-SemiBold.woff2": "d16779aa6dfc7c4effe686ece5bdf4b1356a7352167e37fa256f596a9d428f11"
+      },
+      "license": "OFL-1.1",
+      "notice": "licenses/web/FiraCode-6.2-OFL.txt",
+      "notice_sha256": "1d41e10031ab125302780a05ec4c91d218e47db0c7e37cf315cce5e608cdc25c",
+      "notice_url": "https://raw.githubusercontent.com/tonsky/FiraCode/6.2/LICENSE"
+    },
+    {
+      "name": "Inter",
+      "version": "4.1",
+      "assets": {
+        "static/fonts/Inter-Medium.woff2": "7e80d9f65861ee6836a0081d4e75d88fb8789e5651d05edbc49640442a9610ee",
+        "static/fonts/Inter-Regular.woff2": "338239f6b590b8ced3bf857654d32da3fd3663294cd3003651ed57aa3abd7aa1",
+        "static/fonts/Inter-SemiBold.woff2": "5013f48d77ab627b1db7c2415914284ef09abc3f60a8e0d0d8f3cd1bfebefb5e"
+      },
+      "license": "OFL-1.1",
+      "notice": "licenses/web/Inter-4.1-OFL.txt",
+      "notice_sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "notice_url": "https://raw.githubusercontent.com/rsms/inter/v4.1/LICENSE.txt"
+    },
+    {
+      "name": "pdf.js (pdfjs-dist, legacy build)",
+      "version": "6.5.438",
+      "assets": {
+        "static/lib/pdfjs/pdf.min.mjs": "522ad2c83bc8a0010e7f0cc60d0892b77c8d2bf2c9702dc12288311d94270f42",
+        "static/lib/pdfjs/pdf.worker.min.mjs": "b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31"
+      },
+      "license": "Apache-2.0",
+      "notice": "licenses/web/pdfjs-6.5.438-Apache-2.0.txt",
+      "notice_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "asset_url": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz",
+      "archive_sha256": "7461aefcd27c4ef0dd76f9ca5760f09466eb6b3f934432670c12132e7b3d6faa",
+      "verification": "Files copied unchanged from package/legacy/build/ and package/LICENSE of the pinned npm archive. Used for showing PDF pages only; the scripting sandbox (wasm/quickjs-eval.*), fonts, cmaps and viewer of the package are not included."
+    },
+    {
+      "name": "pdf.js image decoders (JBIG2, OpenJPEG, qcms)",
+      "version": "pdfjs-dist 6.5.438",
+      "assets": {
+        "static/lib/pdfjs/wasm/jbig2.wasm": "466f45c2a61a698152fb5400c27e56ff2ceb73dcb71fde3fc366a502308eaab0",
+        "static/lib/pdfjs/wasm/openjpeg.wasm": "7ea4b2b04613370ad4e9c1162da750cc88b4b176eac0d0c164b3caff23fc0a46",
+        "static/lib/pdfjs/wasm/qcms_bg.wasm": "663d86126d5f5fcb1c61490f94353e2a8375660b8c5498ab3ebab5a34b08800e"
+      },
+      "license": "See the included notices (JBIG2 decoder and qcms: MIT; OpenJPEG: BSD-2-Clause; pdf.js builds: Apache-2.0 / MIT)",
+      "notice": "licenses/web/pdfjs-6.5.438-image-decoders.txt",
+      "notice_sha256": "a976450826eda175da70ae08d3ee61ff2ee3222d884d6496baae08676a25dc94",
+      "notice_parts": {
+        "wasm/LICENSE_PDFJS_JBIG2": "aad3cce09842e00e9e11ad5e8fef8cc02fbc3a3768fe2f007443b9cee37aaee5",
+        "wasm/LICENSE_JBIG2": "9e66b7f1b934a28b37f3bc4dac97915de1674271e79a0a88182a18ed9731b4d1",
+        "wasm/LICENSE_PDFJS_OPENJPEG": "717fc62da03292dbb4dd0c8280bd4ce7bb8550dcf31d772bc93455fb50313425",
+        "wasm/LICENSE_OPENJPEG": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6",
+        "wasm/LICENSE_PDFJS_QCMS": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+        "wasm/LICENSE_QCMS": "36d847ae882f6574ebc72f56a4f354e4f104fde4a584373496482e97d52d31bc"
+      },
+      "asset_url": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz",
+      "archive_sha256": "7461aefcd27c4ef0dd76f9ca5760f09466eb6b3f934432670c12132e7b3d6faa",
+      "verification": "Files copied unchanged from package/wasm/ of the pinned npm archive. The notice file is the six listed license files of that folder, each verbatim below a heading line naming it."
+    },
+    {
+      "name": "OpenDyslexic (latin subset, weights 400 and 700)",
+      "version": "@fontsource/opendyslexic 5.3.1",
+      "assets": {
+        "static/fonts/OpenDyslexic-Regular.woff2": "f007004af3cda5d8076e57c943f8cc8d00a0da25988b1ae1048683d60e7cac1a",
+        "static/fonts/OpenDyslexic-Bold.woff2": "dd9fa9c7991113b0dddefe9506a30ad26b48e302b7a8fb91719a4726e8fde85b"
+      },
+      "license": "OFL-1.1",
+      "notice": "licenses/OpenDyslexic-OFL.txt",
+      "notice_sha256": "797cb441b593b3326a69fcf83d84264301d89e8871a75b38bae1d101e922e10c",
+      "asset_url": "https://registry.npmjs.org/@fontsource/opendyslexic/-/opendyslexic-5.3.1.tgz",
+      "archive_sha256": "772e28f36dc7d9f1e3905bf0061f86c3b8131901f19fc36756e25767411c808d",
+      "verification": "Verified npm SHA-512 integrity (sha512-KcduLYZgUi+sBsaf363MTpjrgT6tv8D9IFosji6rSDBgt4s33fCcEErNqM3VPeBLkEnxigRjlG2doMDmqnpibw==). package/files/opendyslexic-latin-400-normal.woff2 and opendyslexic-latin-700-normal.woff2 and package/LICENSE of the pinned archive, unchanged; the font files are renamed."
+    },
+    {
+      "name": "Caveat (latin subset, weight 400)",
+      "version": "@fontsource/caveat 5.3.1",
+      "assets": {
+        "static/fonts/Caveat-Regular.woff2": "d0b7b931b8980049327e8f8f9ac264617c8200b8422d62e886473d3d9527bad3"
+      },
+      "license": "OFL-1.1",
+      "notice": "licenses/web/Caveat-OFL.txt",
+      "notice_sha256": "163a2b400e16916ad3196296c946c526d0efce6baf22a2164269ffc62fb9f671",
+      "asset_url": "https://registry.npmjs.org/@fontsource/caveat/-/caveat-5.3.1.tgz",
+      "archive_sha256": "e45d9c06d37a6c24f640e11e4986adb536160b4598ad5e452baa4e6b914583ec",
+      "verification": "package/files/caveat-latin-400-normal.woff2 and package/LICENSE of the pinned npm archive, unchanged; the font file is renamed."
+    },
+    {
+      "name": "Noto Sans Devanagari (Devanagari subset, weight 400)",
+      "version": "Fontsource 5.3.2",
+      "assets": {
+        "static/fonts/NotoSansDevanagari-Regular.woff2": "86ccf20951dea41b65d1e9d6df6822dbaa87457211b98c7e1f96625bb6c72b97"
+      },
+      "license": "OFL-1.1",
+      "notice": "licenses/web/NotoSansDevanagari-OFL.txt",
+      "notice_sha256": "79c44862256af9a67fc23df7c45ae289e730c7f6d4f8fb8ef593bd3c314b6d6d",
+      "notice_url": "https://registry.npmjs.org/@fontsource/noto-sans-devanagari/-/noto-sans-devanagari-5.3.2.tgz",
+      "verification": "Verified npm SHA-512 integrity. Unmodified WOFF2 and LICENSE from @fontsource/noto-sans-devanagari."
+    },
+    {
+      "name": "xterm.js",
+      "version": "6.0.0",
+      "assets": {
+        "static/lib/xterm/xterm.css": "854a7c0fb70e8b1a083c16797ab827299fb18744f5ad34f227b48337e33293c6",
+        "static/lib/xterm/xterm.mjs": "b336ec65a086c056d4804b3d4c2347da5663d3f23c3f25be866467bd8857ad59"
+      },
+      "license": "MIT",
+      "notice": "licenses/web/xterm-6.0.0-MIT.txt",
+      "notice_sha256": "b569f629d00f2626a8100df2a1798210535621e42164dfd426a6fe5aac7b0ccd",
+      "notice_url": "https://registry.npmjs.org/@xterm/xterm/-/xterm-6.0.0.tgz",
+      "asset_url": "https://registry.npmjs.org/@xterm/xterm/-/xterm-6.0.0.tgz",
+      "verification": "Verified npm SHA-512 integrity. Unmodified lib/xterm.mjs, css/xterm.css and LICENSE from the same package."
+    },
+    {
+      "name": "xterm.js fit addon",
+      "version": "0.11.0",
+      "assets": {
+        "static/lib/xterm/addon-fit.mjs": "2d87e1bddc73be9111de8beee5370c3bb7aac9c94e18e6f245f02ca741ef1769"
+      },
+      "license": "MIT",
+      "notice": "licenses/web/xterm-addon-fit-0.11.0-MIT.txt",
+      "notice_sha256": "e256f01188af527e4d06d21d06fbf785ae9c50d4b328bf03cbe0ba7f0aa4228f",
+      "notice_url": "https://registry.npmjs.org/@xterm/addon-fit/-/addon-fit-0.11.0.tgz",
+      "asset_url": "https://registry.npmjs.org/@xterm/addon-fit/-/addon-fit-0.11.0.tgz",
+      "verification": "Verified npm SHA-512 integrity. Unmodified lib/addon-fit.mjs and LICENSE from the same package."
+    }
+  ]
+}

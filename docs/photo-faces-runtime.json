@@ -1,0 +1,31 @@
+{
+  "format": "myai-photo-faces-runtime-v1",
+  "model": "opencv-zoo/yunet-sface",
+  "license": "mit+apache-2.0",
+  "source": {
+    "repo": "opencv/opencv_zoo",
+    "revision": "48b10fa505aeb51fbd127fc60a5c660040e823b7"
+  },
+  "files": [
+    {
+      "path": "face_detection_yunet_2023mar.onnx",
+      "role": "detector",
+      "source": "models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+      "url": "https://github.com/opencv/opencv_zoo/raw/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+      "license": "mit",
+      "license_source": "https://github.com/opencv/opencv_zoo/blob/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/LICENSE",
+      "bytes": 232589,
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+    },
+    {
+      "path": "face_recognition_sface_2021dec.onnx",
+      "role": "recognizer",
+      "source": "models/face_recognition_sface/face_recognition_sface_2021dec.onnx",
+      "url": "https://github.com/opencv/opencv_zoo/raw/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface/face_recognition_sface_2021dec.onnx",
+      "license": "apache-2.0",
+      "license_source": "https://github.com/opencv/opencv_zoo/blob/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface/LICENSE",
+      "bytes": 38696353,
+      "sha256": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79"
+    }
+  ]
+}

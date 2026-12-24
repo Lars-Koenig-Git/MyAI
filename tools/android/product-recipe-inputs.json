@@ -1,0 +1,89 @@
+{
+  "format": "myai-android-product-recipes-v1",
+  "p4a": {
+    "version": "2026.05.09",
+    "commit": "58d21141f17c889bf8585f5665921d72028f8831",
+    "license": "MIT",
+    "derivation": "CFFI and cryptography adaptations of installed p4a recipes; CFFI patch adapted to 2.1.1 setup.py; numpy adaptation of the p4a MesonRecipe (version, pinned meson, API 21 for 64-bit ABIs)",
+    "source": "https://github.com/kivy/python-for-android/tree/58d21141f17c889bf8585f5665921d72028f8831"
+  },
+  "packages": [
+    {
+      "name": "bcrypt",
+      "version": "5.0.0",
+      "pypi_metadata": "https://pypi.org/pypi/bcrypt/5.0.0/json",
+      "sdist_url": "https://files.pythonhosted.org/packages/d4/36/3329e2518d70ad8e2e5817d5a4cac6bba05a47767ec416c7d020a965f408/bcrypt-5.0.0.tar.gz",
+      "sdist_sha256": "f748f7c2d6fd375cc93d3fba7ef4a9e3a092421b8dbf34d8d4dc06be9492dfdd",
+      "license": "Apache-2.0",
+      "license_evidence": "https://files.pythonhosted.org/packages/d4/36/3329e2518d70ad8e2e5817d5a4cac6bba05a47767ec416c7d020a965f408/bcrypt-5.0.0.tar.gz (LICENSE in archive)",
+      "build_system_requirements": [
+        "setuptools>=42.0.0",
+        "wheel",
+        "setuptools-rust>=1.7.0"
+      ],
+      "rust_minimum": "1.74.0",
+      "recipe": "tools/android/corebuild/product_recipes/bcrypt/__init__.py"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "pypi_metadata": "https://pypi.org/pypi/cffi/2.1.1/json",
+      "sdist_url": "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz",
+      "sdist_sha256": "dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be",
+      "license": "MIT-0; source LICENSE describes exceptions in individual files",
+      "license_evidence": "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz (LICENSE in archive)",
+      "build_system_requirements": [
+        "setuptools>=77.0.3"
+      ],
+      "rust_minimum": null,
+      "recipe": "tools/android/corebuild/product_recipes/cffi/__init__.py"
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "pypi_metadata": "https://pypi.org/pypi/cryptography/50.0.2/json",
+      "sdist_url": "https://files.pythonhosted.org/packages/9d/af/182eb91b0df3fe75c4d9f26fe70684569566745f6ba7e5c9c73a862c5252/cryptography-50.0.2.tar.gz",
+      "sdist_sha256": "7b46165bb56eb4704e2eaaf86f3c940d19154535d9b0ca7d6d590b04060e00d5",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "license_evidence": "https://files.pythonhosted.org/packages/9d/af/182eb91b0df3fe75c4d9f26fe70684569566745f6ba7e5c9c73a862c5252/cryptography-50.0.2.tar.gz (LICENSE in archive)",
+      "build_system_requirements": [
+        "maturin>=1.14.1,<2",
+        "cffi>=2.0.0 on CPython",
+        "setuptools!=74.0.0,!=74.1.0,!=74.1.1,!=74.1.2"
+      ],
+      "rust_minimum": "1.83.0",
+      "recipe": "tools/android/corebuild/product_recipes/cryptography/__init__.py"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.4",
+      "pypi_metadata": "https://pypi.org/pypi/numpy/2.5.4/json",
+      "sdist_url": "https://files.pythonhosted.org/packages/95/b0/c7453d0b6e2073c3264468b106ee1563750cecc910965e67357e3698c83e/numpy-2.5.4.tar.gz",
+      "sdist_sha256": "9a94cf751c9ad8ebaa835bcd3d40dacf8534ad086b88c38029b65123c7999d2a",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license_evidence": "https://files.pythonhosted.org/packages/95/b0/c7453d0b6e2073c3264468b106ee1563750cecc910965e67357e3698c83e/numpy-2.5.4.tar.gz (LICENSE.txt and vendored licenses in archive)",
+      "build_system_requirements": [
+        "meson-python>=0.18.0",
+        "Cython>=3.1.0"
+      ],
+      "rust_minimum": null,
+      "recipe": "tools/android/corebuild/product_recipes/numpy/__init__.py",
+      "adapter_reason": "Vector math for local meaning search (myai/memory_recall.py) on Android; same version as requirements-demo.lock."
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "pypi_metadata": "https://pypi.org/pypi/pycparser/3.12/json",
+      "sdist_url": "https://files.pythonhosted.org/packages/cb/27/eeb9f307bf07060f3d9f9aa0fb8c15b01bdfded0a941e4b2719c7f94cacd/pycparser-3.12.tar.gz",
+      "sdist_sha256": "f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6",
+      "license": "BSD-3-Clause",
+      "license_evidence": "https://files.pythonhosted.org/packages/cb/27/eeb9f307bf07060f3d9f9aa0fb8c15b01bdfded0a941e4b2719c7f94cacd/pycparser-3.12.tar.gz (LICENSE in archive)",
+      "build_system_requirements": [
+        "setuptools>=77.0.3"
+      ],
+      "rust_minimum": null,
+      "recipe": "tools/android/corebuild/product_recipes/pycparser/__init__.py",
+      "adapter_reason": "Preserves p4a PythonRecipe, since 3.12 has setup.py; installed p4a invokes pip on the local source and pip uses setuptools.build_meta from pyproject.toml. Runtime/build behavior remains untested."
+    }
+  ]
+}

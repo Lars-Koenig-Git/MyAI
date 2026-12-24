@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "id": "myai",
+  "name": "MyAI",
+  "landing_workspace": "chat",
+  "workspaces": [
+    {
+      "id": "chat",
+      "label": "Chat",
+      "description": "Ask, write, plan, and work with your selected AI model."
+    },
+    {
+      "id": "mail",
+      "label": "Mail",
+      "description": "Use connected inboxes, manage email contacts, and prepare replies with AI assistance.",
+      "sections": [
+        {
+          "id": "inbox",
+          "label": "Inbox"
+        },
+        {
+          "id": "contacts",
+          "label": "Contacts"
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "label": "Calendar",
+      "description": "Manage calendars, availability, invitations, and scheduling."
+    },
+    {
+      "id": "documents",
+      "label": "Documents",
+      "description": "Create and edit documents together with MyAI."
+    },
+        {
+            "id": "tasks",
+            "label": "Notes & Tasks",
+            "description": "Keep ideas, checklists, to-dos, board cards, and advanced automations in one understandable workspace.",
+            "sections": [
+                { "id": "notes", "label": "Notes" },
+                { "id": "board", "label": "Board" },
+                { "id": "list", "label": "List" },
+                { "id": "automations", "label": "Automations" }
+            ]
+        },
+    {
+      "id": "brain",
+      "label": "Brain",
+      "description": "See and control what MyAI remembers, which skills it can use, and what enters chat context."
+    }
+  ],
+  "chat_modes": [
+    {
+      "id": "standard",
+      "label": "Chat",
+      "description": "Ask questions, think through ideas, and get clear explanations."
+    },
+    {
+      "id": "work",
+      "label": "Work",
+      "description": "Give MyAI a goal. It can work through steps with files, connected apps, and skills while showing progress."
+    },
+    {
+      "id": "research",
+      "label": "Deep Research",
+      "description": "Investigate a question deeply and return a sourced answer in this chat."
+    },
+    {
+      "id": "perspectives",
+      "label": "Perspectives",
+      "description": "Ask several chosen models in parallel and compare their answers here."
+    }
+  ],
+  "work_mode": {
+    "runtime_mode": "agent",
+    "visible_progress": true,
+    "external_actions_require_approval": true,
+    "skills_explained_in_ui": true,
+    "context_explained_in_ui": true
+  },
+  "models": {
+    "discovery": "cloud_first",
+    "local_models": "advanced",
+    "selection": "explicit",
+    "silent_fallback": false
+  },
+  "model_providers": [
+    {
+      "id": "openai",
+      "label": "OpenAI",
+      "base_url": "https://api.openai.com/v1",
+      "key_url": "https://platform.openai.com/api-keys",
+      "key_placeholder": "sk-…",
+      "description": "GPT-Modelle direkt von OpenAI",
+      "requires_api_key": true
+    },
+    {
+      "id": "anthropic",
+      "label": "Anthropic",
+      "base_url": "https://api.anthropic.com",
+      "key_url": "https://console.anthropic.com/settings/keys",
+      "key_placeholder": "sk-ant-…",
+      "description": "Modelle direkt von Anthropic",
+      "requires_api_key": true
+    },
+    {
+      "id": "gemini",
+      "label": "Google Gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "key_url": "https://aistudio.google.com/app/apikey",
+      "key_placeholder": "Schlüssel aus Google AI Studio",
+      "description": "Gemini-Modelle über Google AI Studio",
+      "requires_api_key": true
+    },
+    {
+      "id": "openrouter",
+      "label": "OpenRouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_url": "https://openrouter.ai/settings/keys",
+      "key_placeholder": "sk-or-…",
+      "description": "Modelle vieler Hersteller, darunter kostenlose",
+      "requires_api_key": true
+    },
+    {
+      "id": "together",
+      "label": "Together AI",
+      "base_url": "https://api.together.xyz/v1",
+      "key_url": "https://api.together.ai/settings/api-keys",
+      "key_placeholder": "Schlüssel von Together AI",
+      "description": "Viele Modelle, bezahlt je Antwort",
+      "requires_api_key": true
+    },
+    {
+      "id": "deepseek",
+      "label": "DeepSeek",
+      "base_url": "https://api.deepseek.com/v1",
+      "key_url": "https://platform.deepseek.com/api_keys",
+      "key_placeholder": "sk-…",
+      "description": "Chat- und Denkmodelle von DeepSeek",
+      "requires_api_key": true
+    },
+    {
+      "id": "mistral",
+      "label": "Mistral AI",
+      "base_url": "https://api.mistral.ai/v1",
+      "key_url": "https://console.mistral.ai/api-keys",
+      "key_placeholder": "Schlüssel von Mistral",
+      "description": "Modelle von Mistral, einem Unternehmen aus Frankreich",
+      "requires_api_key": true
+    },
+    {
+      "id": "groq",
+      "label": "Groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "key_url": "https://console.groq.com/keys",
+      "key_placeholder": "gsk_…",
+      "description": "Sehr schnelle Antworten für ausgewählte Modelle",
+      "requires_api_key": true
+    }
+  ],
+  "advanced_model_providers": [
+    {
+      "id": "ollama",
+      "label": "Ollama Cloud",
+      "base_url": "https://ollama.com/api",
+      "description": "Offene Modelle, die Ollama für dich in der Cloud betreibt",
+      "key_url": "",
+      "key_placeholder": "Schlüssel",
+      "requires_api_key": true,
+      "auth_flow": null,
+      "available": true
+    },
+    {
+      "id": "fireworks",
+      "label": "Fireworks AI",
+      "base_url": "https://api.fireworks.ai/inference/v1",
+      "description": "Offene Modelle, schnell in der Cloud",
+      "key_url": "",
+      "key_placeholder": "Schlüssel",
+      "requires_api_key": true,
+      "auth_flow": null,
+      "available": true
+    },
+    {
+      "id": "grok",
+      "label": "xAI Grok",
+      "base_url": "https://api.x.ai/v1",
+      "description": "Grok-Modelle von xAI",
+      "key_url": "",
+      "key_placeholder": "Schlüssel",
+      "requires_api_key": true,
+      "auth_flow": null,
+      "available": true
+    },
+    {
+      "id": "zhipu",
+      "label": "Z.AI (Zhipu)",
+      "base_url": "https://api.z.ai/api/paas/v4",
+      "description": "GLM-Modelle von Z.AI (Zhipu)",
+      "key_url": "",
+      "key_placeholder": "Schlüssel",
+      "requires_api_key": true,
+      "auth_flow": null,
+      "available": true
+    },
+    {
+      "id": "opencode",
+      "label": "OpenCode Zen",
+      "base_url": "https://opencode.ai/zen/v1",
+      "description": "Ausgewählte Modelle verschiedener Hersteller über ein Konto",
+      "key_url": "",
+      "key_placeholder": "Schlüssel",
+      "requires_api_key": true,
+      "auth_flow": null,
+      "available": true
+    },
+    {
+      "id": "opencode-opencode-go",
+      "label": "OpenCode Go",
+      "base_url": "https://opencode.ai/zen/go/v1",
+      "description": "Abo mit offenen Modellen und festen Limits",
+      "key_url": "",
+      "key_placeholder": "Schlüssel",
+      "requires_api_key": true,
+      "auth_flow": null,
+      "available": true
+    },
+    {
+      "id": "zhipu-z-ai-coding-plan",
+      "label": "Z.AI Coding Plan",
+      "base_url": "https://api.z.ai/api/coding/paas/v4",
+      "description": "Abo für Programmier-Werkzeuge mit GLM-Modellen; laut Anbieter nur dort erlaubt",
+      "key_url": "",
+      "key_placeholder": "Schlüssel",
+      "requires_api_key": true,
+      "auth_flow": null,
+      "available": true
+    },
+    {
+      "id": "nvidia",
+      "label": "NVIDIA",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "description": "Modelle verschiedener Hersteller, nur zum Ausprobieren",
+      "key_url": "",
+      "key_placeholder": "Schlüssel",
+      "requires_api_key": true,
+      "auth_flow": null,
+      "available": true
+    },
+    {
+      "id": "venice",
+      "label": "Venice",
+      "base_url": "https://api.venice.ai/api/v1",
+      "description": "Viele Modelle, auf Wunsch ohne Speicherung",
+      "requires_api_key": true,
+      "key_url": "",
+      "key_placeholder": "Schlüssel",
+      "available": true
+    },
+    {
+      "id": "kimi-code",
+      "label": "Kimi Code",
+      "base_url": "https://api.kimi.com/coding/v1",
+      "description": "Abo für Programmier-Werkzeuge mit Modellen von Moonshot",
+      "requires_api_key": true,
+      "key_url": "",
+      "key_placeholder": "Schlüssel",
+      "available": true
+    }
+  ],
+  "connectors": {
+    "mail": ["gmail", "microsoft", "imap_smtp"],
+    "calendar": ["google", "microsoft", "caldav"]
+  },
+  "shared_capabilities": ["contacts", "context_assistant"],
+  "approval_required": [
+    "mail.send",
+    "mail.delete",
+    "mail.archive",
+    "mail.mark_read",
+    "mail.move_to_junk",
+    "calendar.create",
+    "calendar.update",
+    "calendar.delete",
+    "calendar.respond"
+  ],
+  "advanced": {
+    "visible_by_default": false,
+    "includes": ["local_models", "developer_tools", "diagnostics"]
+  }
+}

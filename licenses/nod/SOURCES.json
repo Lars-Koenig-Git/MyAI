@@ -1,0 +1,108 @@
+{
+  "upstream": "https://github.com/n8n-io/nod",
+  "commit": "0a16aa4d43aa637744fe4061f36dd89e3d529daa",
+  "license": "Apache-2.0",
+  "intake": {
+    "project": "MyAI",
+    "intake_date": "2026-11-17",
+    "upstream": {
+      "name": "Nod",
+      "version": "0.8.2",
+      "commit": "0a16aa4d43aa637744fe4061f36dd89e3d529daa",
+      "commit_url": "https://github.com/n8n-io/nod/commit/0a16aa4d43aa637744fe4061f36dd89e3d529daa",
+      "license": "Apache-2.0",
+      "copyright": "Copyright 2026 n8n GmbH",
+      "files": {
+        "LICENSE": {
+          "path": "upstream/LICENSE",
+          "url": "https://github.com/n8n-io/nod/blob/0a16aa4d43aa637744fe4061f36dd89e3d529daa/LICENSE",
+          "commit": "0a16aa4d43aa637744fe4061f36dd89e3d529daa",
+          "bytes": 11339,
+          "sha256": "f72a8fa015eaa32a6e2b693ec7977f95e39da346dc86cfba7c2ccfbb47450c47"
+        },
+        "NOTICE": {
+          "path": "upstream/NOTICE",
+          "url": "https://github.com/n8n-io/nod/blob/0a16aa4d43aa637744fe4061f36dd89e3d529daa/NOTICE",
+          "commit": "0a16aa4d43aa637744fe4061f36dd89e3d529daa",
+          "bytes": 469,
+          "sha256": "3b01a894a55154220548a13e3b3b3118d151b570db22bc690afa0bb39ec17dab"
+        },
+        "src/shared/task-status.ts": {
+          "path": "upstream/src/shared/task-status.ts",
+          "url": "https://github.com/n8n-io/nod/blob/0a16aa4d43aa637744fe4061f36dd89e3d529daa/src/shared/task-status.ts",
+          "commit": "0a16aa4d43aa637744fe4061f36dd89e3d529daa",
+          "bytes": 642,
+          "sha256": "0d8e0ce146aacbfae68b5841337ae0eeec5f960a71dc68ed4316853ead875085"
+        },
+        "src/shared/contracts.ts": {
+          "path": "upstream/src/shared/contracts.ts",
+          "url": "https://github.com/n8n-io/nod/blob/0a16aa4d43aa637744fe4061f36dd89e3d529daa/src/shared/contracts.ts",
+          "commit": "0a16aa4d43aa637744fe4061f36dd89e3d529daa",
+          "bytes": 11414,
+          "sha256": "bc3827dd00f9e4285ac717a9c177e7f139c65816629f494d2236a2078ec12581"
+        },
+        "src/server/tasks.ts": {
+          "path": "upstream/src/server/tasks.ts",
+          "url": "https://github.com/n8n-io/nod/blob/0a16aa4d43aa637744fe4061f36dd89e3d529daa/src/server/tasks.ts",
+          "commit": "0a16aa4d43aa637744fe4061f36dd89e3d529daa",
+          "bytes": 40182,
+          "sha256": "e1e534439c3a07d92c951c76e4e35cbab2e0e82affbb5c1319444f783450d4da"
+        }
+      }
+    },
+    "ported_functions": {
+      "status": {
+        "source": "upstream/src/server/tasks.ts",
+        "source_url": "https://github.com/n8n-io/nod/blob/0a16aa4d43aa637744fe4061f36dd89e3d529daa/src/server/tasks.ts",
+        "exact_source_fragment_sha256": "35bbc2642718d44a43cb2e382e21333c3a1c06340ad282dfdb2239eafcd75b46"
+      },
+      "taskHeadline": {
+        "source": "upstream/src/shared/task-status.ts",
+        "source_url": "https://github.com/n8n-io/nod/blob/0a16aa4d43aa637744fe4061f36dd89e3d529daa/src/shared/task-status.ts",
+        "exact_source_fragment_sha256": "4837bf14ab7b21f8498a220ccbccb42b47c84d4bad2728d66ff376fbabf4114e"
+      }
+    },
+    "local_files": {
+      "LICENSE": {
+        "bytes": 11339,
+        "sha256": "f72a8fa015eaa32a6e2b693ec7977f95e39da346dc86cfba7c2ccfbb47450c47"
+      },
+      "NOTICE": {
+        "bytes": 469,
+        "sha256": "3b01a894a55154220548a13e3b3b3118d151b570db22bc690afa0bb39ec17dab"
+      },
+      "README.md": {
+        "bytes": 1981,
+        "sha256": "ef60cdaaeda96a552510f995e30d3010980f6346f24f25e63096c80a161f894f"
+      },
+      "state.py": {
+        "bytes": 1470,
+        "sha256": "c9d1d3c71a6f24460786877527f543a8b0147bf71938acbe5b773e7c485946b7"
+      },
+      "reference_adapter.mjs": {
+        "bytes": 2280,
+        "sha256": "48e3bcde5fb2649aac7577271bc276b21b4b01f6c283e01580e45be9b288bb2f"
+      },
+      "compare.py": {
+        "bytes": 4145,
+        "sha256": "08dcd21e55b682be63ffb371ac726b44d478be6c258dbeeae1a9b325cc022f3e"
+      },
+      "comparison-result.json": {
+        "bytes": 781,
+        "sha256": "652368072c9bfb05d59f53ab60cdf75c569f600276e5a87a0f0e0cb8ca5db58e"
+      }
+    },
+    "comparison": {
+      "command": "python compare.py",
+      "result_file": "comparison-result.json",
+      "runtime": "v22.22.1",
+      "cases": 768,
+      "adapter": "reference_adapter.mjs",
+      "adapter_sha256": "48e3bcde5fb2649aac7577271bc276b21b4b01f6c283e01580e45be9b288bb2f",
+      "port_sha256": "c9d1d3c71a6f24460786877527f543a8b0147bf71938acbe5b773e7c485946b7",
+      "result_sha256": "652368072c9bfb05d59f53ab60cdf75c569f600276e5a87a0f0e0cb8ca5db58e"
+    }
+  },
+  "product_port_sha256": "dd9c938049d7df253ef685556933e1e90d8f746815f11b7889aa9d6ad97f63cd",
+  "changes": "Pure Python task status/headline port; product notice path adjusted. No Nod runtime, PostgreSQL, scheduler or phonemizer included."
+}

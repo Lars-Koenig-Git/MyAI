@@ -1,0 +1,72 @@
+{
+  "format": "myai-voice-choices-v1",
+  "scope": "Public Piper voices, loaded on this device only after the person chooses one; never personal data",
+  "source": {
+    "repo": "rhasspy/piper-voices",
+    "revision": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+    "license": "Repository MIT; each voice's dataset licence is in its MODEL_CARD and below"
+  },
+  "voices": [
+    {
+      "id": "thorsten",
+      "name": "Thorsten",
+      "language": "de",
+      "description": "Männlich, Deutsch (eingebaut)",
+      "builtin": true
+    },
+    {
+      "id": "kerstin",
+      "name": "Kerstin",
+      "language": "de",
+      "description": "Weiblich, Deutsch",
+      "license": "Datensatz CC0 (OHF-Voice voice-datasets); feinabgestimmt aus hifi_tts_92 (Hi-Fi TTS, CC BY 4.0, Namensnennung in docs/voice-notices/VOICE-CHOICES.md)",
+      "files": [
+        {
+          "path": "de_DE-kerstin-medium.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/cf910fb59f1d79ab3b625a63993a108751c6c25d/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d"
+        },
+        {
+          "path": "de_DE-kerstin-medium.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/cf910fb59f1d79ab3b625a63993a108751c6c25d/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx.json",
+          "bytes": 5459,
+          "sha256": "8e86846ab0c5c5403c25125e3a505841eec4a52eed7d2babf904990883f7e83d"
+        },
+        {
+          "path": "MODEL_CARD",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/cf910fb59f1d79ab3b625a63993a108751c6c25d/de/de_DE/kerstin/medium/MODEL_CARD",
+          "bytes": 388,
+          "sha256": "839e83403012b52b1507510f28da2e782654b25d618aa99cabae5ae1a5e1a3b3"
+        }
+      ]
+    },
+    {
+      "id": "linda",
+      "name": "Linda",
+      "language": "en",
+      "description": "Weiblich, Englisch (für englische Antworten)",
+      "license": "Datensatz Public Domain (LJ Speech)",
+      "files": [
+        {
+          "path": "en_US-ljspeech-medium.onnx",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/cf910fb59f1d79ab3b625a63993a108751c6c25d/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx",
+          "bytes": 63531379,
+          "sha256": "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22"
+        },
+        {
+          "path": "en_US-ljspeech-medium.onnx.json",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/cf910fb59f1d79ab3b625a63993a108751c6c25d/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx.json",
+          "bytes": 4972,
+          "sha256": "141d612cc0a95ed7efc1ca936b845c2364967f2e9217c5dbfcf69fc4d6c65860"
+        },
+        {
+          "path": "MODEL_CARD",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/cf910fb59f1d79ab3b625a63993a108751c6c25d/en/en_US/ljspeech/medium/MODEL_CARD",
+          "bytes": 517,
+          "sha256": "fbee1529c89d36b3fe76d7e9f3f832dce17f44900a52d76a9bda735654766b4d"
+        }
+      ]
+    }
+  ]
+}

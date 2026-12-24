@@ -1,0 +1,745 @@
+{
+  "schema_version": 1,
+  "bereiche": [
+    {
+      "id": "ki",
+      "titel": "KI für Antworten",
+      "satz": "Einer reicht. Ein Konto genügt, damit MyAI antwortet; ein zweites für dieselben Antworten brauchst du nicht.",
+      "gruppen": [
+        {"id": "ki-konto", "titel": "Viele Modelle mit einem Konto", "satz": "Ein Konto, Modelle mehrerer Hersteller."},
+        {"id": "ki-hersteller", "titel": "Modelle direkt vom Hersteller", "satz": "Das Konto gehört zu den Modellen eines Herstellers."},
+        {"id": "ki-geraet", "titel": "Auf deinem Gerät", "satz": "Läuft bei dir oder auf einem Server, den du selbst angibst."}
+      ]
+    },
+    {
+      "id": "suche",
+      "titel": "Suche im Internet",
+      "satz": "Einer reicht. Ein Suchdienst genügt; MyAI wechselt nie von selbst.",
+      "gruppen": [
+        {"id": "suche-dienste", "titel": "", "satz": ""}
+      ]
+    }
+  ],
+  "dienste": [
+    {
+      "id": "openai",
+      "gruppe": "ki-hersteller",
+      "liefert": "GPT-Modelle direkt von OpenAI",
+      "kosten": [{"art": "verbrauch", "detail": "mit vorab gekauftem Guthaben"}],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "kein_training",
+        "training": "Nutzt deine Eingaben laut OpenAI nicht fürs Training, außer du stimmst ausdrücklich zu.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Bis zu 30 Tage zur Missbrauchsüberwachung; Dateien und Threads, bis du sie löschst.",
+        "land": "USA (OpenAI OpCo, LLC, San Francisco); im Europäischen Wirtschaftsraum tritt OpenAI Ireland auf.",
+        "abschalten": {"moeglich": "nicht_noetig", "wo": "Ist standardmäßig aus; nur mit deiner ausdrücklichen Zustimmung dürfen Daten geteilt werden."}
+      },
+      "links": {
+        "datenschutz": "https://developers.openai.com/api/docs/guides/your-data",
+        "preise": "https://developers.openai.com/api/docs/pricing",
+        "bedingungen": "https://openai.com/policies/business-terms/"
+      },
+      "quellen": [
+        "https://developers.openai.com/api/docs/guides/your-data",
+        "https://developers.openai.com/api/docs/pricing",
+        "https://developers.openai.com/api/docs/guides/rate-limits",
+        "https://openai.com/enterprise-privacy/",
+        "https://openai.com/policies/business-terms/",
+        "https://openai.com/policies/privacy-policy/"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "anthropic",
+      "gruppe": "ki-hersteller",
+      "liefert": "Modelle direkt von Anthropic",
+      "kosten": [{"art": "verbrauch", "detail": "Guthaben ab 5 $; einen kostenlosen Zugang gibt es laut Anbieter nicht"}],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "kein_training",
+        "training": "Nutzt deine Eingaben laut Anthropic standardmäßig nicht fürs Training.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Wird nach spätestens 30 Tagen gelöscht; bei Regelverstößen bis zu 2 Jahre, bei Rückmeldungen (Daumen) bis zu 5 Jahre.",
+        "land": "USA (Anthropic PBC, San Francisco); im Europäischen Wirtschaftsraum, in Großbritannien und der Schweiz tritt Anthropic Ireland auf.",
+        "abschalten": {"moeglich": "nicht_noetig", "wo": "Ist standardmäßig aus."}
+      },
+      "links": {
+        "datenschutz": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training",
+        "preise": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "bedingungen": "https://www.anthropic.com/legal/commercial-terms"
+      },
+      "quellen": [
+        "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training",
+        "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://www.anthropic.com/legal/commercial-terms",
+        "https://www.anthropic.com/legal/privacy"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "gemini",
+      "gruppe": "ki-hersteller",
+      "liefert": "Gemini-Modelle über Google AI Studio",
+      "kosten": [
+        {"art": "kostenlos_bis", "detail": "zum Limit des Gratis-Tarifs"},
+        {"art": "verbrauch", "detail": "im bezahlten Tarif"}
+      ],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "haengt_ab",
+        "haengt_ab_von": "tarif",
+        "training": "Im Gratis-Tarif nutzt Google deine Eingaben, um seine Produkte zu verbessern, und Mitarbeiter können sie lesen. Im bezahlten Tarif nutzt Google sie dafür laut eigener Angabe nicht.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Im bezahlten Tarif wird „für eine begrenzte Zeit“ protokolliert; die Dauer steht nicht dabei. Im Gratis-Tarif: Keine klare Angabe.",
+        "land": "Keine klare Angabe. Daten können laut Bedingungen in jedem Land zwischengespeichert werden, in dem Google Einrichtungen hat.",
+        "abschalten": {"moeglich": "ja", "wo": "Den bezahlten Tarif nutzen: Dafür verknüpfst du bei Google ein Abrechnungskonto."}
+      },
+      "links": {
+        "datenschutz": "https://aistudio.google.com/docs/terms",
+        "preise": "https://aistudio.google.com/docs/pricing",
+        "bedingungen": "https://aistudio.google.com/docs/terms"
+      },
+      "quellen": [
+        "https://aistudio.google.com/docs/pricing",
+        "https://aistudio.google.com/docs/terms",
+        "https://aistudio.google.com/docs/billing",
+        "https://aistudio.google.com/docs/rate-limits"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "openrouter",
+      "gruppe": "ki-konto",
+      "liefert": "Modelle vieler Hersteller, darunter kostenlose",
+      "kosten": [
+        {"art": "kostenlos_bis", "detail": "50 Anfragen am Tag (kostenlose Modelle)"},
+        {"art": "verbrauch", "detail": "mit Guthaben, ohne Abo; mit mindestens 10 $ Guthaben gehen 1000 Gratis-Anfragen am Tag"}
+      ],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "haengt_ab",
+        "haengt_ab_von": "modell",
+        "training": "OpenRouter nutzt deine Eingaben nicht fürs Training. Einige Anbieter hinter den Modellen dürfen das; das steht am jeweiligen Modell.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast; OpenRouter leitet sie an den Anbieter des gewählten Modells weiter.",
+        "speicherdauer": "OpenRouter speichert deine Eingaben nur, wenn du das Protokollieren ausdrücklich einschaltest. Beim Anbieter des Modells: Keine klare Angabe.",
+        "land": "USA (OpenRouter, Inc., New York); Daten können in die USA oder andere Länder außerhalb des Europäischen Wirtschaftsraums gehen.",
+        "abschalten": {"moeglich": "ja", "wo": "In den Datenschutz-Einstellungen bei OpenRouter lässt sich getrennt für bezahlte und kostenlose Modelle einstellen, welche Anbieter deine Eingaben bekommen dürfen."}
+      },
+      "links": {
+        "datenschutz": "https://openrouter.ai/privacy",
+        "preise": "https://openrouter.ai/pricing",
+        "bedingungen": "https://openrouter.ai/terms"
+      },
+      "quellen": [
+        "https://openrouter.ai/privacy",
+        "https://openrouter.ai/terms",
+        "https://openrouter.ai/pricing",
+        "https://openrouter.ai/docs/guides/privacy/logging",
+        "https://openrouter.ai/docs/api-reference/limits"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "together",
+      "gruppe": "ki-konto",
+      "liefert": "Viele Modelle, bezahlt je Antwort",
+      "kosten": [{"art": "verbrauch", "detail": "mit vorab gekauftem Guthaben (ab 15 $), ohne Abo"}],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "kein_training",
+        "training": "Nutzt deine Daten laut Together AI nicht fürs Training, wenn du nicht ausdrücklich zustimmst.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Keine feste Dauer: „nur so lange wie nötig“. Mit der Einstellung „Zero Data Retention“ speichert Together nichts.",
+        "land": "USA (Together Computer, Inc., Delaware, San Francisco). Wo die Daten verarbeitet werden: Keine klare Angabe.",
+        "abschalten": {"moeglich": "ja", "wo": "In den Datenschutz-Einstellungen bei Together AI (Zero Data Retention einschalten)."}
+      },
+      "links": {
+        "datenschutz": "https://www.together.ai/privacy",
+        "preise": "https://www.together.ai/pricing",
+        "bedingungen": "https://www.together.ai/terms-of-service"
+      },
+      "quellen": [
+        "https://www.together.ai/privacy",
+        "https://www.together.ai/terms-of-service",
+        "https://www.together.ai/pricing",
+        "https://docs.together.ai/docs/billing",
+        "https://docs.together.ai/docs/rate-limits"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "deepseek",
+      "gruppe": "ki-hersteller",
+      "liefert": "Chat- und Denkmodelle von DeepSeek",
+      "kosten": [{"art": "verbrauch", "detail": "mit vorab gekauftem Guthaben"}],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "unklar",
+        "training": "Keine klare Angabe für den Schlüssel-Zugang. Die Datenschutzerklärung nennt Training mit Eingaben, sagt aber nicht ausdrücklich, ob das auch hier gilt.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Keine feste Dauer: solange du ein Konto hast.",
+        "land": "China: DeepSeek speichert und verarbeitet Daten laut Datenschutzerklärung in der Volksrepublik China.",
+        "abschalten": {"moeglich": "keine_angabe", "wo": "Die Erklärung nennt ein Widerspruchsrecht gegen Training; ob und wo das beim Schlüssel-Zugang geht, steht nicht da."}
+      },
+      "links": {
+        "datenschutz": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+        "preise": "https://api-docs.deepseek.com/quick_start/pricing",
+        "bedingungen": "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html"
+      },
+      "quellen": [
+        "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+        "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html",
+        "https://api-docs.deepseek.com/quick_start/pricing"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "mistral",
+      "gruppe": "ki-hersteller",
+      "liefert": "Modelle von Mistral, einem Unternehmen aus Frankreich",
+      "kosten": [{"art": "verbrauch", "detail": "ohne Abo; im Gratis-Zugang ist die Schlüssel-Nutzung nicht enthalten"}],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "teils", "zusatz": "Mistral nennt einige Modelle mit offenen Gewichten."},
+      "datenschutz": {
+        "stufe": "haengt_ab",
+        "haengt_ab_von": "tarif",
+        "training": "Im Gratis-Modus darf Mistral deine Eingaben fürs Training nutzen. Beim bezahlten Zugang kannst du jederzeit widersprechen; ob es vorher an oder aus ist, steht nicht klar da.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Keine klare Angabe. Auf Antrag und nur beim bezahlten Zugang gibt es „Zero Data Retention“ (nichts wird gespeichert).",
+        "land": "Frankreich (Unternehmen in Paris); Daten liegen standardmäßig in der EU.",
+        "abschalten": {"moeglich": "ja", "wo": "Im Admin-Bereich bei Mistral unter „Privacy“ den Schalter „Anonymous improvement data“ ausschalten (gilt getrennt für den Schlüssel-Zugang)."}
+      },
+      "links": {
+        "datenschutz": "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models",
+        "preise": "https://mistral.ai/pricing",
+        "bedingungen": "https://legal.mistral.ai/terms/commercial-terms-of-service"
+      },
+      "quellen": [
+        "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models",
+        "https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training",
+        "https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr",
+        "https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data",
+        "https://docs.mistral.ai/deployment/laplateforme/tier/",
+        "https://legal.mistral.ai/terms/commercial-terms-of-service",
+        "https://mistral.ai/pricing"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "groq",
+      "gruppe": "ki-konto",
+      "liefert": "Sehr schnelle Antworten für ausgewählte Modelle",
+      "kosten": [
+        {"art": "kostenlos_bis", "detail": "zum Limit des Gratis-Tarifs"},
+        {"art": "verbrauch", "detail": "im Entwickler-Tarif, monatlich abgerechnet"}
+      ],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "ja", "zusatz": "Groq betreibt Modelle anderer Entwickler, die offen verfügbar sind."},
+      "datenschutz": {
+        "stufe": "kein_training",
+        "training": "Groq darf deine Eingaben und Antworten laut Vertrag nicht fürs Training nutzen.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Standardmäßig wird nichts gespeichert; Systemprotokolle bis zu 30 Tage bei Fehlern oder Missbrauch.",
+        "land": "USA (Groq LLC, Mountain View, Kalifornien); Protokolle liegen in den USA.",
+        "abschalten": {"moeglich": "nicht_noetig", "wo": "Training ist ausgeschlossen. „Zero Data Retention“ lässt sich unter „Data Controls“ bei Groq einschalten."}
+      },
+      "links": {
+        "datenschutz": "https://console.groq.com/docs/your-data",
+        "preise": "https://groq.com/pricing",
+        "bedingungen": "https://console.groq.com/docs/legal/services-agreement"
+      },
+      "quellen": [
+        "https://console.groq.com/docs/your-data",
+        "https://console.groq.com/docs/legal/services-agreement",
+        "https://console.groq.com/docs/billing-faqs",
+        "https://console.groq.com/docs/rate-limits",
+        "https://groq.com/privacy-policy"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "ollama",
+      "gruppe": "ki-konto",
+      "liefert": "Offene Modelle, die Ollama für dich in der Cloud betreibt",
+      "kosten": [
+        {"art": "verbrauch", "detail": "je Anfrage, ohne Abo"},
+        {"art": "abo", "detail": "Pro ab 20 $ im Monat mit Guthaben"}
+      ],
+      "open_source": {"wert": "keine_angabe", "zusatz": "Die Ollama-Software ist Open Source (MIT-Lizenz); ob das auch für den Cloud-Dienst gilt, steht nicht da."},
+      "offene_modelle": {"wert": "ja", "zusatz": "Ollama nennt „die neuesten offenen Modelle“."},
+      "datenschutz": {
+        "stufe": "kein_training",
+        "training": "Ollama nutzt deine Eingaben und Antworten laut eigener Angabe nicht fürs Training.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Wird laut Ollama nicht gespeichert, nur kurz zur Bearbeitung verarbeitet („Zero Data Retention“).",
+        "land": "USA (Ollama Inc., Kalifornien); Verarbeitung hauptsächlich in den USA, möglicherweise auch in Europa.",
+        "abschalten": {"moeglich": "nicht_noetig", "wo": "Ist laut Ollama nicht vorgesehen."}
+      },
+      "links": {
+        "datenschutz": "https://ollama.com/privacy",
+        "preise": "https://ollama.com/pricing",
+        "bedingungen": "https://ollama.com/terms"
+      },
+      "quellen": [
+        "https://ollama.com/privacy",
+        "https://ollama.com/terms",
+        "https://ollama.com/pricing",
+        "https://docs.ollama.com/cloud",
+        "https://github.com/ollama/ollama"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "fireworks",
+      "gruppe": "ki-konto",
+      "liefert": "Offene Modelle, schnell in der Cloud",
+      "kosten": [{"art": "verbrauch", "detail": "mit vorab gekauftem Guthaben"}],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "ja", "zusatz": "Fireworks nennt „offene Modelle“ als Teil des Angebots."},
+      "datenschutz": {
+        "stufe": "kein_training",
+        "training": "Nutzt deine Eingaben laut Fireworks nicht fürs Training, wenn du nicht ausdrücklich zustimmst.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Bei offenen Modellen wird standardmäßig nichts gespeichert. Ausnahmen: Stapelverarbeitung und Gespeichertes bei der Responses-Schnittstelle (bis zu 30 Tage).",
+        "land": "Server in den USA. Sitz des Unternehmens: Keine klare Angabe.",
+        "abschalten": {"moeglich": "nicht_noetig", "wo": "Training gibt es nur mit deiner ausdrücklichen Zustimmung."}
+      },
+      "links": {
+        "datenschutz": "https://docs.fireworks.ai/guides/security_compliance/data_handling",
+        "preise": "https://fireworks.ai/pricing",
+        "bedingungen": "https://fireworks.ai/terms-of-service"
+      },
+      "quellen": [
+        "https://fireworks.ai/privacy-policy",
+        "https://docs.fireworks.ai/guides/security_compliance/data_handling",
+        "https://fireworks.ai/pricing",
+        "https://fireworks.ai/terms-of-service"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "grok",
+      "gruppe": "ki-hersteller",
+      "liefert": "Grok-Modelle von xAI",
+      "kosten": [{"art": "verbrauch", "detail": "Preise je Million Wortteile"}],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "kein_training",
+        "training": "Trainiert laut xAI nie mit deinen Eingaben und Antworten, wenn du nicht ausdrücklich zustimmst.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "30 Tage zur Missbrauchsprüfung, danach automatisch gelöscht. „Zero Data Retention“ lässt sich in der Konsole einschalten.",
+        "land": "Keine klare Angabe zum Sitz. Der Ort der Verarbeitung ist nicht garantiert; ein Zugang nur für die USA kostet 10 % mehr.",
+        "abschalten": {"moeglich": "nicht_noetig", "wo": "Training gibt es nur mit deiner ausdrücklichen Zustimmung."}
+      },
+      "links": {
+        "datenschutz": "https://docs.grok.com/docs/resources/faq-api/security",
+        "preise": "https://docs.grok.com/docs/models"
+      },
+      "quellen": [
+        "https://docs.grok.com/docs/resources/faq-api/security",
+        "https://docs.grok.com/docs/models",
+        "https://docs.grok.com/developers/regions"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "zhipu",
+      "gruppe": "ki-hersteller",
+      "liefert": "GLM-Modelle von Z.AI (Zhipu)",
+      "kosten": [
+        {"art": "kostenlos_teils", "detail": "Einzelne Modelle sind ohne Preis gelistet."},
+        {"art": "verbrauch", "detail": "Preise je Million Wortteile"}
+      ],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "kein_training",
+        "training": "Trainiert laut Z.AI nicht mit deinen Eingaben, außer wenn es nötig ist, um Missbrauch zu verhindern.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Keine feste Dauer, nur soweit für den Dienst nötig. „Zero Data Retention“ nur per gesonderter schriftlicher Vereinbarung.",
+        "land": "Singapur (JINGSHENG HENGXING TECHNOLOGY PTE.LTD); Verarbeitung im Allgemeinen in Singapur.",
+        "abschalten": {"moeglich": "nicht_noetig", "wo": "Für den Schlüssel-Zugang steht Training nicht an; das Abschalten in den Einstellungen gilt nur für die Verbraucher-Dienste."}
+      },
+      "links": {
+        "datenschutz": "https://docs.z.ai/legal-agreement/privacy-policy",
+        "preise": "https://docs.z.ai/guides/overview/pricing",
+        "bedingungen": "https://docs.z.ai/legal-agreement/terms-of-use"
+      },
+      "quellen": [
+        "https://docs.z.ai/legal-agreement/privacy-policy",
+        "https://docs.z.ai/guides/overview/pricing",
+        "https://docs.z.ai/legal-agreement/terms-of-use"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "zhipu-z-ai-coding-plan",
+      "gruppe": "ki-hersteller",
+      "liefert": "Abo für Programmier-Werkzeuge mit GLM-Modellen; laut Anbieter nur dort erlaubt",
+      "kosten": [{"art": "abo", "detail": "ab 18 $ im Monat, mit Limits je 5 Stunden und je Woche"}],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "unklar",
+        "training": "Keine klare Angabe. Die Bedingungen trennen Verbraucher-Dienste (Z.AI darf Inhalte nutzen, um Dienste zu verbessern) von Geschäftskunden (kein Training); das Abo wird keiner Seite klar zugeordnet.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Keine klare Angabe.",
+        "land": "Singapur laut Datenschutzerklärung von Z.AI; ob das für das Abo gilt, steht nicht da.",
+        "abschalten": {"moeglich": "keine_angabe", "wo": ""}
+      },
+      "links": {
+        "datenschutz": "https://docs.z.ai/legal-agreement/privacy-policy",
+        "preise": "https://docs.z.ai/devpack/overview",
+        "bedingungen": "https://docs.z.ai/devpack/faq"
+      },
+      "quellen": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/devpack/faq",
+        "https://docs.z.ai/legal-agreement/privacy-policy",
+        "https://docs.z.ai/legal-agreement/terms-of-use"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "opencode",
+      "gruppe": "ki-konto",
+      "liefert": "Ausgewählte Modelle verschiedener Hersteller über ein Konto",
+      "kosten": [
+        {"art": "kostenlos_teils", "detail": "Einzelne Gratis-Modelle; ihre Gratis-Zeit ist befristet."},
+        {"art": "verbrauch", "detail": "je Anfrage mit Guthaben, ohne Abo"}
+      ],
+      "open_source": {"wert": "keine_angabe", "zusatz": "Die Software OpenCode ist Open Source (MIT-Lizenz); der Dienst Zen läuft als gehosteter Dienst und gehört laut Datenschutzerklärung nicht dazu."},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "haengt_ab",
+        "haengt_ab_von": "modell",
+        "training": "Standardmäßig wird nichts gespeichert, mit Ausnahmen. In der Gratis-Zeit eines Modells dürfen gesammelte Daten zum Verbessern des Modells genutzt werden.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast; sie gehen an den Anbieter des gewählten Modells.",
+        "speicherdauer": "Standardmäßig keine Speicherung („Zero retention by default“), mit Ausnahmen je Modell.",
+        "land": "USA (Anomaly Innovations, Inc., San Francisco); die Modelle laufen in den USA und der EU.",
+        "abschalten": {"moeglich": "ja", "wo": "In den Einstellungen deines Kontos bei OpenCode wählst du, ob ein Modell mit deinen Daten trainieren darf."}
+      },
+      "links": {
+        "datenschutz": "https://opencode.ai/legal/privacy-policy",
+        "preise": "https://opencode.ai/docs/console/models/",
+        "bedingungen": "https://opencode.ai/legal/terms-of-service"
+      },
+      "quellen": [
+        "https://opencode.ai/zen",
+        "https://opencode.ai/docs/console/models/",
+        "https://opencode.ai/legal/privacy-policy",
+        "https://github.com/anomalyco/opencode"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "opencode-opencode-go",
+      "gruppe": "ki-konto",
+      "liefert": "Abo mit offenen Modellen und festen Limits",
+      "kosten": [{"art": "abo", "detail": "10 $ im Monat (Plus 40 $), jederzeit kündbar"}],
+      "open_source": {"wert": "keine_angabe", "zusatz": "Die Software OpenCode ist Open Source (MIT-Lizenz); für das Abo Go steht das nicht da."},
+      "offene_modelle": {"wert": "ja", "zusatz": "OpenCode: „Go includes open-weight models“."},
+      "datenschutz": {
+        "stufe": "haengt_ab",
+        "haengt_ab_von": "modell",
+        "training": "Standardmäßig sperrt Go Zugänge, die mit deinen Anfragen trainieren. Training und Speicherung unterscheiden sich je Modell.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast; sie gehen an den Anbieter des gewählten Modells.",
+        "speicherdauer": "Keine klare Angabe; hängt vom Modell ab.",
+        "land": "USA (Anomaly Innovations, Inc., San Francisco); die Modelle laufen in den USA und der EU.",
+        "abschalten": {"moeglich": "ja", "wo": "In den Einstellungen unter „Privacy“ bei OpenCode ändern Besitzer oder Admins, ob Training erlaubt ist."}
+      },
+      "links": {
+        "datenschutz": "https://opencode.ai/legal/privacy-policy",
+        "preise": "https://opencode.ai/go",
+        "bedingungen": "https://opencode.ai/legal/terms-of-service"
+      },
+      "quellen": [
+        "https://opencode.ai/go",
+        "https://opencode.ai/legal/privacy-policy",
+        "https://github.com/anomalyco/opencode"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "nvidia",
+      "gruppe": "ki-konto",
+      "liefert": "Modelle verschiedener Hersteller, nur zum Ausprobieren",
+      "kosten": [{"art": "kostenlos_bis", "detail": "zum Ende des Testguthabens"}],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "training",
+        "training": "NVIDIA darf Eingaben und Antworten nutzen, um seine Produkte und Dienste zu verbessern, auch KI-Modelle.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Nach der Sitzung nicht gespeichert, außer bei bestimmten Diensten (30 Tage); die Nutzung wird zur Sicherheit protokolliert.",
+        "land": "USA (NVIDIA Corporation, Santa Clara, Kalifornien).",
+        "abschalten": {"moeglich": "keine_angabe", "wo": ""}
+      },
+      "links": {
+        "datenschutz": "https://www.nvidia.com/en-us/about-nvidia/privacy-policy/",
+        "preise": "https://build.nvidia.com/",
+        "bedingungen": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf"
+      },
+      "quellen": [
+        "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf",
+        "https://www.nvidia.com/en-us/about-nvidia/privacy-policy/",
+        "https://build.nvidia.com/",
+        "https://developer.nvidia.com/legal/terms"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "venice",
+      "gruppe": "ki-konto",
+      "liefert": "Viele Modelle, auf Wunsch ohne Speicherung",
+      "kosten": [
+        {"art": "verbrauch", "detail": "mit Guthaben"},
+        {"art": "abo", "detail": "Pro, Pro Plus und Max, monatlich"}
+      ],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "teils", "zusatz": "Venice nennt „Uncensored open-source models“; dazu kommen Modelle anderer Hersteller."},
+      "datenschutz": {
+        "stufe": "haengt_ab",
+        "haengt_ab_von": "modell",
+        "training": "Venice darf und lässt Dritte laut Bedingungen nicht mit deinen Inhalten trainieren. Ob ein Modell deine Eingaben speichert, hängt von seiner Stufe ab.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Bei „Private“-Modellen wird nichts gespeichert; bei „Anonymous“-Modellen anderer Anbieter solltest du annehmen, dass der Anbieter speichert.",
+        "land": "USA (Venice, Sheridan, Wyoming laut Seitenangabe); Ort der Verarbeitung: Keine klare Angabe.",
+        "abschalten": {"moeglich": "nicht_noetig", "wo": "Venice sagt zu, dass nicht für das Training genutzt wird."}
+      },
+      "links": {
+        "datenschutz": "https://venice.ai/privacy",
+        "preise": "https://venice.ai/pricing",
+        "bedingungen": "https://venice.ai/legal/tos"
+      },
+      "quellen": [
+        "https://venice.ai/privacy",
+        "https://venice.ai/pricing",
+        "https://venice.ai/legal/tos",
+        "https://docs.venice.ai/"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "kimi-code",
+      "gruppe": "ki-hersteller",
+      "liefert": "Abo für Programmier-Werkzeuge mit Modellen von Moonshot",
+      "kosten": [
+        {"art": "abo", "detail": "monatlich oder jährlich mit Limits; die Preise stehen nicht lesbar auf der Seite"},
+        {"art": "verbrauch", "detail": "als „Extra Usage“, wenn das Kontingent aufgebraucht ist"}
+      ],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "unklar",
+        "training": "Keine klare Angabe für Kimi Code. Die allgemeinen Bedingungen von Moonshot erlauben, Eingaben auch zum Trainieren und Verbessern der KI zu nutzen; ein Widerspruch geht per E-Mail an Moonshot.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast.",
+        "speicherdauer": "Keine klare Angabe.",
+        "land": "Singapur (Moonshot AI PTE. LTD.) laut Bedingungen; Ort der Verarbeitung: Keine klare Angabe.",
+        "abschalten": {"moeglich": "keine_angabe", "wo": ""}
+      },
+      "links": {
+        "datenschutz": "https://platform.kimi.ai/docs/agreement/userprivacy.md",
+        "preise": "https://www.kimi.com/code/docs/en/kimi-code/membership.html",
+        "bedingungen": "https://platform.kimi.ai/docs/agreement/modeluse"
+      },
+      "quellen": [
+        "https://www.kimi.com/code/docs/en/",
+        "https://www.kimi.com/code/docs/en/kimi-code/membership.html",
+        "https://platform.kimi.ai/docs/guide/product-plans.md",
+        "https://platform.kimi.ai/docs/agreement/userprivacy.md",
+        "https://platform.kimi.ai/docs/agreement/modeluse"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "local",
+      "gruppe": "ki-geraet",
+      "liefert": "Modelle, die auf diesem Gerät laufen",
+      "kosten": [{"art": "kostenlos", "detail": "Die Software kostet nichts; Rechenleistung und Speicherplatz sind deine."}],
+      "open_source": {"wert": "ja", "zusatz": "Die Software Ollama steht unter der MIT-Lizenz."},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "geraet",
+        "training": "Nichts verlässt dein Gerät; MyAI erlaubt hier nur Adressen auf diesem Gerät.",
+        "gesendet": "Deine Nachricht und der Zusammenhang gehen nur an das Programm auf diesem Gerät.",
+        "speicherdauer": "Bei dir; du bestimmst es selbst.",
+        "land": "Dein Gerät.",
+        "abschalten": {"moeglich": "nicht_noetig", "wo": "Es gibt keinen Anbieter, der trainieren könnte."}
+      },
+      "links": {},
+      "eigener_betrieb": true,
+      "quellen": ["https://github.com/ollama/ollama"],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "custom",
+      "gruppe": "ki-geraet",
+      "liefert": "Ein eigener KI-Server mit https-Adresse",
+      "kosten": [{"art": "keine_angabe", "detail": ""}],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "haengt_ab",
+        "haengt_ab_von": "server",
+        "training": "Hängt vom Server ab; frag den Betreiber.",
+        "gesendet": "Deine Nachricht und der Zusammenhang, den du für die Antwort gewählt hast, gehen an die Adresse, die du einträgst.",
+        "speicherdauer": "Keine klare Angabe; das bestimmt der Betreiber des Servers.",
+        "land": "Keine klare Angabe; das hängt vom Server ab.",
+        "abschalten": {"moeglich": "keine_angabe", "wo": ""}
+      },
+      "links": {},
+      "eigener_betrieb": true,
+      "quellen": [],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "brave",
+      "gruppe": "suche-dienste",
+      "liefert": "Suchergebnisse von Brave Search",
+      "kosten": [
+        {"art": "kostenlos_bis", "detail": "5 $ Guthaben im Monat (etwa 1 000 Suchen)"},
+        {"art": "verbrauch", "detail": "danach mit Guthaben, 5 $ je 1 000 Suchen"}
+      ],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "unklar",
+        "training": "Keine klare Angabe, ob Brave Suchanfragen zum Training nutzt. Aufgerufene Webseiten erhalten die Seitenanfrage.",
+        "gesendet": "Deine Suchbegriffe und dein Suchschlüssel.",
+        "speicherdauer": "Suchprotokolle bis zu 90 Tage für Abrechnung, Fehlersuche und Missbrauchsschutz; „Zero Data Retention“ gibt es nur für Unternehmenskunden.",
+        "land": "USA (Brave Software Inc.); Ort der Verarbeitung: Keine klare Angabe.",
+        "abschalten": {"moeglich": "keine_angabe", "wo": ""}
+      },
+      "links": {
+        "datenschutz": "https://api-dashboard.search.brave.com/documentation/resources/privacy-notice",
+        "preise": "https://api-dashboard.search.brave.com/app/plans",
+        "bedingungen": "https://api-dashboard.search.brave.com/documentation/resources/terms-of-service"
+      },
+      "quellen": [
+        "https://brave.com/search/api/",
+        "https://api-dashboard.search.brave.com/app/plans",
+        "https://api-dashboard.search.brave.com/documentation/resources/privacy-notice",
+        "https://api-dashboard.search.brave.com/documentation/resources/terms-of-service"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "openrouter-suche",
+      "gruppe": "suche-dienste",
+      "konto_von": "openrouter",
+      "liefert": "Suche über dein OpenRouter-Konto",
+      "kosten": [{"art": "verbrauch", "detail": "etwa 1 Cent je Suche; die Suche selbst kostet laut OpenRouter 0,7 Cent"}],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "unklar",
+        "training": "OpenRouter nutzt Eingaben nicht fürs Training. Die Suche läuft über ein kleines Modell und eine Suchmaschine eines Dritten; deren Regeln stehen nicht auf den gelesenen Seiten.",
+        "gesendet": "Deine Suchbegriffe, über dein OpenRouter-Konto.",
+        "speicherdauer": "OpenRouter speichert Eingaben nur, wenn du das Protokollieren ausdrücklich einschaltest. Bei der Suchmaschine dahinter: Keine klare Angabe.",
+        "land": "USA (OpenRouter, Inc., New York).",
+        "abschalten": {"moeglich": "ja", "wo": "In den Datenschutz-Einstellungen bei OpenRouter."}
+      },
+      "links": {
+        "datenschutz": "https://openrouter.ai/privacy",
+        "preise": "https://openrouter.ai/docs/guides/features/plugins/web-search",
+        "bedingungen": "https://openrouter.ai/terms"
+      },
+      "quellen": [
+        "https://openrouter.ai/privacy",
+        "https://openrouter.ai/terms",
+        "https://openrouter.ai/docs/guides/features/plugins/web-search",
+        "https://openrouter.ai/docs/guides/privacy/logging"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "searxng",
+      "gruppe": "suche-dienste",
+      "liefert": "Suchergebnisse über deine eigene SearXNG-Adresse",
+      "kosten": [{"art": "kostenlos", "detail": "Die Software kostet nichts; was der Betrieb kostet, steht nicht da."}],
+      "open_source": {"wert": "ja", "zusatz": "Lizenz: GNU AGPL-3.0."},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "haengt_ab",
+        "haengt_ab_von": "server",
+        "training": "SearXNG selbst trackt und profiliert Nutzer laut Projekt nicht. Was der Betreiber deiner Adresse tut, hängt von ihm ab.",
+        "gesendet": "Deine Suchbegriffe gehen an deine SearXNG-Adresse; von dort an Suchmaschinen, die nur die Adresse der Instanz sehen.",
+        "speicherdauer": "Bei einer eigenen Instanz bestimmst du Protokolle selbst; bei einer fremden: Keine klare Angabe.",
+        "land": "Dort, wo die Instanz läuft.",
+        "abschalten": {"moeglich": "nicht_noetig", "wo": "Es gibt keinen Anbieter, der trainieren könnte, solange du die Instanz selbst betreibst."}
+      },
+      "links": {
+        "datenschutz": "https://docs.searxng.org/own-instance.html",
+        "preise": "https://docs.searxng.org/"
+      },
+      "quellen": [
+        "https://docs.searxng.org/",
+        "https://docs.searxng.org/own-instance.html",
+        "https://github.com/searxng/searxng"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "tavily",
+      "gruppe": "suche-dienste",
+      "liefert": "Suchergebnisse für KI-Anwendungen von Tavily",
+      "kosten": [
+        {"art": "kostenlos_bis", "detail": "1 000 Credits im Monat"},
+        {"art": "verbrauch", "detail": "danach 0,008 $ je Credit"}
+      ],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "training",
+        "training": "Tavily darf Teile deiner Suchanfragen nutzen, um seine Antworten künftig zu verbessern, und gibt sie an Suchdienste wie Google weiter.",
+        "gesendet": "Deine Suchbegriffe und dein Suchschlüssel.",
+        "speicherdauer": "Solange du ein Konto hast oder bis zu einer Löschanfrage; „Zero Data Retention“: Keine klare Angabe.",
+        "land": "USA (AlphaAI Technologies Inc., New York).",
+        "abschalten": {"moeglich": "keine_angabe", "wo": "Nur nach DSGVO lässt sich per E-Mail an Tavily widersprechen; ein Schalter für alle wird nicht genannt."}
+      },
+      "links": {
+        "datenschutz": "https://www.tavily.com/privacy",
+        "preise": "https://www.tavily.com/pricing",
+        "bedingungen": "https://www.tavily.com/terms"
+      },
+      "quellen": [
+        "https://www.tavily.com/privacy",
+        "https://www.tavily.com/terms",
+        "https://www.tavily.com/pricing",
+        "https://docs.tavily.com/"
+      ],
+      "geprueft": "2026-12-15"
+    },
+    {
+      "id": "shared",
+      "gruppe": "suche-dienste",
+      "liefert": "Ein Suchdienst, dessen Adresse du freigibst",
+      "kosten": [{"art": "keine_angabe", "detail": ""}],
+      "open_source": {"wert": "keine_angabe", "zusatz": ""},
+      "offene_modelle": {"wert": "keine_angabe", "zusatz": ""},
+      "datenschutz": {
+        "stufe": "haengt_ab",
+        "haengt_ab_von": "server",
+        "training": "Hängt vom Betreiber des Dienstes ab.",
+        "gesendet": "Mit deiner Freigabe: Suchbegriffe, Sprache und ein gewählter Zeitraum.",
+        "speicherdauer": "Keine klare Angabe; das bestimmt der Betreiber.",
+        "land": "Keine klare Angabe; das hängt vom Betreiber ab.",
+        "abschalten": {"moeglich": "ja", "wo": "Die Freigabe kannst du jederzeit widerrufen."}
+      },
+      "links": {},
+      "eigener_betrieb": true,
+      "quellen": [],
+      "geprueft": "2026-12-15"
+    }
+  ]
+}

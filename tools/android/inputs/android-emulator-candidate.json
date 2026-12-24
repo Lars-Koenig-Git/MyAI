@@ -1,0 +1,93 @@
+{
+  "format": "myai-android-emulator-candidate-v1",
+  "collected_at_utc": "2026-11-17T03:17:49Z",
+  "status": "metadata_verified_no_binary_download",
+  "target": {
+    "host_architecture": "x86_64",
+    "candidate_avd_package": "system-images;android-35;default;x86_64",
+    "candidate_api_level": 35,
+    "candidate_tag": "default",
+    "candidate_abi": "x86_64",
+    "reason": "The requested AOSP default image exists and is substantially smaller than the Google APIs image; the minimal Python service probe does not require Google APIs.",
+    "sdk_emulator_package": "emulator",
+    "emulator_revision": "37.3.9",
+    "emulator_channel": "stable license reference; newer 37.4.1 entry is preview-licensed and not selected"
+  },
+  "packages": {
+    "emulator_linux_x64": {
+      "package_path": "emulator",
+      "revision": "37.3.9",
+      "url": "https://dl.google.com/android/repository/emulator-linux_x64-16863232.zip",
+      "bytes": 350070672,
+      "publisher_checksum": {
+        "algorithm": "SHA-1",
+        "value": "5c3eeebb678f7f94a45a0b963409d8e875d1962d"
+      },
+      "license_reference": "android-sdk-license"
+    },
+    "api35_default_x86_64": {
+      "package_path": "system-images;android-35;default;x86_64",
+      "revision": "2",
+      "display_name": "Intel x86_64 Atom System Image",
+      "url": "https://dl.google.com/android/repository/sys-img/android/x86_64-35_r02.zip",
+      "bytes": 782404023,
+      "publisher_checksum": {
+        "algorithm": "SHA-1",
+        "value": "2d857d170c0d1b827149565da34b3383e5306f7f"
+      },
+      "license_reference": "android-sdk-license"
+    },
+    "api35_google_apis_x86_64_fallback": {
+      "package_path": "system-images;android-35;google_apis;x86_64",
+      "revision": "9",
+      "url": "https://dl.google.com/android/repository/sys-img/google_apis/x86_64-35_r09.zip",
+      "bytes": 1738815903,
+      "publisher_checksum": {
+        "algorithm": "SHA-1",
+        "value": "0103e6dab21290c4b9d16550a3ce99476f884eef"
+      },
+      "license_reference": "android-sdk-license",
+      "selected": false
+    }
+  },
+  "official_metadata": [
+    {
+      "url": "https://dl.google.com/android/repository/repository2-1.xml",
+      "purpose": "Android Emulator package metadata",
+      "bytes": 386895,
+      "sha256": "57489969e36723fc8085b00f10321f44a3bee93a0689c83befda216c7f86f18e"
+    },
+    {
+      "url": "https://dl.google.com/android/repository/sys-img/android/sys-img2-1.xml",
+      "purpose": "AOSP default system-image metadata",
+      "bytes": 183268,
+      "sha256": "ebf2d810d9e0c0b511ae49ee6e8c671a8fa67d210d06f5e3e068f83244ece435"
+    },
+    {
+      "url": "https://dl.google.com/android/repository/sys-img/google_apis/sys-img2-1.xml",
+      "purpose": "Google APIs fallback system-image metadata",
+      "bytes": 200144,
+      "sha256": "d48bd8404b8d5ab42d84cc0907dfb9e55c8a50194bb07c8a864c331375dd8b3a"
+    }
+  ],
+  "host_sandbox_indicators": {
+    "architecture": "x86_64",
+    "dev_kvm_exists": true,
+    "bwrap_path": "/usr/bin/bwrap",
+    "unshare_path": "/usr/bin/unshare",
+    "emulator_or_sdkmanager_executed": false,
+    "namespace_or_sandbox_capability_tested": false,
+    "note": "Tool presence and /dev/kvm existence do not prove that user namespaces, KVM access, or bwrap isolation are usable."
+  },
+  "runtime_isolation_candidate_not_verified": {
+    "approach": "Use a dedicated disposable runtime sandbox with user, mount, PID, IPC, UTS, and network namespaces; an isolated child HOME and empty ADB key/config paths; private /dev exposing only /dev/kvm; no USB devices/sysfs; and only explicitly bound emulator, SDK, test APK, and test artifacts.",
+    "adb": "If ADB is required, run its server only inside that sandbox and its private loopback namespace; do not connect to the host ADB server or physical devices.",
+    "network": "Keep network unavailable during runtime testing after packages are provisioned; use only private loopback if emulator control requires ADB.",
+    "limitations": [
+      "No bwrap or unshare invocation was attempted, so namespace availability and isolation behavior remain unproven.",
+      "The Android Emulator may require additional host libraries or device access; those must be identified before widening binds.",
+      "No emulator package, system image, SDK Manager, ADB, or device was downloaded, installed, or started.",
+      "This metadata candidate does not show that the Python 3.13.4/pydantic-core arm64 build runs; x86_64 runtime validation requires an x86_64 build of the same probe."
+    ]
+  }
+}

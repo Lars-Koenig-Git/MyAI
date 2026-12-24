@@ -1,0 +1,45 @@
+/* Terminal (myaiTerminal.js): Reiter, „+“ und die Fläche der Kommandozeile. Wird mit dem Bereich geladen. */
+#myai-terminal-modal .modal-content, #myai-terminal-modal .modal-body { display: flex; flex-direction: column; }
+#myai-terminal-modal .modal-body { flex: 1 1 0; min-height: 0; overflow: hidden; gap: 8px; }
+.myai-terminal-bar { display: flex; align-items: center; gap: 6px; }
+.myai-terminal-tabs { display: flex; gap: 4px; min-width: 0; overflow-x: auto; }
+.myai-terminal-entry { display: flex; flex: none; align-items: center; }
+#myai-terminal-modal .myai-terminal-bar button {
+  min-height: 36px;
+  min-width: 36px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--myai-muted-strong);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+#myai-terminal-modal .myai-terminal-tab { padding: 0 6px 0 12px; }
+#myai-terminal-modal .myai-terminal-entry:has([aria-selected="true"]) { border-radius: var(--radius-m); background: var(--myai-hover); }
+#myai-terminal-modal .myai-terminal-tab[aria-selected="true"] { color: var(--myai-ink); font-weight: 600; }
+#myai-terminal-modal .myai-terminal-bar button:hover { color: var(--myai-ink); background: var(--myai-hover); }
+#myai-terminal-modal .myai-terminal-bar button:focus-visible { outline: 2px solid var(--myai-violet); outline-offset: -2px; }
+#myai-terminal-modal .myai-terminal-new { font-size: 18px; }
+.myai-terminal-add { position: relative; flex: none; }
+.myai-terminal-menu {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  display: grid;
+  min-width: 200px;
+  padding: 6px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface);
+  box-shadow: var(--shadow-m);
+}
+#myai-terminal-modal .myai-terminal-menu button { padding: 0 12px; text-align: left; color: var(--myai-ink); }
+.myai-terminal-note { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.myai-terminal-note[hidden], .myai-terminal-screen[hidden] { display: none; }
+.myai-terminal-note p { margin: 0; color: var(--myai-muted-strong); }
+.myai-terminal-screens { position: relative; flex: 1 1 0; min-height: 0; }
+.myai-terminal-screen { position: absolute; inset: 0; overflow: hidden; }
+.myai-terminal-screen .xterm { height: 100%; background: transparent; }
+.myai-terminal-screen .xterm .xterm-viewport { background: transparent; }

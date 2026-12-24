@@ -1,0 +1,10 @@
+{
+  "https://cafe-lindner.example/karte": "seiten/lindner-karte.txt",
+  "https://cafe-lindner.example/wintermenue": "seiten/lindner-wintermenue.txt",
+  "https://cafe-haas.example/preise": "seiten/haas-karte.txt",
+  "https://cafe-moll.example/karte": "seiten/moll-karte.txt",
+  "https://cafe-moll.example/start": "seiten/moll-startseite.txt",
+  "https://stadtverzeichnis.example/cafes/moll": "seiten/moll-verzeichnis.txt",
+  "https://cafe-brandt.example/zeiten": "seiten/brandt-zeiten.txt",
+  "https://cafe-weiss.example/karte": "seiten/weiss-karte.txt"
+}

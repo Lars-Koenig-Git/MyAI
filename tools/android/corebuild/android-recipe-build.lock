@@ -1,0 +1,3 @@
+# Isolated PEP517 requirements for the bundled p4a android recipe only.
+Cython==3.0.12 --hash=sha256:879ae9023958d63c0675015369384642d0afb9c9d1f3473df9186c42f7a9d265
+setuptools==84.2.1 --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2

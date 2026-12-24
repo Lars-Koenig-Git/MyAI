@@ -1,0 +1,20 @@
+{
+  "revision": "f6fed6c58b5e0998b8e68c6610125e2d07d595a7",
+  "source_url": "https://codeload.github.com/csukuangfj/espeak-ng/tar.gz/f6fed6c58b5e0998b8e68c6610125e2d07d595a7",
+  "source_sha256": "c896631793627f790b22c19f7c90265a211b0968b5fc7caa47301e683f9354db",
+  "output_sha256": "91f0b5d51dc5bc4bdac3869bcdded8772b0333ae2c5155d8e4047ecb0892ffc0",
+  "cmake_options": {
+    "CMAKE_POLICY_VERSION_MINIMUM": "3.5",
+    "CMAKE_BUILD_TYPE": "Release",
+    "BUILD_ESPEAK_NG_EXE": "ON",
+    "BUILD_ESPEAK_NG_TESTS": "OFF",
+    "USE_ASYNC": "OFF",
+    "USE_MBROLA": "OFF",
+    "USE_LIBSONIC": "OFF",
+    "USE_LIBPCAUDIO": "OFF",
+    "USE_KLATT": "OFF",
+    "USE_SPEECHPLAYER": "OFF",
+    "EXTRA_cmn": "ON",
+    "EXTRA_ru": "ON"
+  }
+}

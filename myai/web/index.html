@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="de" class="myai-profile">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content, viewport-fit=cover" />
+  <title>MyAI</title>
+  <link rel="stylesheet" href="/static/tokens.css?v=20261212v1">
+  <link rel="stylesheet" href="/static/myai-base.css?v=20261210v10">
+  <link id="doc-proposal-styles" rel="stylesheet" href="/static/css/document-collaboration.css?v=20261223v51">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2L19.5 12.5L30 16L19.5 19.5L16 30L12.5 19.5L2 16L12.5 12.5Z' fill='%2334a8c9'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23eaf3fa'/%3E%3C/svg%3E">
+  <link rel="manifest" href="/static/manifest.json">
+  <meta name="theme-color" content="#0f1c2b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- Disable iOS / Android auto-linkifying of numbers (phone/date/address)
+       in email bodies — was wrapping random digits in <a href="tel:..."> with
+	       browser-default styling that didn't match the MyAI theme. -->
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <link rel="apple-touch-icon" href="/static/icons/myai.svg">
+  <script nonce="{{CSP_NONCE}}">
+  window._odysseusLoadTime = Date.now();
+  (function(){
+    try {
+      var t = JSON.parse(localStorage.getItem('odysseus-theme'));
+      // Studio Dark and Studio Light are MyAI's recommended defaults. Keep
+      // every other built-in or custom theme intact and paint it immediately.
+      var _studioThemes = {
+        dark: {bg:'#0f1c2b',fg:'#eaf3fa',panel:'#08111c',border:'#1f3346',red:'#34a8c9',studio:{surface:'#0f1c2b',raised:'#08111c',inset:'#0f1c2b',line:'#1f3346',ink:'#eaf3fa',muted:'#a8bed2',mutedStrong:'#d3e3f0',hover:'#16273a',accent:'#34a8c9',accentInk:'#5fcbe8',okInk:'#6cc78c',warnInk:'#e0a862',dangerInk:'#e4737c'}},
+        light: {bg:'#e9eef3',fg:'#0d1b28',panel:'#f9fbfd',border:'#c3cfda',red:'#0f6f8c',studio:{surface:'#e9eef3',raised:'#f9fbfd',inset:'#e0e7ee',line:'#c3cfda',ink:'#0d1b28',muted:'#44576a',mutedStrong:'#2d3f50',hover:'#d7e0e9',accent:'#0f6f8c',accentInk:'#0a5470',okInk:'#2f8450',warnInk:'#8a5a1c',dangerInk:'#b02f39'}}
+      };
+      if (!t || !t.colors) t = {name:'dark', colors:_studioThemes.dark};
+      var c = t.colors;
+      var _bgHex = /^#[0-9a-f]{6}$/i.test(c.bg || '') ? c.bg.slice(1) : '';
+      var _br = _bgHex ? parseInt(_bgHex.slice(0,2),16) : 0, _bg = _bgHex ? parseInt(_bgHex.slice(2,4),16) : 0, _bb = _bgHex ? parseInt(_bgHex.slice(4,6),16) : 0;
+      var _lightTheme = (_br * 299 + _bg * 587 + _bb * 114) / 1000 > 150;
+      document.documentElement.dataset.myaiStudioTheme = _lightTheme ? 'light' : 'dark';
+      var _st = c.studio || {surface:c.bg,raised:c.panel,inset:c.bg,line:c.border,ink:c.fg,muted:'color-mix(in srgb, '+c.fg+' 66%, '+c.bg+')',mutedStrong:'color-mix(in srgb, '+c.fg+' 82%, '+c.bg+')',hover:'color-mix(in srgb, '+c.fg+' 8%, '+c.bg+')',accent:c.red,accentInk:c.red,okInk:c.fg,warnInk:c.red,dangerInk:c.red};
+      var s = document.documentElement.style;
+      var _studioVars = {surface:'--myai-surface',raised:'--myai-surface-raised',inset:'--myai-surface-inset',line:'--myai-line',ink:'--myai-ink',muted:'--myai-muted',mutedStrong:'--myai-muted-strong',hover:'--myai-hover',accent:'--myai-magenta',accentInk:'--myai-violet',okInk:'--myai-success',warnInk:'--myai-amber',dangerInk:'--myai-danger'};
+      for (var _sk in _studioVars) s.setProperty(_studioVars[_sk], _st[_sk]);
+      s.setProperty('--myai-canvas', _st.surface);
+      if (t && t.colors) {
+        s.setProperty('--bg', c.bg);
+        s.setProperty('--fg', c.fg);
+        s.setProperty('--panel', c.panel);
+        s.setProperty('--border', c.border);
+        if (c.red) s.setProperty('--red', c.red);
+        // Set --brand-color now (= custom brand or the theme red) so the
+        // loading-screen ASCII wave shows its final colour from the first
+        // paint. Otherwise it starts on --red and visibly switches once the
+        // app boots and applyColors() fills --brand-color.
+        var _bc = (c.advanced && c.advanced.brandColor) || c.red;
+        if (_bc) s.setProperty('--brand-color', _bc);
+        // Match the mobile browser toolbar / status bar to the saved theme bg
+        // from the very first paint. Otherwise the hardcoded dark meta sits
+        // there during load and the bar "switches" colour once the app boots.
+        var mtc = document.querySelector('meta[name="theme-color"]');
+        if (mtc && c.bg) mtc.setAttribute('content', c.bg);
+	        // Update the MyAI spark favicon to match the active accent color.
+	        var ac = c.red || '#e06c75';
+	        var fav = document.querySelector("link[rel='icon']");
+	        if (fav) fav.href = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2L19.5 12.5L30 16L19.5 19.5L16 30L12.5 19.5L2 16L12.5 12.5Z' fill='" + ac + "'/><circle cx='16' cy='16' r='3' fill='" + (c.fg || '#eaf3fa') + "'/></svg>");
+        // Derive syntax highlighting colors from theme
+        function h2hsl(hex) {
+          hex = hex.replace('#','');
+          var r=parseInt(hex.substring(0,2),16)/255, g=parseInt(hex.substring(2,4),16)/255, b=parseInt(hex.substring(4,6),16)/255;
+          var mx=Math.max(r,g,b), mn=Math.min(r,g,b), h, sv, l=(mx+mn)/2;
+          if(mx===mn){h=sv=0}else{var d=mx-mn;sv=l>0.5?d/(2-mx-mn):d/(mx+mn);if(mx===r)h=((g-b)/d+(g<b?6:0))/6;else if(mx===g)h=((b-r)/d+2)/6;else h=((r-g)/d+4)/6}
+          return[h*360,sv*100,l*100];
+        }
+        function hsl2h(h,sv,l) {
+          h=((h%360)+360)%360;sv=Math.max(0,Math.min(100,sv))/100;l=Math.max(0,Math.min(100,l))/100;
+          var a=sv*Math.min(l,1-l);function f(n){var k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))}
+          function th(v){return Math.round(v*255).toString(16).padStart(2,'0')}
+          return'#'+th(f(0))+th(f(8))+th(f(4));
+        }
+        var fH=h2hsl(c.fg),bH=h2hsl(c.bg),rH=h2hsl(c.red||'#e06c75');
+        var dk=bH[2]<50;
+        s.setProperty('--hl-bg', hsl2h(bH[0],bH[1],dk?Math.max(bH[2]-4,0):Math.min(bH[2]+4,100)));
+        s.setProperty('--hl-fg', c.fg);
+        s.setProperty('--hl-keyword', hsl2h((rH[0]+280)%360,Math.min(rH[1]+10,80),dk?70:45));
+        s.setProperty('--hl-string', hsl2h(40,Math.min(fH[1]+20,70),dk?72:42));
+        s.setProperty('--hl-comment', hsl2h(fH[0],Math.max(fH[1]-20,5),(fH[2]*0.5+bH[2]*0.5)));
+        s.setProperty('--hl-function', hsl2h(210,Math.min(fH[1]+20,75),dk?70:45));
+        s.setProperty('--hl-number', hsl2h(20,Math.min(fH[1]+15,65),dk?68:48));
+        s.setProperty('--hl-builtin', hsl2h(180,Math.min(fH[1]+15,60),dk?65:40));
+        s.setProperty('--hl-variable', hsl2h((fH[0]+30)%360,Math.min(fH[1]+5,60),fH[2]));
+        s.setProperty('--hl-params', hsl2h(fH[0],Math.max(fH[1]-5,10),dk?Math.min(fH[2]+8,85):Math.max(fH[2]-8,25)));
+        // Apply advanced overrides if present
+        if (c.advanced) {
+          var a = c.advanced;
+          var advMap = {userBubbleBg:'--user-bubble-bg',aiBubbleBg:'--ai-bubble-bg',bubbleBorder:'--bubble-border',sidebarBg:'--sidebar-bg',sectionAccent:'--section-accent',brandColor:'--brand-color',inputBg:'--input-bg',inputBorder:'--input-border',sendBtnBg:'--send-btn-bg',sendBtnHover:'--send-btn-hover',codeBg:'--code-bg',codeFg:'--code-fg',toggleBg:'--toggle-bg',toggleActive:'--toggle-active',accentPrimary:'--accent-primary',accentError:'--accent-error'};
+          for (var k in advMap) { if (a[k]) s.setProperty(advMap[k], a[k]); }
+        }
+      }
+      // Apply font early (Stacks stehen in tokens.css)
+      if (t && /^(sans|serif|opendyslexic|typewriter)$/.test(t.font || '')) {
+        document.documentElement.classList.add('font-' + t.font);
+      }
+      // Apply density class on html
+      if (t && t.density && t.density !== 'comfortable') {
+        document.documentElement.classList.add('density-' + t.density);
+      }
+      // Apply corner style early (global pref, independent of the active theme).
+      try {
+        var _cs = localStorage.getItem('odysseus-corners');
+        if (_cs === 'square' || _cs === 'round') document.documentElement.classList.add('corners-' + _cs);
+      } catch(e){}
+      // Apply UI text-size scale early (global accessibility pref, independent
+      // of the active theme) so there's no flash on load.
+      try {
+        var _us = localStorage.getItem('odysseus-ui-scale');
+        if (_us && _us !== '100') document.documentElement.classList.add('ui-scale-' + _us);
+      } catch(e){}
+      // Restore the sidebar mode before first paint. Otherwise the icon rail
+      // and full sidebar can both flash visible until sidebar-layout.js runs.
+      try {
+        var _mobileStartup = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+        if (_mobileStartup) {
+          document.documentElement.classList.add('ody-sidebar-off', 'ody-mobile-startup-sidebar-hidden');
+        } else {
+          var _sm = localStorage.getItem('odysseus-sidebar-mode') || 'full';
+          if (_sm === 'mini') document.documentElement.classList.add('ody-sidebar-mini');
+          else if (_sm === 'off') document.documentElement.classList.add('ody-sidebar-off');
+        }
+      } catch(e){}
+      // Apply background pattern on body once available
+      if (t && t.bgPattern && t.bgPattern !== 'none') {
+        document.addEventListener('DOMContentLoaded', function() {
+          document.body.classList.add('bg-pattern-' + t.bgPattern);
+        }, {once:true});
+      }
+    } catch(e){}
+  })();
+  </script>
+  <!-- Per-route favicon. Bookmarking /calendar shows a calendar icon,
+       /notes a notes icon, etc. Each shape is rendered in the current
+       theme accent color. Falls back to the boat logo on the root path. -->
+  <script nonce="{{CSP_NONCE}}">
+  (function(){
+    try {
+      var path = (window.location.pathname || '').toLowerCase();
+      var theme = (function(){ try { return JSON.parse(localStorage.getItem('odysseus-theme')); } catch(_) { return null; } })();
+      var ac = (theme && (theme.red || theme.colors && theme.colors.red)) || '#e06c75';
+      // Shapes are line-stroke SVGs (no emoji glyphs). Each entry returns
+      // the inner SVG markup rendered against currentColor=`ac`.
+      var SHAPES = {
+        '/calendar':
+          "<rect x='4' y='6' width='24' height='22' rx='2' fill='none' stroke='" + ac + "' stroke-width='2.5'/>" +
+          "<line x1='4' y1='12' x2='28' y2='12' stroke='" + ac + "' stroke-width='2.5'/>" +
+          "<line x1='10' y1='3' x2='10' y2='9' stroke='" + ac + "' stroke-width='2.5' stroke-linecap='round'/>" +
+          "<line x1='22' y1='3' x2='22' y2='9' stroke='" + ac + "' stroke-width='2.5' stroke-linecap='round'/>",
+        '/notes':
+          "<rect x='6' y='4' width='20' height='24' rx='2' fill='none' stroke='" + ac + "' stroke-width='2.5'/>" +
+          "<line x1='10' y1='10' x2='22' y2='10' stroke='" + ac + "' stroke-width='2'/>" +
+          "<line x1='10' y1='15' x2='22' y2='15' stroke='" + ac + "' stroke-width='2'/>" +
+          "<line x1='10' y1='20' x2='18' y2='20' stroke='" + ac + "' stroke-width='2'/>",
+        '/email':
+          "<rect x='4' y='7' width='24' height='18' rx='2' fill='none' stroke='" + ac + "' stroke-width='2.5'/>" +
+          "<path d='M5 9 L16 17 L27 9' fill='none' stroke='" + ac + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/>",
+        '/memory':
+          "<path d='M16 5 C10 5 6 9 6 14 C6 19 10 21 11 22 L11 26 L21 26 L21 22 C22 21 26 19 26 14 C26 9 22 5 16 5 Z' fill='none' stroke='" + ac + "' stroke-width='2.5' stroke-linejoin='round'/>" +
+          "<line x1='12' y1='28' x2='20' y2='28' stroke='" + ac + "' stroke-width='2'/>",
+        '/gallery':
+          "<rect x='4' y='4' width='24' height='24' rx='2' fill='none' stroke='" + ac + "' stroke-width='2.5'/>" +
+          "<circle cx='12' cy='12' r='2.5' fill='" + ac + "'/>" +
+          "<path d='M4 22 L11 16 L18 21 L23 17 L28 22' fill='none' stroke='" + ac + "' stroke-width='2.5' stroke-linejoin='round'/>",
+        '/tasks':
+          "<rect x='4' y='4' width='24' height='24' rx='3' fill='none' stroke='" + ac + "' stroke-width='2.5'/>" +
+          "<path d='M9 16 L14 21 L23 11' fill='none' stroke='" + ac + "' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/>",
+        '/library':
+          "<rect x='5' y='5' width='5' height='22' rx='1' fill='none' stroke='" + ac + "' stroke-width='2.5'/>" +
+          "<rect x='13' y='5' width='5' height='22' rx='1' fill='none' stroke='" + ac + "' stroke-width='2.5'/>" +
+          "<rect x='21' y='8' width='6' height='19' rx='1' fill='none' stroke='" + ac + "' stroke-width='2.5' transform='rotate(8 24 17)'/>",
+      };
+      var inner = SHAPES[path];
+	      if (!inner) return; // Root path keeps the default MyAI spark icon.
+      var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>" + inner + "</svg>";
+      var href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+      var fav = document.querySelector("link[rel='icon']");
+      if (!fav) { fav = document.createElement('link'); fav.rel = 'icon'; fav.type = 'image/svg+xml'; document.head.appendChild(fav); }
+      fav.href = href;
+      var apple = document.querySelector("link[rel='apple-touch-icon']");
+      if (!apple) { apple = document.createElement('link'); apple.rel = 'apple-touch-icon'; document.head.appendChild(apple); }
+      apple.href = href;
+      // Also customize the page title so the bookmark inherits a useful name.
+      var titles = {
+	        '/calendar': 'Kalender — MyAI',
+	        '/notes': 'Dokumente — MyAI',
+	        '/email': 'Mail — MyAI',
+	        '/memory': 'Wissen und Verhalten — MyAI',
+	        '/gallery': 'Galerie — MyAI',
+	        '/tasks': 'To-dos — MyAI',
+	        '/library': 'Dokumente — MyAI',
+      };
+      if (titles[path]) document.title = titles[path];
+      // Per-route Android home-screen icon. We swap the <link rel="manifest">
+      // to a per-page Blob URL with this route's SVG icon — that way "Add to
+      // Home Screen" picks up the route-specific glyph instead of the shared
+      // boat logo. Falls back silently on browsers without Blob URL support.
+      try {
+        if (inner && typeof Blob !== 'undefined') {
+          var pwa = {
+	            name: (titles[path] || 'MyAI'),
+	            short_name: (titles[path] || 'MyAI').split('—')[0].trim(),
+            start_url: path,
+            scope: '/',
+            display: 'standalone',
+            background_color: '#0e0e10',
+            theme_color: ac,
+            icons: [
+              { src: href, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+              { src: href, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' },
+            ],
+          };
+          var blob = new Blob([JSON.stringify(pwa)], { type: 'application/manifest+json' });
+          var url = URL.createObjectURL(blob);
+          var ml = document.querySelector("link[rel='manifest']");
+          if (!ml) { ml = document.createElement('link'); ml.rel = 'manifest'; document.head.appendChild(ml); }
+          ml.href = url;
+        }
+      } catch(_) {}
+    } catch(e){}
+  })();
+  </script>
+  <script defer src="/static/lib/highlight.min.js"></script>
+  <style>
+    @media (max-width: 768px) {
+      html.ody-sidebar-off .sidebar,
+      html.ody-mobile-startup-sidebar-hidden .sidebar {
+        transform: translateX(-100%) !important;
+        pointer-events: none !important;
+        opacity: 0 !important;
+      }
+      html.ody-sidebar-off .sidebar.right-side,
+      html.ody-mobile-startup-sidebar-hidden .sidebar.right-side {
+        transform: translateX(100%) !important;
+      }
+      html.ody-sidebar-off .icon-rail,
+      html.ody-mobile-startup-sidebar-hidden .icon-rail {
+        display: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/static/style.css?v=20261223v51">
+  <link rel="stylesheet" href="/static/myai.css?v=20261223v52">
+  <link rel="stylesheet" href="/static/css/documents.css?v=20261223v51">
+  <link rel="stylesheet" href="/static/css/theme_customizer.css?v=20261222v11">
+  <link rel="modulepreload" href="/static/app.js?v=20261224v56">
+  <link rel="modulepreload" href="/static/js/chat.js?v=20261224v56">
+  <link rel="modulepreload" href="/static/js/ui.js?v=20261223v51">
+  <link rel="modulepreload" href="/static/js/sessions.js?v=20261224v56">
+  <link rel="modulepreload" href="/static/js/markdown.js?v=20261223v51">
+</head>
+<body>
+  <!-- Loading overlay — hides all flashing until app is ready -->
+  <div id="app-loader" style="position:fixed;inset:0;z-index:99999;background:var(--bg,#0f1c2b);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;transition:opacity .3s">
+    <div id="loader-wave" style="color:color-mix(in srgb, #9cdef2 62%, var(--brand-color,var(--red,#e06c75)));font-family:var(--font-mono);font-size:11px;opacity:.5;position:relative;padding-top:10px;line-height:1;white-space:pre">▁▂▃</div>
+  </div>
+  <script nonce="{{CSP_NONCE}}">
+  (function(){
+    var el=document.getElementById('loader-wave');
+    if(!el)return;
+    var frames=[
+      {wave:'▁▂▃',y:9},
+      {wave:'▂▃▄',y:7},
+      {wave:'▃▄▅',y:5},
+      {wave:'▄▅▆',y:3},
+      {wave:'▅▆▅',y:1},
+      {wave:'▆▅▄',y:3},
+      {wave:'▅▄▃',y:5},
+      {wave:'▄▃▂',y:7},
+      {wave:'▃▂▁',y:9}
+    ];
+    var i=0;
+    function render(){
+      var f=frames[i%frames.length];
+      el.innerHTML='<span style="position:absolute;left:50%;top:0;transform:translate(-50%,'+f.y+'px);font-size:1.24em;line-height:1">•</span><span>'+f.wave+'</span>';
+      i++;
+    }
+    render();
+    var iv=setInterval(function(){
+      if(!document.getElementById('app-loader')){clearInterval(iv);return}
+      render();
+    },150);
+    setTimeout(function(){var l=document.getElementById('app-loader');if(l){l.style.opacity='0';setTimeout(function(){l.remove()},300)}},5000);
+  })();
+  </script>
+  <!-- Gehirn (internal name: memory / brain; myaiBrain.js): what the model gets to read, and everything that goes into it -->
+  <div id="memory-modal" class="modal hidden">
+    <div class="modal-content memory-modal-content" role="dialog" aria-label="Wissen und Verhalten" style="background:var(--bg)">
+      <div class="modal-header">
+        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></svg>Wissen und Verhalten</h4>
+        <button class="close-btn" id="close-memory-modal" aria-label="Wissen und Verhalten schließen">✖</button>
+      </div>
+      <div class="modal-body memory-modal-body" id="myai-brain">
+        <div class="myai-brain-page" data-brain-page="main">
+          <div class="myai-brain-split">
+            <div class="myai-brain-sides">
+              <div class="myai-brain-tabs" role="tablist" aria-label="Wissen oder Verhalten">
+                <button type="button" role="tab" class="myai-brain-tab is-you" id="myai-brain-you-title" data-brain-tab="you" aria-controls="myai-brain-panel-you" aria-selected="true"><strong>Wissen</strong><small>Was MyAI über dich weiß</small></button>
+                <button type="button" role="tab" class="myai-brain-tab is-model" id="myai-brain-model-title" data-brain-tab="model" aria-controls="myai-brain-panel-model" aria-selected="false" tabindex="-1"><strong>Verhalten</strong><small>Wie MyAI antwortet, was es darf</small></button>
+              </div>
+              <button type="button" class="myai-brain-link" id="myai-brain-jump-preview">Das liest die KI vor der Antwort ↓</button>
+              <section class="myai-brain-box is-you" id="myai-brain-panel-you" role="tabpanel" aria-labelledby="myai-brain-you-title">
+                <div class="myai-brain-rows" id="myai-brain-you"></div>
+              </section>
+              <section class="myai-brain-box is-model" id="myai-brain-panel-model" role="tabpanel" aria-labelledby="myai-brain-model-title" hidden>
+                <div class="myai-brain-behavior">
+                  <label for="myai-brain-assistant-name">Name deiner KI</label>
+                  <form id="myai-brain-name-form" data-assistant-name-form>
+                    <input id="myai-brain-assistant-name" type="text" maxlength="30" autocomplete="off" placeholder="MyAI">
+                    <button type="submit" class="memory-toolbar-btn">Namen speichern</button>
+                  </form>
+                  <p id="myai-brain-name-status" class="myai-prompt-note" role="status"></p>
+                  <div id="myai-brain-own-rules"></div>
+                </div>
+                <div class="myai-brain-rows" id="myai-brain-model"></div>
+                <h4 class="myai-brain-group" id="myai-brain-rights-title">Was MyAI darf</h4>
+                <div class="myai-brain-rows" id="myai-brain-rights"></div>
+              </section>
+            </div>
+            <section class="myai-brain-result" aria-labelledby="myai-brain-result-title">
+              <h3 id="myai-brain-result-title" tabindex="-1">Das liest die KI vor der Antwort</h3>
+              <label class="myai-brain-try"><span>Probier es aus:</span>
+                <input type="text" id="myai-brain-question" maxlength="2000" enterkeyhint="search" autocomplete="off" placeholder="z. B. Was soll ich heute kochen?"></label>
+              <div id="myai-brain-preview" aria-live="polite"></div>
+              <details class="myai-brain-fold" id="myai-brain-wording" hidden>
+                <summary class="myai-brain-link" id="myai-brain-words">Genauer Wortlaut</summary>
+                <div class="myai-brain-texts" id="myai-brain-wording-text"></div>
+              </details>
+            </section>
+          </div>
+        </div>
+        <div class="myai-brain-head" id="myai-brain-head" hidden>
+          <button type="button" class="myai-brain-back" id="myai-brain-back">← Wissen und Verhalten</button>
+          <h3 id="myai-brain-title" tabindex="-1"></h3>
+        </div>
+        <!-- ── Was MyAI sich gemerkt hat: Fragen und Zeilen (myaiAboutMe.js), Erinnerungen (memory.js) ── -->
+        <div class="myai-brain-page" data-brain-page="memory" hidden>
+          <section id="myai-about-questions" class="myai-suggestions" aria-labelledby="myai-about-questions-title" hidden>
+            <h3 class="myai-says" id="myai-about-questions-title">Darf ich mir das merken?</h3>
+            <div class="memory-suggestions" id="myai-about-asked"></div>
+            <button type="button" class="myai-memory-asking" id="myai-memory-asking">Festlegen, wann MyAI fragt</button>
+          </section>
+          <div class="admin-card myai-memory-pane">
+            <form id="new-memory-form" class="myai-memory-add" aria-label="Neue Erinnerung">
+              <input type="text" id="new-memory-input" class="memory-add-input" enterkeyhint="done" autocomplete="off"
+                placeholder="Was soll ich mir merken?" aria-label="Neue Erinnerung" />
+              <div class="myai-memory-add-actions">
+                <button type="submit" id="new-memory-save" class="confirm-btn confirm-btn-primary">Merken</button>
+                <details class="myai-memory-add-more" id="new-memory-more">
+                  <summary>Mehr</summary>
+                  <label class="myai-memory-add-category">Art
+                    <select id="new-memory-category" class="memory-add-input"></select>
+                  </label>
+                </details>
+              </div>
+              <p id="new-memory-status" class="memory-desc" role="status"></p>
+            </form>
+            <div class="memory-toolbar">
+              <div class="memory-toolbar-row">
+                <input type="search" id="memory-search" placeholder="Erinnerungen durchsuchen …" class="memory-search-input" aria-label="Erinnerungen durchsuchen" />
+                <div class="memory-sort-picker" id="memory-sort-picker" style="position:relative;">
+                  <select id="memory-sort" class="memory-sort-select" aria-label="Erinnerungen sortieren" style="display:none;">
+                    <option value="newest">Neueste</option>
+                    <option value="oldest">Älteste</option>
+                    <option value="alpha">A–Z</option>
+                    <option value="uses">Oft genutzt</option>
+                  </select>
+                  <button type="button" class="memory-sort-btn" id="memory-sort-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sortieren">
+                    <span class="memory-sort-current"><span class="memory-sort-icon-cur"></span><span class="memory-sort-label">Neueste</span></span>
+                    <svg class="memory-sort-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="memory-sort-menu" id="memory-sort-menu" role="listbox" hidden></div>
+                </div>
+                <button type="button" id="memory-select-btn" class="memory-toolbar-btn" title="Mehrere Erinnerungen auswählen"><svg class="memory-select-btn-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>Auswählen</button>
+                <button type="button" id="memory-export-btn" class="memory-toolbar-btn" title="Alle Erinnerungen als Textdatei herunterladen"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Als Text herunterladen</button>
+              </div>
+              <div id="memory-category-filters" class="memory-category-filters">
+                <button type="button" class="memory-cat-chip active" data-cat="all">Alle</button>
+              </div>
+            </div>
+            <div id="memory-bulk-bar" class="memory-bulk-bar hidden">
+              <label class="memory-bulk-check-all"><input type="checkbox" id="memory-select-all" /> Alle</label>
+              <span id="memory-selected-count">0 ausgewählt</span>
+              <button type="button" id="memory-bulk-delete" class="memory-toolbar-btn danger" disabled>Vergessen</button>
+              <button type="button" id="memory-bulk-cancel" class="memory-toolbar-btn" title="Abbrechen (Esc)" aria-label="Auswahl beenden"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+            <section id="myai-about-me" class="myai-about" aria-label="Über dich"></section>
+            <h3 class="myai-about-title myai-about-single">Erinnerungen</h3>
+            <div id="memory-list" class="memory-list"></div>
+            <details class="myai-fold" id="myai-memory-search-more"><summary>Wie MyAI sucht</summary>
+            <div class="myai-memory-setting">
+              <h2><label for="myai-memory-semantic-toggle">Erinnerungen nach Bedeutung finden</label></h2>
+              <label class="admin-switch"><input type="checkbox" id="myai-memory-semantic-toggle" aria-describedby="myai-memory-semantic-description" /><span class="admin-slider"></span></label>
+            </div>
+            <p id="myai-memory-semantic-description" class="admin-toggle-sub">Findet etwa „Ich trinke morgens Tee“ auch bei „Welches Frühstücksgetränk bevorzuge ich?“. Die Suche läuft auf diesem Gerät.</p>
+            <p id="myai-memory-semantic-status" class="admin-toggle-sub" role="status">Wird geprüft …</p>
+            </details>
+          </div>
+        </div>
+        <!-- ── Was MyAI sich merken soll (myaiAboutMe.js) ── -->
+        <div class="myai-brain-page" data-brain-page="rules" hidden><div id="myai-about-me-settings"></div></div>
+        <!-- ── Persönlichkeit (myaiPersonas.js) ── -->
+        <div class="myai-brain-page" data-brain-page="persona" hidden>
+          <div class="admin-card myai-personas">
+            <p class="memory-desc" id="myai-persona-intro">Eine Persönlichkeit legt fest, wie MyAI antwortet, z. B. „Strenge Lektorin“. Du fragst sie im Chat mit @Name oder lässt sie immer antworten.</p>
+            <div class="myai-persona-now" id="myai-persona-now" role="status" hidden><p></p><button type="button" class="memory-toolbar-btn" id="myai-persona-off">Ausschalten</button></div>
+            <button type="button" id="myai-persona-new" class="confirm-btn confirm-btn-primary myai-way-new" aria-expanded="false" aria-controls="myai-persona-form">Neue Persönlichkeit</button>
+            <form id="myai-persona-form" class="myai-way-form" hidden>
+              <h3 class="myai-persona-form-title"></h3>
+              <label class="myai-way-field"><span>Name</span><input type="text" name="name" maxlength="50" placeholder="z. B. Strenge Lektorin" autocomplete="off" required></label>
+              <label class="myai-way-field"><span>Wie soll sie antworten?</span><textarea name="prompt" rows="5" maxlength="10000" placeholder="z. B. Prüfe meine Texte streng und erkläre jede Änderung kurz."></textarea></label>
+              <div class="myai-persona-expand"><button type="button" id="myai-persona-expand" class="memory-toolbar-btn">Ausarbeiten lassen</button><small>Das Chatmodell macht aus deinen Stichworten eine fertige Anweisung.</small></div>
+              <label class="myai-way-field" id="myai-persona-model-row" hidden><span>Antwortet mit</span><select id="myai-persona-model"><option value="">dem Modell des Chats</option></select><small>Gilt, wenn du sie im Chat mit @Name fragst.</small></label>
+              <details class="myai-fold"><summary>Feinheiten</summary>
+                <div class="myai-style-sliders">
+                  <label><span>Kreativität <em data-value></em></span><input type="range" class="preset-range" name="temperature" min="0" max="2" step="0.1" value="1"><small><span>Genau</span><span>Ausgewogen</span><span>Kreativ</span></small></label>
+                  <label><span>Antwortlänge <em data-value></em></span><input type="range" class="preset-range" name="max_tokens" min="256" max="8448" step="256" value="8448"></label>
+                </div>
+              </details>
+              <p class="myai-way-form-status" role="status"></p>
+              <div class="myai-way-buttons"><button type="submit" class="confirm-btn confirm-btn-primary">Speichern</button><button type="button" class="memory-toolbar-btn" data-cancel>Abbrechen</button></div>
+            </form>
+            <h3 class="myai-about-title" id="myai-persona-own-title" hidden>Deine Persönlichkeiten</h3>
+            <div id="myai-persona-list" class="myai-persona-list"></div>
+            <section id="myai-persona-templates"><h3 class="myai-about-title">Vorlagen</h3><div class="myai-persona-list"></div></section>
+            <details class="myai-fold" id="myai-answer-style"><summary>Antwortstil</summary>
+              <form id="myai-answer-style-form" class="myai-way-form">
+                <p class="memory-desc">Gilt in allen Chats ohne Persönlichkeit. Sätze wie „Antworte kurz“ gehören in deine eigenen Regeln.</p>
+                <button type="button" class="myai-brain-link" id="myai-answer-style-rules">Eigene Regeln →</button>
+                <div class="myai-style-sliders">
+                  <label><span>Kreativität <em data-value></em></span><input type="range" class="preset-range" name="temperature" min="0" max="2" step="0.1" value="1"><small><span>Genau</span><span>Ausgewogen</span><span>Kreativ</span></small></label>
+                  <label><span>Antwortlänge <em data-value></em></span><input type="range" class="preset-range" name="max_tokens" min="256" max="8448" step="256" value="8448"></label>
+                </div>
+                <div class="myai-way-buttons"><button type="submit" class="memory-toolbar-btn">Übernehmen</button></div>
+              </form>
+            </details>
+          </div>
+        </div>
+        <!-- ── Weitere Anweisungen (myaiPrompts.js) ── -->
+        <div class="myai-brain-page" data-brain-page="prompt" hidden>
+          <div id="myai-prompts"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="hamburger-btn" id="hamburger-btn" title="Seitenleiste zeigen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  <!-- new session button removed — use + in send button instead -->
+  <div class="icon-rail" id="icon-rail">
+    <div class="rail-resize-handle" id="rail-resize-handle"></div>
+    <!-- Static: core actions -->
+    <button class="icon-rail-btn" id="rail-search-btn" title="MyAI durchsuchen (Strg+K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M21 21l-4.35-4.35"/></svg></button>
+    <button class="icon-rail-btn rail-new-chat" id="rail-new-session" title="Neuer Chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+    <button class="icon-rail-btn" id="rail-delete-session" title="Chat löschen">&#x2715;</button>
+    <div class="rail-separator"></div>
+    <!-- Dynamic contextual indicators (shown only while active) -->
+    <button class="icon-rail-btn rail-dynamic" id="rail-chats" title="Chat" style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+    <button class="icon-rail-btn rail-dynamic" id="rail-documents" title="Dokumente" style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></button>
+    <!-- Tool launchers — always visible, alphabetical -->
+    <button class="icon-rail-btn" id="rail-calendar" title="Kalender"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+    <button class="icon-rail-btn" id="rail-research" title="Deep Research"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>
+    <button class="icon-rail-btn" id="rail-email" title="Mail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></button>
+    <button class="icon-rail-btn" id="rail-gallery" title="Galerie"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></button>
+    <button class="icon-rail-btn" id="rail-archive" title="Dokumente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6M9 11h4"/></svg></button>
+    <button class="icon-rail-btn" id="rail-memory" title="Wissen und Verhalten"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></svg></button>
+    <button class="icon-rail-btn" id="rail-notes" title="Notizen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h5"/><path d="M8 17.5 15.5 10l2.5 2.5L10.5 20H8z"/></svg></button>
+    <button class="icon-rail-btn" id="rail-tasks" title="Aufgaben"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg></button>
+    <div style="flex:1"></div>
+    <!-- Static: bottom -->
+    <button class="icon-rail-btn" id="rail-settings" title="Einstellungen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
+
+  <nav class="sidebar" id="sidebar" role="navigation" aria-label="Seitenleiste">
+    <div class="sidebar-resize-handle" id="sidebar-resize-handle"></div>
+    <div class="sidebar-header">
+      <button class="sidebar-hamburger" id="sidebar-toggle-btn" title="Seitenleiste ein- oder ausblenden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="sidebar-brand" id="sidebar-brand-btn" style="cursor:pointer;" title="Neuer Chat">
+        <span class="sidebar-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2 19.5 12.5 30 16 19.5 19.5 16 30 12.5 19.5 2 16 12.5 12.5Z"/><circle cx="16" cy="16" r="3"/></svg></span>
+        <span class="sidebar-brand-title">MyAI</span>
+      </div>
+    </div>
+    <div class="sidebar-inner">
+      <div class="list-item" id="sidebar-new-chat-btn" title="Neuer Chat">
+        <svg class="sidebar-action-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position:relative;left:-2px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span class="grow" style="position:relative;left:-3px;">Neuer Chat</span>
+      </div>
+      <div class="list-item" id="sidebar-search-btn" title="MyAI durchsuchen (Strg+K)">
+        <svg class="sidebar-action-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <span class="grow" style="position:relative;left:-1px;">Suche</span>
+      </div>
+      <div class="myai-nav-section myai-sidebar-projects" id="myai-projects-section">
+        <div class="section-header-flex">
+          <span class="section-title" id="myai-sidebar-projects-title">Projekte</span>
+          <button type="button" class="section-header-btn myai-sidebar-all" id="myai-sidebar-all-projects" aria-label="Alle Projekte">Alle</button>
+          <button type="button" class="section-header-btn myai-sidebar-new-project" id="myai-sidebar-new-project" title="Neues Projekt" aria-label="Neues Projekt">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <div class="myai-sidebar-project-list" id="myai-sidebar-project-list" role="list" aria-labelledby="myai-sidebar-projects-title"></div>
+      </div>
+      <div class="myai-nav-section" id="sessions-section">
+        <div class="section-header-flex">
+          <span class="section-title" id="chats-section-title">Chats heute</span>
+          <button type="button" class="section-header-btn myai-sidebar-all" id="chats-library-btn" aria-label="Alle Chats">Alle</button>
+        </div>
+        <div id="session-list" role="listbox" aria-labelledby="chats-section-title"></div>
+      </div>
+
+      <!-- Hidden dropdown for session actions -->
+      <div id="session-actions-dropdown" class="dropdown hidden">
+        <div class="dropdown-item" id="rename-session-option">
+          <h4>Umbenennen</h4>
+          <p>Chat umbenennen</p>
+        </div>
+        <div class="dropdown-item" id="delete-session-option">
+          <h4>Löschen</h4>
+          <p>Chat endgültig entfernen</p>
+        </div>
+      </div>
+
+      <div class="myai-primary-nav" id="myai-primary-nav" aria-label="Bereiche">
+        <button type="button" data-myai-workspace="chat" hidden></button>
+        <button type="button" class="myai-nav-item" data-myai-workspace="mail">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 8 5.2a2 2 0 0 0 2 0L21 7"/></svg>
+          <span>Mail</span><span class="myai-nav-dot" id="myai-mail-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="myai-nav-item" data-myai-workspace="calendar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+          <span>Kalender</span>
+        </button>
+        <button type="button" class="myai-nav-item" data-myai-workspace="tasks">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+          <span>To-dos</span><span class="myai-nav-dot" id="myai-tasks-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="myai-nav-item" data-myai-workspace="contacts">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span>Kontakte</span>
+        </button>
+        <button type="button" class="myai-nav-item" data-myai-workspace="documents">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></svg>
+          <span>Dokumente</span>
+        </button>
+        <button type="button" class="myai-nav-item" data-myai-workspace="gallery">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Galerie</span>
+        </button>
+        <button type="button" class="myai-nav-item" data-myai-workspace="brain">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-6 0 4 4 0 0 0-2.5 6 4 4 0 0 0 .5 6.5A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 6 0 4 4 0 0 1 2.5 6 4 4 0 0 1-.5 6.5A4 4 0 1 1 12 18Z"/><path d="M9 12h6M12 5v13"/></svg>
+          <span>Wissen und Verhalten</span><span class="myai-nav-dot" id="myai-brain-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="myai-nav-item" data-myai-workspace="automations">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>
+          <span>Automationen</span>
+        </button>
+        <button type="button" class="myai-nav-item" data-myai-workspace="terminal" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>
+          <span>Terminal</span>
+        </button>
+      </div>
+      <div class="myai-nav-extensions">
+        <button type="button" class="myai-nav-item" id="myai-nav-extensions" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v2h4v4h2a2 2 0 0 1 0 4h-2v4h-4v-2a2 2 0 0 0-4 0v2H6v-4H4a2 2 0 0 1 0-4h2V6h4Z"/></svg>
+          <span>Erweiterungen</span>
+        </button>
+      </div>
+      <!-- Assistant sidebar entry removed — its log + settings live inside
+           advanced Automations (Activity + Settings tabs). The backend
+           assistant session is still maintained for log_to_assistant()
+           writes from scheduled tasks. -->
+
+      <div class="section" id="email-section">
+        <div class="section-header-flex">
+          <span class="section-title" id="email-section-title" style="cursor:pointer;" title="Posteingang öffnen"><svg class="section-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Mail</span></span>
+          <button type="button" class="section-header-btn list-item-plus-btn" id="email-compose-btn" title="Neue Mail">
+            <svg class="list-item-plus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span class="list-item-plus-label">neu</span>
+          </button>
+          <!-- Unread dot is a direct header child placed AFTER the compose
+               button (it used to live inside the title, before the button).
+               With the title's flex:1 eating the free space, this lands the
+               dot at the far-right corner with the + just to its left —
+               i.e. the dot and + swap places when the dot appears. -->
+          <span id="email-unread-dot" class="sidebar-notif-dot" style="display:none"></span>
+        </div>
+      </div>
+
+      <div class="section" id="tools-section">
+        <div class="section-header-flex">
+          <span class="section-title"><svg class="section-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>Mehr</span>
+        </div>
+        <div class="list-item" id="tool-memory-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="flex-shrink:0;opacity:0.5;">
+            <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
+            <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
+            <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
+          </svg>
+          <span class="grow">Wissen und Verhalten</span>
+        </div>
+        <div class="list-item" id="tool-calendar-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="flex-shrink:0;opacity:0.5;">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span class="grow">Kalender</span>
+        </div>
+        <div class="list-item" id="tool-research-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;opacity:0.5;"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          <span class="grow">Deep Research</span>
+        </div>
+        <div class="list-item" id="tool-gallery-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="flex-shrink:0;opacity:0.5;">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+          </svg>
+          <span class="grow">Galerie</span>
+        </div>
+        <div class="list-item" id="tool-library-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.5;">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6M9 11h4"/>
+          </svg>
+          <span class="grow">Dokumente</span>
+          <button type="button" class="list-item-plus-btn" id="library-new-doc-btn" title="Neues Dokument">
+            <svg class="list-item-plus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span class="list-item-plus-label">Dokument</span>
+          </button>
+        </div>
+        <div class="list-item" id="tool-notes-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="flex-shrink:0;opacity:0.5;">
+            <path d="M5 3h10l4 4v14H5z"/>
+            <path d="M15 3v5h5"/>
+            <path d="M8 17.5 15.5 10l2.5 2.5L10.5 20H8z"/>
+          </svg>
+          <span class="grow">Notizen</span>
+        </div>
+        <div class="list-item" id="tool-tasks-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="flex-shrink:0;opacity:0.5;">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+            <path d="M9 16l2 2 4-4"/>
+          </svg>
+          <span class="grow">Aufgaben</span>
+          <span id="assistant-notif-dot" class="sidebar-notif-dot" style="display:none"></span>
+        </div>
+
+      </div>
+    </div>
+    <div class="sidebar-user-bar" id="sidebar-user-bar">
+      <div class="user-bar-left" id="user-bar-profile" role="button" tabindex="0" aria-label="Konto öffnen" title="Konto: Profil, Passwort und Abmelden">
+        <div class="user-bar-avatar" id="user-bar-avatar"></div>
+        <span class="user-bar-name" id="user-bar-name">User</span>
+      </div>
+      <div class="user-bar-actions">
+        <button type="button" class="user-bar-btn" id="user-bar-settings" title="Einstellungen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="user-bar-settings-label">Einstellungen</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="chat-container welcome-active" id="chat-container" aria-label="Chat" aria-busy="false">
+    <!-- Persistent page heading for assistive tech. Visually hidden so it
+         never affects layout, but always present inside the main landmark
+         (the sidebar that shows the visible brand is hidden off-canvas on
+         mobile) so the page always exposes a single level-1 heading. -->
+    <h1 class="a11y-visually-hidden">MyAI</h1>
+    <div class="chat-top-bar">
+      <button type="button" class="incognito-indicator" id="incognito-indicator" title="Inkognito an – zum Ausschalten klicken" style="display:none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><line x1="8" y1="16" x2="16" y2="8"/><line x1="8" y1="8" x2="16" y2="16"/></svg></button>
+      <div class="chat-meta-overlay"><span id="current-meta">Odysseus Chat</span><button type="button" class="chat-context-pill" id="chat-context-pill" title="Kontext des Chats" hidden><span class="chat-context-dot"></span><span id="chat-context-pill-label">0%</span></button><span class="export-dropdown-wrap" id="export-dropdown-wrap"><button type="button" class="export-dl-btn" id="export-dl-btn" title="Mehr" aria-label="Mehr zu diesem Chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button><div class="export-dropdown-menu" id="export-dropdown-menu"><div class="export-dropdown-item" id="export-rename-btn"><span class="dropdown-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></span><span>Umbenennen</span></div><div class="export-dropdown-item" id="export-window-btn"><span class="dropdown-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M12 12v5M9.5 14.5h5"/></svg></span><span>Fenster hinzufügen</span></div><div class="export-dropdown-item" id="export-compact-btn"><span class="dropdown-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M7 12h10"/><path d="M10 17h4"/></svg></span><span class="export-compact-pill">Zusammenfassen</span></div><div class="export-dropdown-item" id="export-copy-btn"><span class="dropdown-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span>Chat kopieren</span></div><div class="export-dropdown-item" id="export-download-btn"><span class="dropdown-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span>Herunterladen</span></div><div class="export-dropdown-item" id="export-doc-btn"><span class="dropdown-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span><span>In Dokumente speichern</span></div><div class="export-dropdown-item dropdown-item-danger" id="export-delete-btn"><span class="dropdown-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></span><span>Chat löschen</span></div><p class="myai-chat-cost" id="myai-chat-cost" role="status" hidden></p></div></span></div>    </div>
+    <div id="welcome-screen">
+      <div class="welcome-name"><svg class="welcome-boat myai-spark" viewBox="0 0 32 32"><path d="M16 2 19.5 12.5 30 16 19.5 19.5 16 30 12.5 19.5 2 16 12.5 12.5Z" fill="currentColor"/><circle cx="16" cy="16" r="3" fill="var(--myai-ink, #eaf3fa)"/></svg>MyAI</div>
+      <div class="welcome-sub" id="welcome-sub">Was möchtest du tun?</div>
+      <div class="welcome-tip" id="welcome-tip"></div>
+      <button type="button" class="myai-waiting-pill" id="myai-waiting" aria-haspopup="dialog" hidden></button>
+      <section class="myai-start" id="myai-start" hidden></section>
+      <section class="myai-chat-home" id="myai-chat-home" hidden aria-label="Beispiele">
+        <button type="button" class="myai-chat-examples-toggle" id="myai-chat-examples-toggle" aria-expanded="false" aria-controls="myai-chat-examples">Beispiele</button>
+        <div class="myai-chat-home-capabilities" id="myai-chat-examples" hidden>
+          <div class="myai-ideas" data-myai-ideas></div>
+        </div>
+      </section>
+      <button type="button" class="incognito-btn" id="incognito-btn" title="Inkognito: nichts merken, nichts speichern">
+        <svg class="eye-open" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+        <svg class="eye-blinded" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><line x1="8" y1="16" x2="16" y2="8"/><line x1="8" y1="8" x2="16" y2="16"/>
+        </svg>
+        <span class="incognito-label">Nobody</span>
+      </button>
+      <div id="welcome-setup" style="display:none"></div>
+      <section class="myai-model-setup" id="myai-model-setup" hidden aria-labelledby="myai-model-setup-title">
+        <h2 id="myai-model-setup-title">Verbinde eine KI</h2>
+        <p>Einmal verbinden, dann kannst du schreiben.</p>
+        <div class="myai-setup-actions">
+          <button type="button" id="myai-connect-provider-btn" class="myai-setup-main">KI verbinden</button>
+          <span id="myai-model-setup-skip"></span>
+        </div>
+      </section>
+    </div>
+    <script nonce="{{CSP_NONCE}}">
+    (function(){
+      fetch('/api/version').then(function(r){return r.json()}).then(function(d){
+        if (d.version) window._appVersion = d.version;
+      }).catch(function(){});
+    })();
+    </script>
+    <div id="chat-history" class="chat-history" role="log" aria-live="polite"></div>
+
+    <!-- Attachments strip -->
+    <div id="attach-strip" class="attach-strip"></div>
+
+    <!-- Hidden elements for form logic -->
+    <input type="checkbox" id="research-toggle" style="display:none;">
+    <input type="checkbox" id="rag-toggle" style="display:none;">
+    <input type="checkbox" id="incognito-toggle" style="display:none;">
+    <input type="file" id="file-input" class="hidden" multiple />
+    <input type="file" id="camera-input" class="hidden" accept="image/*" capture="environment" />
+
+    <!-- Unified chat input bar -->
+    <div class="chat-input-bar">
+      <div class="chat-input-top">
+        <div id="message-ghost" class="ghost-text-overlay" aria-hidden="true"></div>
+        <textarea id="message" placeholder="Nachricht an MyAI …" required autocomplete="off" aria-label="Nachricht" rows="1"></textarea>
+        <div id="plan-mode-status" class="plan-mode-status" hidden>
+          <span class="plan-mode-status-label">Planmodus</span>
+          <button type="button" id="plan-mode-status-toggle" class="plan-mode-status-toggle" aria-label="Planmodus ausschalten" aria-pressed="true">
+            <span></span>
+          </button>
+        </div>
+        <!-- O1 Paket 5a: top right in the box: the short version of „Wissen und Verhalten“ and the model (net) -->
+        <div class="myai-composer-corner" id="myai-composer-corner">
+          <div class="myai-context-picker" id="myai-context-picker">
+            <button type="button" class="myai-context-trigger myai-corner-btn" id="myai-context-trigger" aria-haspopup="dialog" aria-controls="myai-context-menu" aria-expanded="false" aria-label="Wissen und Verhalten" title="Wissen und Verhalten">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-6 0 4 4 0 0 0-2.5 6 4 4 0 0 0 .5 6.5A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 6 0 4 4 0 0 1 2.5 6 4 4 0 0 1-.5 6.5A4 4 0 1 1 12 18Z"/><path d="M9 12h6M12 5v13"/></svg>
+              <span class="myai-context-dot" id="myai-context-dot" hidden></span>
+            </button>
+            <div class="myai-context-menu hidden" id="myai-context-menu" role="dialog" aria-labelledby="myai-context-title">
+              <strong class="a11y-visually-hidden" id="myai-context-title">Wissen und Verhalten: was in die nächste Antwort geht</strong>
+              <section class="myai-context-group is-you" aria-labelledby="myai-context-you-title">
+                <h3 id="myai-context-you-title">Wissen</h3>
+                <div id="myai-context-you"></div>
+                <label class="myai-context-source" id="myai-context-item" hidden>
+                  <span><strong>Gerade geöffnet</strong><small id="myai-context-item-help"></small></span>
+                  <input type="checkbox" id="myai-context-item-toggle" checked>
+                </label>
+                <button type="button" class="myai-context-brain-link" id="myai-context-documents-open" aria-haspopup="dialog" aria-controls="myai-linked-documents" hidden>Dokumente dieses Chats →</button>
+              </section>
+              <section class="myai-context-group is-model" aria-labelledby="myai-context-model-title">
+                <h3 id="myai-context-model-title">Verhalten</h3>
+                <div id="myai-context-model"></div>
+              </section>
+              <label class="myai-context-source" id="myai-context-quiet">
+                <span><strong>Nichts über mich mitgeben</strong><small id="myai-context-quiet-help"></small></span>
+                <input type="checkbox" id="myai-context-quiet-toggle">
+              </label>
+              <button type="button" class="myai-context-brain-link" id="myai-context-brain-link">Alles einstellen →</button>
+              <div id="myai-context-usage-mount"></div>
+            </div>
+          </div>
+          <div class="model-picker-wrap" id="model-picker-wrap">
+            <button type="button" class="model-picker-btn myai-corner-btn" id="model-picker-btn" title="Modell" aria-label="Modell"><svg class="myai-model-net" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 7.2 10.2 5.8M6.7 9l3.6 2M6.7 15l3.6-2M6.8 16.8l3.4 1.4M13.4 6.4l4.2 4.2M14 12h3M13.4 17.6l4.2-4.2"/><circle cx="5" cy="8" r="2"/><circle cx="5" cy="16" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="12" r="2"/></svg><span id="model-picker-label" class="a11y-visually-hidden">Modell wählen</span></button>
+            <div class="model-picker-menu hidden" id="model-picker-menu">
+              <div class="model-picker-search-row">
+                <div class="model-picker-search-wrap">
+                  <input type="text" id="model-picker-search" placeholder="Modelle durchsuchen …" autocomplete="off" aria-label="Modelle durchsuchen">
+                  <button type="button" class="model-picker-refresh-btn" id="model-picker-refresh-btn" title="Modelle neu laden" aria-label="Modelle neu laden">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  </button>
+                </div>
+                <button type="button" class="model-picker-action-btn primary" id="model-picker-add-models-btn" title="KI verbinden oder verwalten" aria-label="KI verbinden oder verwalten">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                </button>
+              </div>
+              <div class="model-picker-list" id="model-picker-list"></div>
+            </div>
+          </div>
+        </div>
+        <script type="module" nonce="{{CSP_NONCE}}">
+        import { modelDisplayName } from '/static/js/myaiModelName.js?v=20261210v11';
+        (function(){
+          function applyDefault(dc) {
+            if (!dc || !dc.model) return false;
+            window.__odysseusDefaultChat = dc;
+            var label = document.getElementById('model-picker-label');
+            if (!label) return false;
+            var provider = String(dc.endpoint_name || dc.provider || '').trim();
+            var fullModel = String(dc.model);
+            label.textContent = modelDisplayName(fullModel);
+            label.title = provider ? provider + ' · ' + fullModel : fullModel;
+            return true;
+          }
+          try {
+            var dc = JSON.parse(localStorage.getItem('odysseus-default-chat-cache') || 'null');
+            if (applyDefault(dc)) return;
+          } catch (_) {}
+          fetch('/api/default-chat', { credentials: 'same-origin' })
+            .then(function(r){ return r.ok ? r.json() : null; })
+            .then(function(dc){
+              if (!applyDefault(dc)) return;
+              try { localStorage.setItem('odysseus-default-chat-cache', JSON.stringify(dc)); } catch (_) {}
+            })
+            .catch(function(){});
+        })();
+        </script>
+      </div>
+      <div id="pinned-tools-bar"></div>
+      <div class="chat-input-bottom" style="visibility:hidden">
+        <div class="chat-input-left">
+          <div class="myai-mode-picker" id="myai-mode-picker">
+            <button type="button" class="myai-mode-trigger" id="myai-mode-trigger" aria-haspopup="menu" aria-expanded="false">
+              <span class="myai-mode-symbol" aria-hidden="true">✦</span>
+              <span id="myai-mode-label">Chat</span><span id="myai-thinking-label"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg>
+            </button>
+            <div class="myai-mode-menu hidden" id="myai-mode-menu" role="menu">
+              <div class="myai-thinking-choice" id="myai-thinking-choice" role="group" aria-label="Nachdenken">
+                <button type="button" class="myai-mode-option" data-myai-thinking="quick" role="menuitemradio" aria-checked="true">
+                  <span class="myai-mode-option-icon" aria-hidden="true">➤</span><span><strong>Schnell</strong><small>Gleich antworten, z. B. „Wie schreibt man Rhythmus?“</small></span>
+                </button>
+                <button type="button" class="myai-mode-option" data-myai-thinking="thorough" role="menuitemradio" aria-checked="false">
+                  <span class="myai-mode-option-icon" aria-hidden="true">◎</span><span><strong>Gründlich</strong><small>Erst länger nachdenken, z. B. „Vergleiche diese zwei Mietverträge.“ Dauert länger und kostet etwas mehr.</small></span>
+                </button>
+              </div>
+              <button type="button" class="myai-mode-option active" data-myai-chat-mode="standard" role="menuitemradio" aria-checked="true">
+                <span class="myai-mode-option-icon">✦</span><span><strong>Chat</strong><small>Fragen stellen oder eine Sache erledigen, z. B. „Trag morgen 14 Uhr Zahnarzt ein.“</small></span>
+              </button>
+              <button type="button" class="myai-mode-option" data-myai-chat-mode="research" role="menuitemradio" aria-checked="false">
+                <span class="myai-mode-option-icon">⌕</span><span><strong>Deep Research</strong><small>Gründlich recherchieren, mit Quellen, z. B. „Welches E-Auto passt zu einer Familie?“</small></span>
+              </button>
+              <button type="button" class="myai-mode-option" data-myai-chat-mode="literature" role="menuitemradio" aria-checked="false">
+                <span class="myai-mode-option-icon" aria-hidden="true">❡</span><span><strong>Literaturrecherche</strong><small>Studien suchen, bewerten und einen Bericht mit Quellen schreiben, z. B. „Hilft Intervallfasten dem Gedächtnis?“</small></span>
+              </button>
+              <button type="button" class="myai-mode-option" data-myai-chat-mode="mail" role="menuitemradio" aria-checked="false" hidden>
+                <span class="myai-mode-option-icon" aria-hidden="true">✉</span><span><strong>E-Mail</strong><small>Eine Mail schreiben, z. B. „Schreib Anna, dass ich später komme.“</small></span>
+              </button>
+              <button type="button" class="myai-mode-option" data-myai-chat-mode="perspectives" role="menuitemradio" aria-checked="false">
+                <span class="myai-mode-option-icon">◫</span><span><strong>Perspektiven</strong><small>Mehrere Modelle antworten nebeneinander, z. B. um zwei Meinungen zu einer Entscheidung zu vergleichen</small></span>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="input-icon-btn myai-composer-action" id="myai-composer-attach" aria-label="Datei anhängen" title="Datei anhängen">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+          <button type="button" class="input-icon-btn myai-composer-camera" id="myai-composer-camera" aria-label="Foto aufnehmen" title="Foto aufnehmen" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <button type="button" class="input-icon-btn myai-composer-action" id="myai-composer-documents" aria-label="Dokumenteditor im Chat" title="Dokumenteditor im Chat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+          </button>
+          <div class="overflow-wrapper">
+            <button type="button" class="input-icon-btn overflow-plus-btn" id="overflow-plus-btn" title="Weitere Chatoptionen" aria-label="Weitere Chatoptionen" aria-controls="overflow-menu" aria-expanded="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+              <span class="plus-active-dot"></span>
+            </button>
+            <div id="overflow-menu" class="overflow-menu hidden">
+              <button type="button" class="overflow-menu-item" id="overflow-scan-btn" aria-haspopup="dialog">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                <span>Dokument scannen</span>
+              </button>
+              <button type="button" class="overflow-menu-item" id="overflow-doc-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+                </svg>
+                <span>Dokumenteditor</span>
+              </button>
+              <button type="button" class="overflow-menu-item" id="overflow-rag-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                </svg>
+                <span>RAG</span>
+                <span class="overflow-active-dot"></span>
+              </button>
+              <!-- Inline "deep research mode" toggle removed (superseded by the
+                   Deep Research sidebar / trigger_research). The hidden
+                   #research-toggle checkbox is kept inert so existing JS refs
+                   don't break; without this entry point it can't be enabled. -->
+              <!-- Group Chat moved to Characters modal Group tab -->
+              <!-- TTS Mode hidden — read-aloud feature is off in this build. -->
+              <button type="button" class="overflow-menu-item" id="overflow-tts-btn" hidden style="display:none">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span>TTS Mode</span>
+                <span class="overflow-active-dot"></span>
+              </button>
+            </div>
+          </div>
+          <!-- Web search (magnifying glass) -->
+          <button type="button" class="input-icon-btn" title="Web search" id="web-toggle-btn" data-mode-tool="true" aria-label="Web search" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+          <!-- Shell commands (terminal) -->
+          <button type="button" class="input-icon-btn" title="Shell Access" id="bash-toggle-btn" data-mode-tool="true" aria-label="Shell access" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+          </button>
+          <!-- RAG toolbar indicator (hidden until active) -->
+          <button type="button" class="input-icon-btn tool-indicator" title="Dokumentsuche an – zum Ausschalten klicken" id="rag-indicator-btn" style="display:none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+            </svg>
+            <span style="font-size:11px;margin-left:2px;">RAG</span>
+            <svg class="tool-indicator-x" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </button>
+          <!-- 6. Deep Research (hidden until active) -->
+          <button type="button" class="input-icon-btn tool-indicator" title="Deep Research an – zum Ausschalten klicken" id="research-toggle-btn" style="display:none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            <span style="font-size:11px;margin-left:2px;">Recherche</span>
+            <svg class="tool-indicator-x" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="chat-input-right">
+          <div class="myai-voice-picker">
+          <button type="button" id="voice-mode-btn" class="voice-mode-btn" aria-pressed="false" aria-label="Sprechen" title="Sprechen">
+            <span class="voice-mode-indicator" aria-hidden="true"></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></svg>
+            <span class="voice-mode-label">Sprechen</span>
+          </button>
+          <details class="myai-voice-settings" id="myai-voice-settings">
+            <summary aria-label="Sprachassistent einstellen" title="Sprachassistent einstellen"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+          </details>
+          </div>
+          <!-- Agent / Chat mode toggle -->
+          <div class="mode-toggle">
+            <button type="button" class="mode-toggle-btn active" id="mode-agent-btn" aria-pressed="true">Agent</button>
+            <button type="button" class="mode-toggle-btn" id="mode-chat-btn" aria-pressed="false">Chat</button>
+          </div>
+          <button type="submit" form="chat-form" class="send-btn newchat-mode" data-mode="newchat" aria-label="Neuer Chat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="send-btn-label">+ Neu</span>
+          </button>
+        </div>
+      </div>
+      <!-- Hidden checkboxes for state -->
+      <input type="checkbox" id="web-toggle" style="display:none;">
+      <input type="checkbox" id="bash-toggle" style="display:none;">
+      <input type="checkbox" id="plan-toggle" style="display:none;">
+    </div>
+    <form id="chat-form" autocomplete="off" action="javascript:void(0);" style="display:none;"></form>
+
+
+  </main>
+  <button id="scroll-bottom-btn" class="scroll-nav-btn" title="Nach unten">▼</button>
+  <script nonce="{{CSP_NONCE}}">
+  (function(){
+    const container = document.getElementById('chat-history');
+    const chatBar = document.querySelector('.chat-input-bar');
+    const bottomBtn = document.getElementById('scroll-bottom-btn');
+    if (!container || !chatBar || !bottomBtn) return;
+
+    function reposition() {
+      const barRect = chatBar.getBoundingClientRect();
+      bottomBtn.style.bottom = (window.innerHeight - barRect.top + 16) + 'px';
+      bottomBtn.style.right = (window.innerWidth - barRect.right + 8) + 'px';
+    }
+
+    function update() {
+      reposition();
+      const scrollable = container.scrollHeight > container.clientHeight + 10;
+      const atBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 300;
+      if (scrollable && !atBottom) {
+        bottomBtn.classList.remove('slide-out');
+        bottomBtn.classList.add('show');
+      } else if (bottomBtn.classList.contains('show')) {
+        bottomBtn.classList.add('slide-out');
+        bottomBtn.classList.remove('show');
+      }
+    }
+
+    let _scrollRaf = null;
+    let _scrollTimeout = null;
+    let _scrollingToBottom = false;
+
+    function cancelAutoScroll() {
+      if (_scrollRaf) { cancelAnimationFrame(_scrollRaf); _scrollRaf = null; }
+      if (_scrollTimeout) { clearTimeout(_scrollTimeout); _scrollTimeout = null; }
+      _scrollingToBottom = false;
+    }
+
+    container.addEventListener('scroll', update, {passive:true});
+    container.addEventListener('wheel', () => { if (_scrollingToBottom) cancelAutoScroll(); }, {passive:true});
+    container.addEventListener('touchstart', () => { if (_scrollingToBottom) cancelAutoScroll(); }, {passive:true});
+
+    bottomBtn.addEventListener('click', () => {
+      cancelAutoScroll();
+      const target = container.scrollHeight - container.clientHeight;
+      _scrollingToBottom = true;
+      function step() {
+        if (!_scrollingToBottom) return;
+        const diff = target - container.scrollTop;
+        if (diff <= 8) { container.scrollTop = target; _scrollingToBottom = false; return; }
+        container.scrollTop += diff * 0.2;
+        _scrollRaf = requestAnimationFrame(step);
+      }
+      step();
+      _scrollTimeout = setTimeout(() => { if (_scrollingToBottom) { container.scrollTop = target; _scrollingToBottom = false; } }, 1500);
+    });
+    new ResizeObserver(reposition).observe(chatBar);
+    new MutationObserver(update).observe(container, {childList:true, subtree:true});
+    window.addEventListener('resize', reposition);
+    update();
+  })();
+  </script>
+
+  <!-- Rename Session Modal -->
+  <div id="rename-session-modal" class="modal hidden">
+    <div class="modal-content" role="dialog" aria-label="Chat umbenennen" style="width: 400px;">
+      <div class="modal-header">
+        <h4>Chat umbenennen</h4>
+        <button class="close-btn" id="close-rename-session" aria-label="Umbenennen schließen">✖</button>
+      </div>
+      <div class="modal-body">
+        <div style="margin-bottom: 12px;">
+          <label for="session-name-input" style="display: block; margin-bottom: 6px; font-weight: 500;">Name</label>
+          <input
+            type="text"
+            id="session-name-input"
+            placeholder="Name des Chats"
+            style="width: 100%; padding: 8px; border-radius: var(--radius-s);"
+          />
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button id="cancel-rename-session" style="padding: 6px 12px;">Abbrechen</button>
+          <button id="save-session-name" style="padding: 6px 12px; background: var(--fg); color: var(--bg);">Speichern</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Settings Modal (all users) -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content settings-modal-content" role="dialog" aria-label="Einstellungen">
+      <div class="modal-header">
+        <h4><span style="vertical-align:-1px;margin-right:6px;font-size:15px">&#x2699;</span>Einstellungen</h4>
+        <button class="close-btn" aria-label="Einstellungen schließen">✖</button>
+      </div>
+      <div class="settings-layout">
+        <div class="settings-sidebar">
+          <label class="settings-filter" for="settings-filter-input">
+            <span aria-hidden="true">⌕</span>
+            <input id="settings-filter-input" type="search" aria-label="Einstellung finden" placeholder="Finden …" autocomplete="off">
+          </label>
+          <div class="settings-nav">
+            <button class="settings-nav-item active" type="button" data-settings-tab="ai" data-keywords="Kosten Verbrauch Guthaben Geld Preis Preise Datenschutz Training Gratis Abo Open-Source" data-keywords-show="#myai-settings-costs">Modelle</button>
+            <button class="settings-nav-item" type="button" data-settings-tab="connections">Verbindungen</button>
+            <button class="settings-nav-item" type="button" data-settings-tab="integrations">Mail und Kalender</button>
+            <button class="settings-nav-item" type="button" data-settings-tab="search" data-keywords="Kosten Preis Datenschutz Gratis Open-Source">Websuche</button>
+            <button class="settings-nav-item" type="button" data-settings-tab="data">Daten und Sicherung</button>
+            <button class="settings-nav-item" type="button" data-settings-tab="notifications">Benachrichtigungen</button>
+            <button class="settings-nav-item" type="button" data-settings-tab="protocol">Protokoll und Rechte</button>
+            <button class="settings-nav-item" type="button" data-settings-tab="appearance">Darstellung</button>
+            <button class="settings-nav-item" type="button" data-settings-tab="account">Konto</button>
+            <button class="settings-nav-item admin-only" type="button" data-settings-tab="users">Benutzer</button>
+            <button class="settings-nav-item admin-only" type="button" data-settings-tab="packages" data-keywords="Erweiterung Erweiterungen Zusatz installieren Funktionen" hidden>Erweiterungen</button>
+            <div class="settings-sidebar-divider"></div>
+            <button class="settings-nav-item" type="button" data-settings-help>Hilfe</button>
+            <button class="settings-nav-item" type="button" data-settings-tab="developer">Für Entwickler</button>
+          </div>
+        </div>
+        <div class="settings-panels">
+        <button type="button" class="settings-phone-back" data-settings-back>‹ Alle Einstellungen</button>
+        <div data-settings-panel="ai">
+          <header class="settings-panel-intro"><h2>Modelle</h2><p>Welche KI dir antwortet und wie sie heißt.</p></header>
+          <div class="admin-card" id="myai-settings-models">
+            <h2>Ein Modell für alles</h2>
+            <p class="small">MyAI nutzt dein Chatmodell für alles: zum Antworten, Recherchieren und für Mails. Wechseln kannst du es im Chat über den Modellnamen am Eingabefeld.</p>
+            <p class="small myai-models-current" id="myai-models-current" role="status"></p>
+            <div class="settings-quick-link-grid">
+              <button type="button" id="myai-settings-provider-open"><strong>KI verbinden</strong><small>Konto verbinden, Schlüssel eintragen, Modelle auf diesem Gerät</small></button>
+            </div>
+            <ul id="myai-settings-key-status" class="small myai-key-status" role="status"></ul>
+          </div>
+          <div class="admin-card" id="myai-settings-costs">
+            <h2>Kosten und Guthaben</h2>
+            <div id="myai-costs-body" class="myai-costs" aria-live="polite"><p class="small">Wird geladen …</p></div>
+          </div>
+          <div class="admin-card" id="myai-settings-name">
+            <h2>Name</h2>
+            <p class="small">So heißt deine KI überall: in der Oberfläche, in Antworten, beim Sprechen und in Hinweisen.</p>
+            <form id="myai-assistant-name-form" class="myai-name-form" data-assistant-name-form>
+              <input id="myai-assistant-name" maxlength="30" autocomplete="off" aria-label="Name deiner KI" placeholder="MyAI">
+              <button type="submit">Speichern</button>
+            </form>
+            <p id="myai-assistant-name-status" class="small" role="status"></p>
+          </div>
+        </div>
+
+        <div data-settings-panel="connections" class="hidden">
+          <header class="settings-panel-intro"><h2>Verbindungen</h2><p>Diese Dienste kann MyAI nutzen und wozu.</p></header>
+          <div class="admin-card">
+            <ul class="myai-connections" id="myai-connections">
+              <li class="myai-connection" data-connection="mail">
+                <div class="myai-connection-text"><strong>Mail</strong><small>MyAI liest deine Mails und bereitet Antworten vor. Gesendet wird erst nach deinem Klick, außer bei einer Abwesenheit, die du einrichtest.</small><ul class="myai-connection-accounts" data-connection-accounts hidden></ul></div>
+                <span class="myai-connection-state" data-connection-state data-state="loading" role="status">Wird geprüft …</span>
+                <button type="button" class="myai-connection-action" data-connection-action>Verbinden</button>
+              </li>
+              <li class="myai-connection" data-connection="calendar">
+                <div class="myai-connection-text"><strong>Kalender</strong><small>MyAI kennt deine Termine und schlägt neue vor. Eingetragen wird erst nach deinem Klick.</small><ul class="myai-connection-accounts" data-connection-accounts hidden></ul></div>
+                <span class="myai-connection-state" data-connection-state data-state="loading" role="status">Wird geprüft …</span>
+                <button type="button" class="myai-connection-action" data-connection-action>Verbinden</button>
+              </li>
+              <li class="myai-connection" data-connection="drive">
+                <div class="myai-connection-text"><strong>Google Drive</strong><small>Dort liegt deine verschlüsselte Sicherung, wenn du sie in Google Drive speichern willst.</small></div>
+                <span class="myai-connection-state" data-connection-state data-state="loading" role="status">Wird geprüft …</span>
+                <button type="button" class="myai-connection-action" data-connection-action>Verbinden</button>
+              </li>
+              <li class="myai-connection" data-connection="search">
+                <div class="myai-connection-text"><strong>Websuche</strong><small>Damit MyAI bei aktuellen Fragen im Internet nachschauen und Quellen nennen kann.</small></div>
+                <span class="myai-connection-state" data-connection-state data-state="loading" role="status">Wird geprüft …</span>
+                <button type="button" class="myai-connection-action" data-connection-action>Verbinden</button>
+              </li>
+              <li class="myai-connection" data-connection="literature">
+                <div class="myai-connection-text"><strong>Fachliteratur</strong><small>Damit MyAI wissenschaftliche Arbeiten findet und als Karten unter der Antwort zeigt (OpenAlex).</small></div>
+                <span class="myai-connection-state" data-connection-state data-state="loading" role="status">Wird geprüft …</span>
+                <button type="button" class="myai-connection-action" data-connection-action>Verbinden</button>
+              </li>
+            </ul>
+          </div>
+          <div class="admin-card" id="myai-services-card">
+            <h3 class="myai-connections-heading">Weitere Dienste</h3>
+            <ul class="myai-connections" id="myai-services-list"></ul>
+            <ul class="myai-connections" id="myai-services-own" hidden></ul>
+            <p class="myai-connection-note" id="myai-services-status" role="status"></p>
+            <details class="myai-own-connection">
+              <summary>Eigene Verbindung hinzufügen</summary>
+              <form class="myai-connection-form" id="myai-services-own-form">
+                <label>Name<input name="name" required maxlength="100" autocomplete="off"></label>
+                <label>Adresse<input name="endpoint" required maxlength="2048" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></label>
+                <label>Persönlicher Schlüssel (falls der Dienst einen nennt)<input name="key" maxlength="4096" class="myai-secret" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore="" data-bwignore="" data-lpignore="true" data-form-type="other"></label>
+                <small class="myai-connection-note">Die Adresse nennt dir der Dienst. Er muss MCP unterstützen.</small>
+                <div class="myai-connection-form-actions"><button type="submit" class="btn-primary">Verbinden</button></div>
+                <small class="myai-connection-note" data-own-note role="status"></small>
+              </form>
+            </details>
+          </div>
+          <div class="admin-card hidden" id="myai-connections-services-card">
+            <h3 class="myai-connections-heading">Datendienste</h3>
+            <ul class="myai-connections" id="myai-connections-services"></ul>
+          </div>
+        </div>
+
+        <div data-settings-panel="packages" class="hidden">
+          <header class="settings-panel-intro"><h2>Erweiterungen</h2><p>Zusätzliche Funktionen für dieses Gerät.</p></header>
+          <div class="admin-card">
+            <div id="myai-packages-list" aria-live="polite"></div>
+            <p id="myai-packages-status" class="small" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div data-settings-panel="integrations" class="hidden">
+          <header class="settings-panel-intro"><h2>Mail und Kalender</h2><p>Postfächer und Kalender verbinden, damit MyAI sie für dich lesen und Entwürfe vorbereiten kann.</p></header>
+          <div class="admin-card">
+            <h2>Konten verbinden</h2>
+            <div class="settings-quick-link-grid">
+              <button type="button" id="myai-settings-mail-open"><strong>Mail</strong><small>Postfächer verbinden und verwalten</small></button>
+              <button type="button" id="myai-settings-calendar-open"><strong>Kalender</strong><small>Google, Microsoft und andere Kalender</small></button>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h2>Mails senden</h2>
+            <label class="myai-rights-row"><input type="checkbox" data-mail-send-question checked disabled><span>Auch bei selbst geschriebenen Mails vor dem Senden nachfragen</span></label>
+            <p class="myai-protocol-status" role="status" data-mail-send-question-status></p>
+          </div>
+        </div>
+
+        <div data-settings-panel="search" class="hidden">
+          <header class="settings-panel-intro"><h2>Websuche</h2><p>Damit MyAI bei aktuellen Fragen im Internet suchen und Quellen nennen kann.</p></header>
+        </div>
+
+        <div data-settings-panel="protocol" class="hidden">
+          <header class="settings-panel-intro"><h2>Protokoll und Rechte</h2><p>Was MyAI selbst ändern darf und was es für dich getan hat.</p></header>
+          <div class="settings-quick-link-grid myai-access-link">
+            <button type="button" data-settings-access><strong>Überblick: Was MyAI darf</strong><small>Rechte, Verbindungen und was dein Gerät verlässt</small></button>
+          </div>
+          <div class="admin-card">
+            <h2>Was MyAI selbst ändern darf</h2>
+            <p class="myai-protocol-intro">Mails senden und Termine in verbundenen Kalendern gehen erst nach deinem Klick raus; einzige Ausnahme ist eine Abwesenheit, die du in Automationen selbst einrichtest.</p>
+            <details class="myai-protocol-details"><summary>Details</summary><p class="myai-protocol-intro">Beim ersten Mal fragt MyAI im Chat, ob es Aufgaben, Termine, Dokumente und Erinnerungen künftig direkt anlegen darf; hier kannst du die Antwort jederzeit ändern. Erlaubtes erledigt MyAI auf deinen Auftrag sofort, meldet es im Chat mit „Rückgängig“ und schreibt es ins Protokoll. Was MyAI mit deinen Mails darf, stellst du unten je Postfach ein, genauso wie im Mailfenster unter ⋯ → „Was darf MyAI?“.</p></details>
+            <div id="myai-rights" class="myai-rights"></div>
+          </div>
+          <div class="admin-card">
+            <h2>Protokoll</h2>
+            <p class="myai-protocol-intro">Was MyAI für dich geändert oder vorbereitet hat. Eigene Änderungen kannst du hier zurücknehmen, solange niemand sie seitdem bearbeitet hat.</p>
+            <ul id="myai-protocol-list" class="myai-protocol-list"></ul>
+            <p id="myai-protocol-status" class="myai-protocol-status" role="status"></p>
+          </div>
+        </div>
+
+        <div data-settings-panel="developer" class="hidden">
+          <header class="settings-panel-intro"><h2>Für Entwickler</h2><p>Technik für Fachleute: Zustand dieses Geräts, Geräte von Hand koppeln.</p></header>
+        </div>
+
+        <div data-settings-panel="data" class="hidden">
+          <header class="settings-panel-intro"><h2>Daten und Sicherung</h2><p>Deine Daten sichern, weitere Geräte anmelden und Bereiche leeren.</p></header>
+          <div class="admin-card">
+            <h2>Sichern und Geräte</h2>
+            <div class="settings-quick-link-grid" id="myai-settings-data-actions"></div>
+          </div>
+        </div>
+
+        <div data-settings-panel="notifications" class="hidden">
+          <header class="settings-panel-intro"><h2>Benachrichtigungen</h2><p>Wann MyAI dich an Aufgaben und Termine erinnert.</p></header>
+          <div class="admin-card">
+            <div id="myai-settings-reminders"></div>
+          </div>
+          <div class="admin-card myai-away-card">
+            <div id="myai-settings-away"></div>
+          </div>
+          <div class="admin-card">
+            <h2>Automationen</h2>
+            <p class="small">Ob eine Automation dir ihr Ergebnis meldet, stellst du bei der Automation selbst unter „Mitteilung“ ein.</p>
+            <div class="settings-quick-link-grid">
+              <button type="button" data-settings-automations><strong>Automationen öffnen</strong><small>Mitteilung je Automation ändern</small></button>
+            </div>
+          </div>
+        </div>
+
+        <div data-settings-panel="appearance" class="settings-appearance-panel hidden">
+          <header class="settings-panel-intro myai-appearance-heading"><h2>Darstellung</h2><p>So sieht MyAI aus: Farben und die Seiten in deinem Menü. Änderungen wirken sofort.</p></header>
+          <div class="admin-card" id="myai-settings-look"></div>
+          <div class="admin-card myai-appearance-pages">
+            <section class="myai-appearance-page-section" aria-labelledby="myai-appearance-pages-title">
+              <div class="myai-appearance-section-heading">
+                <div>
+                  <h2 id="myai-appearance-pages-title">Seiten in deinem Menü</h2>
+                  <p>Zeig die Seiten, die du oft brauchst. Ausschalten blendet nur den Menüpunkt aus, gelöscht wird nichts.</p>
+                </div>
+                <button type="button" class="vis-reset-btn myai-appearance-reset" data-vis-reset title="Alle Seiten zeigen" aria-label="Menüseiten zurücksetzen">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                  <span>Zurücksetzen</span>
+                </button>
+              </div>
+              <div class="vis-toggles myai-page-toggles">
+                <div class="vis-row myai-page-row myai-page-required">
+                  <span class="vis-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></span>
+                  <span class="vis-label"><strong>Chat</strong><span class="vis-hint">Deine Startseite</span></span>
+                  <span class="myai-page-always">Immer sichtbar</span>
+                </div>
+                <label class="vis-row myai-page-row">
+                  <span class="vis-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 8 5.2a2 2 0 0 0 2 0L21 7"/></svg></span>
+                  <span class="vis-label"><strong>Mail</strong><span class="vis-hint">Nachrichten und Kontakte</span></span>
+                  <input type="checkbox" checked data-ui-key="workspace-mail"><span class="vis-switch"></span>
+                </label>
+                <label class="vis-row myai-page-row">
+                  <span class="vis-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
+                  <span class="vis-label"><strong>Kalender</strong><span class="vis-hint">Termine und verbundene Kalender</span></span>
+                  <input type="checkbox" checked data-ui-key="workspace-calendar"><span class="vis-switch"></span>
+                </label>
+                <label class="vis-row myai-page-row">
+                  <span class="vis-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+                  <span class="vis-label"><strong>Kontakte</strong><span class="vis-hint">Menschen, denen du schreibst</span></span>
+                  <input type="checkbox" checked data-ui-key="workspace-contacts"><span class="vis-switch"></span>
+                </label>
+                <label class="vis-row myai-page-row">
+                  <span class="vis-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></svg></span>
+                  <span class="vis-label"><strong>Dokumente</strong><span class="vis-hint">Dateien, die du anlegst oder einliest</span></span>
+                  <input type="checkbox" checked data-ui-key="workspace-documents"><span class="vis-switch"></span>
+                </label>
+                <label class="vis-row myai-page-row">
+                  <span class="vis-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
+                  <span class="vis-label"><strong>Galerie</strong><span class="vis-hint">Fotos aus deinem Fotoordner</span></span>
+                  <input type="checkbox" checked data-ui-key="workspace-gallery"><span class="vis-switch"></span>
+                </label>
+                <label class="vis-row myai-page-row">
+                  <span class="vis-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>
+                  <span class="vis-label"><strong>To-dos</strong><span class="vis-hint">Aufgaben und Checklisten</span></span>
+                  <input type="checkbox" checked data-ui-key="workspace-tasks"><span class="vis-switch"></span>
+                </label>
+                <label class="vis-row myai-page-row">
+                  <span class="vis-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-6 0 4 4 0 0 0-2.5 6 4 4 0 0 0 .5 6.5A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 6 0 4 4 0 0 1 2.5 6 4 4 0 0 1-.5 6.5A4 4 0 1 1 12 18Z"/><path d="M9 12h6M12 5v13"/></svg></span>
+                  <span class="vis-label"><strong>Wissen und Verhalten</strong><span class="vis-hint">Was MyAI über dich weiß und wie es antwortet</span></span>
+                  <input type="checkbox" checked data-ui-key="workspace-brain"><span class="vis-switch"></span>
+                </label>
+                <label class="vis-row myai-page-row">
+                  <span class="vis-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
+                  <span class="vis-label"><strong>Automationen</strong><span class="vis-hint">Was MyAI von allein oder auf Knopfdruck für dich erledigt</span></span>
+                  <input type="checkbox" checked data-ui-key="workspace-automations"><span class="vis-switch"></span>
+                </label>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div data-settings-panel="account" class="hidden">
+          <header class="settings-panel-intro"><h2>Konto</h2><p>Abmelden, Passwort ändern und die Anmeldung zusätzlich schützen.</p></header>
+          <div class="admin-card">
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Konto</h2>
+            <div style="display:flex;align-items:center;gap:10px;margin:12px 0 12px;">
+              <div class="user-bar-avatar" id="settings-account-avatar" style="width:32px;height:32px;font-size:14px;"></div>
+              <div style="flex:1;">
+                <div id="settings-account-username" style="font-size:13px;font-weight:600;"></div>
+                <div id="settings-account-role" style="font-size:11px;opacity:0.5;"></div>
+              </div>
+              <button id="settings-logout-btn" style="background:color-mix(in srgb, var(--color-error) 10%, transparent);border:1px solid var(--color-error);border-radius:var(--radius-m);padding:6px 12px;color:var(--color-error);font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;transition:opacity 0.15s,background 0.15s;display:inline-flex;align-items:center;gap:6px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Abmelden
+              </button>
+            </div>
+            <div id="settings-stay-signed-in" hidden>
+              <div class="admin-toggle-row">
+                <div>
+                  <div class="admin-toggle-label"><label for="settings-stay-signed-in-toggle">Auf diesem PC angemeldet bleiben</label></div>
+                  <div class="admin-toggle-sub" id="settings-stay-signed-in-status" role="status">MyAI öffnet sich ohne Passwort.</div>
+                </div>
+                <label class="admin-switch"><input type="checkbox" id="settings-stay-signed-in-toggle" checked aria-describedby="settings-stay-signed-in-status"><span class="admin-slider"></span></label>
+              </div>
+            </div>
+            <div id="settings-quit" hidden>
+              <div class="admin-toggle-row">
+                <div>
+                  <div class="admin-toggle-label">MyAI beenden</div>
+                  <div class="admin-toggle-sub" id="settings-quit-status" role="status">MyAI läuft sonst weiter, auch wenn du das Fenster schließt.</div>
+                </div>
+                <button type="button" class="admin-btn-sm" id="settings-quit-btn">Beenden</button>
+              </div>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Passwort</h2>
+            <div class="settings-col">
+              <input id="settings-pw-current" type="password" placeholder="Bisheriges Passwort" autocomplete="current-password" style="padding:6px 8px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-s);color:var(--fg);font-family:inherit;font-size:12px;">
+              <input id="settings-pw-new" type="password" placeholder="Neues Passwort" autocomplete="new-password" style="padding:6px 8px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-s);color:var(--fg);font-family:inherit;font-size:12px;">
+              <input id="settings-pw-confirm" type="password" placeholder="Neues Passwort wiederholen" autocomplete="new-password" style="padding:6px 8px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-s);color:var(--fg);font-family:inherit;font-size:12px;">
+              <div class="settings-row" style="margin-top:2px;justify-content:flex-end;">
+                <span id="settings-pw-msg" style="font-size:11px;margin-right:auto;"></span>
+                <button class="admin-btn-add" id="settings-pw-save">Passwort ändern</button>
+              </div>
+            </div>
+          </div>
+          <div class="admin-card" id="settings-2fa-card">
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>Anmeldung mit Code</h2>
+            <div id="settings-2fa-content">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <!-- Eine Person, ein Konto: ein weiteres Konto ist die Ausnahme, darum nur ein kleiner Link ganz unten. -->
+          <button type="button" class="myai-settings-quiet-link" id="settings-add-person" hidden>Weitere Person anlegen</button>
+        </div>
+
+        <div data-settings-panel="users" class="hidden">
+          <header class="settings-panel-intro"><h2>Benutzer</h2><p>Weitere Personen, die MyAI auf diesem Gerät mit eigenem Konto nutzen.</p></header>
+          <div class="admin-card">
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>Neue Konten</h2>
+            <div class="admin-toggle-row">
+              <div>
+                <div class="admin-toggle-label">Offene Registrierung</div>
+                <div class="admin-toggle-sub">Jeder darf auf der Anmeldeseite ein Konto anlegen</div>
+              </div>
+              <label class="admin-switch"><input type="checkbox" id="adm-signupToggle"><span class="admin-slider"></span></label>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Benutzer</h2>
+            <div id="adm-userList"><div class="admin-empty">Wird geladen …</div></div>
+          </div>
+          <div class="admin-card">
+            <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;opacity:0.6"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>Benutzer hinzufügen</h2>
+            <div class="admin-add-form">
+              <input id="adm-newUsername" type="text" placeholder="Benutzername">
+              <input id="adm-newPassword" type="password" placeholder="Passwort">
+              <div class="admin-switch-inline" title="Darf alles verwalten, auch Benutzer"><label class="admin-switch"><input type="checkbox" id="adm-newIsAdmin"><span class="admin-slider"></span></label> Verwaltung</div>
+            </div>
+            <div class="settings-row" style="margin-top:6px;">
+              <button class="admin-btn-add" id="adm-addBtn">Benutzer hinzufügen</button>
+              <span id="adm-addMsg" style="font-size:11px"></span>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- User-facing help: capability examples are the same natural-language
+       patterns shown on Chat home, not a second command language. -->
+  <div id="myai-help-modal" class="modal hidden">
+    <div class="modal-content myai-guide-modal" role="dialog" aria-modal="true" aria-labelledby="myai-help-title">
+      <div class="modal-header"><h4 id="myai-help-title">Was kann MyAI?</h4><button type="button" class="close-btn" data-close-user-modal="myai-help-modal" aria-label="Hilfe schließen">✖</button></div>
+      <div class="myai-guide-body">
+        <section><span class="myai-guide-kicker">Modus wählen (unten links am Eingabefeld)</span><div class="myai-guide-compare"><article><strong>Chat</strong><p>Fragen stellen, etwas durchdenken oder eine Sache erledigen, z. B. einen Termin eintragen.</p></article><article><strong>Deep Research</strong><p>Gründlich im Web recherchieren, mit Quellen. Dauert länger.</p></article><article><strong>Perspektiven</strong><p>Mehrere Modelle antworten nebeneinander auf dieselbe Frage.</p></article></div></section>
+        <section><span class="myai-guide-kicker">Frag in deinen eigenen Worten und deiner Sprache</span><div class="myai-guide-examples" data-help-capability-examples></div></section>
+        <section><span class="myai-guide-kicker">Zurechtfinden</span><ul><li><strong>Strg+K</strong> durchsucht Chats, Dokumente, To-dos, Mails und Termine.</li><li>Ein <strong>/</strong> am Anfang der Nachricht zeigt kurze Befehle, z. B. <strong>/aufgabe Milch kaufen</strong> oder <strong>/neu</strong>.</li><li>Unter <strong>Dokumente</strong> liegen deine Dokumente und Notizen, unter <strong>To-dos</strong> Aufgaben und Checklisten.</li><li data-help-extensions><strong>Erweiterungen</strong> installierst du im Seitenmenü (am Handy unter „Mehr“) unter <strong>Erweiterungen</strong>. Das kann, wer dieses Gerät verwaltet.</li><li data-help-literature><strong>Fachliteratur</strong> (Studien und Fachartikel) findest du im Chat mit dem Modus <strong>Literaturrecherche</strong> und im Projekt unter <strong>Literatur</strong>; den nötigen Schlüssel richtest du unter <strong>Einstellungen → Verbindungen</strong> ein.</li><li>Das <strong>Gehirn-Zeichen</strong> oben rechts im Eingabefeld zeigt, was MyAI für die Antwort nutzt; daneben wählst du das Modell.</li><li>Unter <strong>Einstellungen → Protokoll und Rechte</strong> siehst du, was MyAI für dich erledigt oder vorbereitet hat.</li></ul></section>
+        <section class="myai-guide-trust"><strong>Du behältst die Kontrolle</strong><p>MyAI bereitet Mails und Änderungen an Kalender oder Postfach nur vor. Gesendet oder geändert wird erst, wenn du zustimmst. Suche und Protokoll zeigen nur deine eigenen Daten.</p></section>
+      </div>
+    </div>
+  </div>
+
+  <div id="myai-access-modal" class="modal hidden">
+    <div class="modal-content myai-guide-modal myai-access-window" role="dialog" aria-modal="true" aria-labelledby="myai-access-title">
+      <div class="modal-header"><h4 id="myai-access-title">Was MyAI darf</h4><button type="button" class="close-btn" data-close-user-modal="myai-access-modal" aria-label="Schließen">✖</button></div>
+      <div id="myai-access-body" class="myai-access-body" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Search overlay (Ctrl+K command palette) -->
+  <div class="search-overlay hidden" id="search-overlay">
+    <div class="search-popup">
+      <div class="search-popup-heading"><strong>MyAI durchsuchen</strong><span>Chats · Dokumente · To-dos · Termine · Mail · Kontakte · Erinnerungen</span></div>
+      <input type="text" id="search-input" placeholder="Alles in MyAI durchsuchen …" autocomplete="off" aria-label="MyAI durchsuchen" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast container (aria-live for screen readers) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+
+<!-- Load modules in this order -->
+<script type="module" src="/static/js/storage.js?v=20261205v1"></script>
+<script type="module" src="/static/js/ui.js?v=20261223v51"></script>
+<script type="module" src="/static/js/markdown.js?v=20261223v51"></script>
+<script type="module" src="/static/js/dragSort.js?v=20261208v1"></script>
+<script type="module" src="/static/js/sessions.js?v=20261224v56"></script>
+<script type="module" src="/static/js/memory.js?v=20261224v56"></script>
+<script type="module" src="/static/js/skills.js?v=20261224v56"></script>
+<script type="module" src="/static/js/fileHandler.js?v=20261223v51"></script>
+<script type="module" src="/static/js/models.js?v=20261224v56"></script>  <!-- This must come BEFORE app.js -->
+<script type="module" src="/static/js/presets.js?v=20261223v51"></script>
+<script type="module" src="/static/js/myaiPersonas.js?v=20261223v51"></script>
+<script type="module" src="/static/js/myaiBrain.js?v=20261224v56"></script>
+<script type="module" src="/static/js/search.js"></script>
+<script type="module" src="/static/js/spinner.js?v=20261205v2"></script>
+<script type="module" src="/static/js/tts-ai.js?v=20261205v2"></script>
+<script type="module" src="/static/js/document.js?v=20261224v56"></script>
+<script type="module" src="/static/js/gallery.js?v=20261224v56"></script>
+<script type="module" src="/static/js/chatRenderer.js?v=20261224v56"></script>
+<script type="module" src="/static/js/codeRunner.js?v=20261223v51"></script>
+  <script type="module" src="/static/js/chat.js?v=20261224v56"></script>
+<script type="module" src="/static/js/search-chat.js?v=20261224v56"></script>
+<script type="module" src="/static/js/theme.js?v=20261222v11"></script>
+<script type="module" src="/static/js/settings.js?v=20261223v51"></script>
+<script type="module" src="/static/app.js?v=20261224v56"></script>  <!-- app.js must be LAST -->
+  <script type="module" src="/static/js/init.js?v=20261222v30"></script>
+<script type="module" src="/static/js/a11y.js"></script>
+<script type="module" src="/static/js/myaiOrganizer.js?v=20261223v51"></script>
+<script type="module" src="/static/js/myaiShell.js?v=20261224v56"></script>
+<script type="module" src="/static/js/myaiTabs.js?v=20261224v56"></script>
+<script type="module" src="/static/js/myaiChatHome.js?v=20261224v56"></script>
+<script type="module" src="/static/js/myaiPhoneBar.js?v=20261224v56"></script>
+<script type="module" src="/static/js/myaiWaiting.js?v=20261223v51"></script>
+<script type="module" src="/static/js/myaiStart.js?v=20261224v56"></script>
+<script type="module" src="/static/js/myaiContext.js?v=20261223v51"></script>
+<script type="module" src="/static/js/myaiWorkspaceAssistant.js?v=20261223v51"></script>
+<script type="module" src="/static/js/myaiContacts.js?v=20261223v51"></script>
+<script nonce="{{CSP_NONCE}}">if('serviceWorker' in navigator){navigator.serviceWorker.register('/static/sw.js').catch(()=>{});}</script>
+<script type="module" src="/static/js/myaiDemo.js?v=20261224v56"></script>
+</body>
+</html>

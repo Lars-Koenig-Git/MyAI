@@ -1,0 +1,56 @@
+{
+  "android_archives": {
+    "platforms;android-35": {
+      "url": "https://dl.google.com/android/repository/platform-35_r02.zip",
+      "bytes": 64273788,
+      "sha1_publisher": "0bb560a90a7a2cbd0dd8348224d518b638fe7949"
+    },
+    "ndk;28.2.13676358": {
+      "url": "https://dl.google.com/android/repository/android-ndk-r28c-linux.zip",
+      "bytes": 722261334,
+      "sha1_publisher": "a7b54a5de87fecd125a17d54f73c446199e72a64"
+    },
+    "build-tools;35.0.0": {
+      "url": "https://dl.google.com/android/repository/build-tools_r35_linux.zip",
+      "bytes": 61958799,
+      "sha1_publisher": "2cfaa0bbb2336e9ec18ed3ecea84fa2e2af607bc"
+    },
+    "cmdline-tools;19.0": {
+      "url": "https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip",
+      "bytes": 164760899,
+      "sha1_publisher": "5fdcc763663eefb86a5b8879697aa6088b041e70"
+    }
+  },
+  "source_pins": {
+    "package_metadata": {
+      "pydantic_core_pypi": {
+        "version": "2.50.4",
+        "source_distributions": [
+          {
+            "url": "https://files.pythonhosted.org/packages/9c/0f/34f9ce4ba701dd0b815033ef94d99b56f66200e578ee6052aa3ac26f064e/pydantic_core-2.50.4.tar.gz",
+            "sha256_publisher": "aead3b74b68396bf0feab5d57e050b730ded7df55853c1e048a87e00aaf033c6"
+          }
+        ]
+      }
+    }
+  },
+  "p4a": {
+    "pin": {
+      "commit": "58d21141f17c889bf8585f5665921d72028f8831"
+    },
+    "sources": {
+      "recipe:hostpython3": {
+        "sha256": "de57b173ce503f016f5060d12a72d44a145302c98ce552172c51c1c2cb610fa2"
+      },
+      "recipe:pydantic-core": {
+        "sha256": "42de735e16ad8b0b9fc5bd4216231304fb10c7b1d2b41f42ba97a9dec538720f"
+      },
+      "recipe:python3": {
+        "sha256": "e5d63fae4aa47682342a450faab41aaf35838b8e2b2c483d89091f98f5318309"
+      },
+      "recipe_framework": {
+        "sha256": "129bdbd490b6c973532af2d881dab198d1afc1dedf8ef970293f6475cdd2b9b7"
+      }
+    }
+  }
+}

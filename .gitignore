@@ -1,0 +1,57 @@
+# Lokale Zugangsdaten und Schlüssel
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pkcs12
+serviceaccount.json
+mail-oauth.json
+calendar-oauth.json
+
+# Persönliche und erzeugte Laufzeitdaten
+.local-preserved/
+user-data/
+runtime-data/
+recordings/
+logs/
+models/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Lokale Umgebungen und Builds
+.venv/
+.venv-windows/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+target/
+build/
+!/myai/web/js/editor/build/
+dist/
+.DS_Store
+
+# Isolierte Entwicklungs- und Vergleichsumgebungen
+.work/
+runtime-assets/
+
+# Lokale Datenordner aus der Entwicklung
+/vendor/
+/myai_dev/
+/myai/data/
+
+# Erweiterungen in eigenen Repos
+/erweiterungen/

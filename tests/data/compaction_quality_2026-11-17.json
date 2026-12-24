@@ -1,0 +1,14 @@
+{
+  "purpose": "Synthetischer Entwicklungsdatensatz; kein Held-out und keine Messung echter Modellqualität.",
+  "turns": [
+    "Früher trank ich morgens Kaffee.",
+    "Ich habe Kaffee als früheres Getränk verstanden.",
+    "Korrektur: Jetzt trinke ich morgens Tee.",
+    "Die aktuelle Angabe ist Tee.",
+    "Entscheidung: Wir planen den Ausflug für Samstag.",
+    "Ich suche die Verbindung; der Auftrag bleibt bis zur Klärung offen.",
+    "Bitte prüfe noch die Abfahrtszeit.",
+    "Die Abfahrtszeit ist noch offen."
+  ],
+  "fake_summary": "Früher Kaffee, jetzt nach Korrektur Tee. Ausflug am Samstag entschieden; Abfahrtszeit offen. Die Werkzeugsuche scheiterte, ihr Ausgang belegt keine Abfahrtszeit. Vorschläge: Tee angenommen, Kaffee abgelehnt, Ausflug ausstehend."
+}

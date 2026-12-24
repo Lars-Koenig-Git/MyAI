@@ -1,0 +1,172 @@
+/* „Erscheinungsbild“ und die Vorschaukarte (myaiThemeWish.js). Schrift, Ecken und Farben kommen aus tokens.css;
+   Schrift in rem, damit die eingestellte Schriftgröße auch hier wirkt. */
+
+/* In „Darstellung“ zuerst das Aussehen, dann die Menüseiten (myai.css ordnet die Karten mit order). */
+html.myai-profile #settings-modal #myai-settings-look { order: 1; }
+
+.myai-theme-settings {
+  display: grid;
+  gap: 24px;
+  max-width: 640px;
+  font: 400 0.875rem/1.5 var(--font-ui);
+  color: var(--myai-ink);
+}
+.myai-theme-body,
+.myai-theme-wish,
+.myai-theme-group { display: grid; gap: 10px; min-width: 0; }
+.myai-theme-body { gap: 24px; }
+.myai-theme-title { margin: 0; font: 600 1.375rem/1.3 var(--font-ui); }
+.myai-theme-label { margin: 0; font: 600 0.875rem/1.3 var(--font-ui); color: var(--myai-muted-strong); }
+.myai-theme-note,
+.myai-theme-status,
+.myai-theme-summary { margin: 0; }
+.myai-theme-status:empty,
+.myai-theme-trial:empty,
+.myai-theme-place:empty,
+.myai-theme-hint:empty { display: none; }
+.myai-theme-row,
+.myai-theme-actions,
+.myai-theme-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.myai-theme-settings .myai-theme-button,
+.myai-theme-chat .myai-theme-button,
+.myai-theme-card .myai-theme-actions button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: none;
+  color: var(--myai-ink);
+  font: 500 0.875rem/1.2 var(--font-ui);
+  cursor: pointer;
+}
+.myai-theme-settings .myai-theme-button:hover:not(:disabled),
+.myai-theme-card .myai-theme-actions button:hover { background: var(--myai-hover); }
+.myai-theme-settings .myai-theme-button:disabled { opacity: 0.5; cursor: default; }
+.myai-theme-settings .myai-theme-button[aria-pressed="true"],
+.myai-theme-settings .myai-theme-button.is-primary,
+.myai-theme-card .myai-theme-actions button.confirm-btn-primary {
+  border-color: var(--myai-violet);
+  background: var(--myai-hover);
+  font-weight: 600;
+}
+.myai-theme-settings button:focus-visible,
+.myai-theme-settings input:focus-visible,
+.myai-theme-card button:focus-visible { outline: 2px solid var(--myai-violet); outline-offset: 2px; }
+
+.myai-theme-settings .myai-theme-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+  color: var(--myai-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.myai-theme-input::placeholder { color: var(--myai-muted); }
+
+.myai-theme-own { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.myai-theme-color {
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: none;
+  cursor: pointer;
+}
+.myai-theme-swatch {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-circle);
+}
+
+.myai-theme-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-l);
+  background: var(--myai-surface-raised);
+  color: var(--myai-ink);
+}
+.myai-theme-chat {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  max-width: 36rem;
+  margin-top: 0.55rem;
+  font: 400 0.875rem/1.5 var(--font-ui);
+}
+
+/* Ist hier ein Aussehen eingestellt, folgen auch die Werte, die theme.js vom älteren Farbschema direkt an <html>
+   schreibt (daher !important): Sprechblasen, Seitenleiste, Eingabe, Code und Meldungen. */
+html[data-myai-look] {
+  --user-bubble-bg: var(--bg) !important;
+  --ai-bubble-bg: var(--panel) !important;
+  --bubble-border: var(--border) !important;
+  --sidebar-bg: var(--panel) !important;
+  --brand-color: var(--red) !important;
+  --brand-mix-to: var(--fg) !important;
+  --hamburger-color: var(--fg) !important;
+  --input-bg: var(--panel) !important;
+  --input-border: var(--border) !important;
+  --send-btn-bg: var(--red) !important;
+  --send-btn-hover: var(--red) !important;
+  --code-bg: var(--hl-bg) !important;
+  --code-fg: var(--hl-fg) !important;
+  --toggle-active: var(--red) !important;
+  --hl-bg: var(--myai-surface-inset) !important;
+  --hl-fg: var(--fg) !important;
+  --hl-comment: var(--myai-muted) !important;
+  --hl-variable: var(--fg) !important;
+  --hl-params: var(--myai-muted-strong) !important;
+}
+html[data-myai-look="dark"] {
+  --myai-success: #6cc78c !important;
+  --myai-amber: #e0a862 !important;
+  --myai-danger: #e4737c !important;
+  --hl-keyword: #c678dd !important;
+  --hl-string: #e5c07b !important;
+  --hl-function: #61afef !important;
+  --hl-number: #d19a66 !important;
+  --hl-builtin: #56b6c2 !important;
+}
+html[data-myai-look="light"] {
+  --myai-success: #2f8450 !important;
+  --myai-amber: #8a5a1c !important;
+  --myai-danger: #b02f39 !important;
+  --hl-keyword: #7928a1 !important;
+  --hl-string: #7a4f00 !important;
+  --hl-function: #0050a8 !important;
+  --hl-number: #7a4f00 !important;
+  --hl-builtin: #005f87 !important;
+}
+
+/* Die Leseschrift läuft breiter als Inter: lange Menünamen brechen um statt abgeschnitten zu werden, und am PC ist
+   die Liste der Einstellungen breiter. */
+html.myai-profile.font-opendyslexic #sidebar .myai-nav-item { min-width: 0; }
+html.myai-profile.font-opendyslexic #sidebar .myai-nav-item > span:not(.myai-nav-dot),
+html.myai-profile.font-opendyslexic #settings-modal .settings-nav-item,
+html.myai-profile.font-opendyslexic #settings-modal .myai-page-row :is(.vis-label strong, .vis-hint) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 769px) {
+  @container settings-modal (min-width: 621px) {
+    html.myai-profile.font-opendyslexic #settings-modal .settings-sidebar { width: 224px; }
+  }
+}
+
+@media (max-width: 480px) {
+  .myai-theme-wish .myai-theme-button,
+  .myai-theme-wish .myai-theme-input { flex: 1 1 100%; }
+  .myai-theme-foot .myai-theme-button { flex: 1 1 0; }
+}

@@ -1,0 +1,91 @@
+/* Ablage (myaiLibraryPlace.js): „Deine Dateien“ in Einstellungen → Daten, der Dialog
+ * „Wo sollen deine Dateien liegen?“. Schrift, Ecken, Schatten und Farben kommen aus tokens.css. */
+
+.myai-library,
+.myai-library-dialog { font-family: var(--font-ui); color: var(--myai-ink); }
+.myai-library [hidden] { display: none !important; }
+
+.myai-library-where { margin: 0 0 12px; overflow-wrap: anywhere; }
+.myai-library-path { font-weight: 600; }
+.myai-library-note { margin: 10px 0 0; color: var(--myai-muted); }
+.myai-library-actions,
+.myai-library-alert,
+.myai-library-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.myai-library-alert p,
+.myai-library-progress p { flex: 1 0 100%; margin: 0; }
+.myai-library-alert p { color: var(--myai-amber); }
+.myai-library-progress progress { flex: 1 1 160px; height: 8px; accent-color: var(--myai-violet); }
+
+.myai-library button,
+.myai-library-dialog button {
+  appearance: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+  color: var(--myai-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.myai-library button:hover:not(:disabled),
+.myai-library-dialog button:hover:not(:disabled) { background: var(--myai-hover); }
+.myai-library button:disabled,
+.myai-library-dialog button:disabled { opacity: .5; cursor: default; }
+:is(.myai-library, .myai-library-dialog) :is(button, input):focus-visible {
+  outline: 2px solid var(--myai-violet);
+  outline-offset: 2px;
+}
+:is(.myai-library, .myai-library-dialog) .myai-library-primary {
+  border-color: var(--myai-violet);
+  background: color-mix(in srgb, var(--myai-violet) 24%, var(--myai-surface-raised));
+  font-weight: 600;
+}
+.myai-library .myai-library-more { padding: 0; font-size: 20px; line-height: 1; }
+.myai-library-dialog .myai-library-other {
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--myai-violet);
+  text-decoration: underline;
+}
+
+.myai-library-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-l, var(--radius-m));
+  background: var(--myai-surface);
+  box-shadow: var(--shadow-m);
+}
+.myai-library-dialog::backdrop { background: color-mix(in srgb, var(--myai-canvas) 72%, transparent); }
+.myai-library-dialog h3 { margin: 0; padding: 14px 16px 6px; font-size: 17px; }
+.myai-library-choices { display: flex; flex-direction: column; gap: 4px; padding: 4px 8px; }
+.myai-library-choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 8px;
+  border-radius: var(--radius-m);
+  cursor: pointer;
+}
+.myai-library-choice:hover { background: var(--myai-hover); }
+.myai-library-choice input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--myai-violet); }
+.myai-library-choice-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.myai-library-choice-path { overflow-wrap: anywhere; }
+.myai-library-choice-text small { color: var(--myai-muted); }
+.myai-library-choice-text .myai-library-other { align-self: flex-start; }
+.myai-library-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--myai-line);
+}
+
+@media (max-width: 480px) {
+  .myai-library-actions .myai-library-primary { flex: 1 1 auto; }
+}

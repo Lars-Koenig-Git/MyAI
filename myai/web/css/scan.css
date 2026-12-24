@@ -1,0 +1,117 @@
+/* Dokument scannen (myaiScan.js). Wird erst beim ersten Scannen geladen.
+ * Schrift, Ecken, Schatten und Farben kommen aus tokens.css; Aufbau wie die PDF-Ansicht (pdf.css). */
+
+.myai-scan {
+  box-sizing: border-box;
+  width: min(760px, 96vw);
+  height: min(760px, 92dvh);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-l);
+  background: var(--myai-surface);
+  color: var(--myai-ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  box-shadow: var(--shadow-l);
+  overflow: hidden;
+}
+.myai-scan[open] { display: flex; flex-direction: column; }
+.myai-scan::backdrop { background: color-mix(in srgb, var(--myai-surface-raised) 72%, transparent); }
+
+.myai-scan button {
+  appearance: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+  color: var(--myai-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.myai-scan button:hover:not(:disabled) { background: var(--myai-hover); }
+.myai-scan button:disabled { opacity: .5; cursor: default; }
+.myai-scan :is(button, [tabindex]):focus-visible { outline: 2px solid var(--myai-violet); outline-offset: 2px; }
+.myai-scan button.myai-scan-primary { border-color: var(--myai-violet); background: color-mix(in srgb, var(--myai-violet) 24%, var(--myai-surface-raised)); }
+.myai-scan button.myai-scan-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--myai-violet) 34%, var(--myai-surface-raised)); }
+
+.myai-scan-header { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--myai-line); }
+.myai-scan-title { flex: 1; min-width: 0; margin: 0; font-size: 15px; font-weight: 600; }
+.myai-scan button.myai-scan-close { padding: 0; border-color: transparent; background: none; color: var(--myai-muted-strong); font-size: 22px; font-weight: 400; }
+
+.myai-scan-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px; background: var(--myai-surface-raised); }
+.myai-scan-empty { display: grid; justify-items: center; gap: 14px; margin: 18vh auto 0; max-width: 340px; text-align: center; }
+.myai-scan-empty p { margin: 0; font-size: 15px; line-height: 1.45; }
+
+.myai-scan-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.myai-scan-page { display: grid; gap: 6px; justify-items: center; }
+/* Flex, not grid: only then does the picture's max-height: 100% hold to the fixed button height. */
+.myai-scan button.myai-scan-thumb { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 190px; padding: 6px; overflow: hidden; background: var(--paper); }
+.myai-scan button.myai-scan-thumb:hover:not(:disabled) { background: var(--paper); border-color: var(--myai-violet); }
+.myai-scan-thumb img { display: block; min-width: 0; max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: var(--shadow-s); }
+.myai-scan-page-label { color: var(--myai-muted); font-size: 13px; }
+.myai-scan-page-actions { display: flex; gap: 4px; }
+.myai-scan-page-actions button { padding: 0; font-size: 17px; }
+
+/* Zuschneiden: the whole page fits the view; the frame lies on top of it. */
+.myai-scan-body.is-cropping { display: flex; overflow: hidden; }
+.myai-scan-stage { position: relative; flex: 1; min-height: 260px; touch-action: none; }
+.myai-scan-whole { position: absolute; inset: 0; display: block; margin: auto; max-width: 100%; max-height: 100%; box-shadow: var(--shadow-s); }
+.myai-scan-frame {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--myai-magenta);
+  box-shadow: 0 0 0 9999px color-mix(in srgb, #000 45%, transparent);
+  cursor: move;
+  touch-action: none;
+}
+.myai-scan-handle {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--myai-surface);
+  border-radius: var(--radius-circle);
+  background: var(--myai-magenta);
+}
+/* Mit dem Finger treffbar: die Fläche um den Punkt zählt mit. */
+.myai-scan-handle::after { content: ''; position: absolute; inset: -10px; }
+.myai-scan-handle.is-nw { left: -15px; top: -15px; cursor: nwse-resize; }
+.myai-scan-handle.is-ne { right: -15px; top: -15px; cursor: nesw-resize; }
+.myai-scan-handle.is-sw { left: -15px; bottom: -15px; cursor: nesw-resize; }
+.myai-scan-handle.is-se { right: -15px; bottom: -15px; cursor: nwse-resize; }
+
+.myai-scan-status { min-height: 1.4em; margin: 0; padding: 6px 16px 0; color: var(--myai-muted-strong); font-size: 13px; line-height: 1.4; }
+.myai-scan .myai-scan-status button { min-height: 32px; margin-left: 4px; padding: 0 10px; }
+.myai-scan-tools { display: flex; align-items: center; gap: 6px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
+.myai-scan-tools[hidden] { display: none; }
+.myai-scan-gap { flex: 1; }
+.myai-scan button.myai-scan-more { padding: 0; font-size: 18px; }
+
+.myai-scan-menu {
+  position: absolute;
+  right: 12px;
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  gap: 4px;
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface);
+  box-shadow: var(--shadow-m);
+}
+.myai-scan-menu[hidden] { display: none; }
+.myai-scan .myai-scan-menu button { justify-content: flex-start; border-color: transparent; background: none; text-align: left; font-weight: 500; }
+
+@media (max-width: 768px) {
+  .myai-scan { width: 100vw; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .myai-scan-body { padding: 8px; }
+  .myai-scan-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .myai-scan button.myai-scan-thumb { height: 200px; }
+  .myai-scan-tools { padding-left: 8px; padding-right: 8px; }
+  .myai-scan button { padding: 0 10px; }
+}

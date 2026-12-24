@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-visual">
+<title>MyAI – Anmelden</title>
+<link rel="icon" type="image/svg+xml" href="/static/icons/myai.svg">
+<link rel="manifest" href="/static/manifest.json">
+<link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+<link rel="stylesheet" href="/static/tokens.css?v=20261212v1">
+<script nonce="{{CSP_NONCE}}">
+(function(){
+  // Per-theme bg-effect defaults — mirrors THEME_DEFAULT_* maps in
+  // static/js/theme.js so login picks the same default pattern as the
+  // main app for users who never explicitly chose one.
+  var THEME_DEFAULT_PATTERN = {
+    dark:'none', light:'none', midnight:'rain', paper:'dots',
+    cyberpunk:'synapse', retrowave:'embers', forest:'petals',
+    ocean:'constellations', terminal:'perlin-flow', organs:'rain',
+    ume:'petals', cute:'sparkles'
+  };
+  var THEME_DEFAULT_EFFECT_COLOR = {
+    midnight:'#ffffff', organs:'#451616', cute:'#ff8cb8', ume:'#f5a0c0'
+  };
+  var THEME_DEFAULT_INTENSITY = { midnight:0.5, terminal:0.8, organs:0.65 };
+  try {
+    var t = JSON.parse(localStorage.getItem('odysseus-theme'));
+    var s = document.documentElement.style;
+    if (t && t.colors) {
+      var c = t.colors;
+      // Base palette
+      s.setProperty('--bg', c.bg);
+      s.setProperty('--fg', c.fg);
+      s.setProperty('--panel', c.panel);
+      s.setProperty('--border', c.border);
+      if (c.red) s.setProperty('--red', c.red);
+      if (c.green) s.setProperty('--green', c.green);
+      var bgHex = /^#[0-9a-f]{6}$/i.test(c.bg || '') ? c.bg.slice(1) : '';
+      if (bgHex) {
+        var rgb = [0, 2, 4].map(function(i) { return parseInt(bgHex.slice(i, i + 2), 16); });
+        var luminance = (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1000;
+        s.colorScheme = luminance > 150 ? 'light' : 'dark';
+      }
+      // Advanced overrides (sidebar logo color, input bg, send-button bg, etc.)
+      // — mirrors ADV_KEYS in static/js/theme.js so the login page picks up
+      // every customization the user has on their theme instead of falling
+      // back to defaults that didn't match the main app.
+      var a = c.advanced || {};
+      var ADV = {
+        userBubbleBg:    '--user-bubble-bg',
+        aiBubbleBg:      '--ai-bubble-bg',
+        bubbleBorder:    '--bubble-border',
+        sidebarBg:       '--sidebar-bg',
+        brandColor:      '--brand-color',
+        hamburgerColor:  '--hamburger-color',
+        inputBg:         '--input-bg',
+        inputBorder:     '--input-border',
+        sendBtnBg:       '--send-btn-bg',
+        sendBtnHover:    '--send-btn-hover',
+        codeBg:          '--code-bg',
+        codeFg:          '--code-fg',
+        toggleActive:    '--toggle-active',
+      };
+      for (var k in ADV) { if (a[k]) s.setProperty(ADV[k], a[k]); }
+    }
+    // Use the saved theme's own background choice. The previous login page
+    // selected a random effect on every load, which made the first MyAI screen
+    // feel unrelated to the calm Studio surface used after sign-in.
+    if (t && /^(sans|serif|opendyslexic|typewriter)$/.test(t.font || '')) document.documentElement.classList.add('font-' + t.font);
+    var _cs = localStorage.getItem('odysseus-corners');
+    if (_cs === 'square' || _cs === 'round') document.documentElement.classList.add('corners-' + _cs);
+    var name = (t && t.name) || '';
+    var pattern = (t && t.bgPattern) || THEME_DEFAULT_PATTERN[name] || 'none';
+    var effColor = (t && t.bgEffectColor) || THEME_DEFAULT_EFFECT_COLOR[name] || '';
+    var effInt = (t && t.bgEffectIntensity !== undefined)
+      ? t.bgEffectIntensity
+      : (THEME_DEFAULT_INTENSITY[name] !== undefined ? THEME_DEFAULT_INTENSITY[name] : 1);
+    var effSize = (t && t.bgEffectSize !== undefined) ? t.bgEffectSize : 1;
+    if (effColor) s.setProperty('--bg-effect-color', effColor);
+    s.setProperty('--bg-effect-intensity', String(effInt));
+    s.setProperty('--bg-effect-size', String(effSize));
+    // Stash so the deferred module knows which canvas effect to start.
+    window.__loginBgPattern = pattern;
+    // Apply the body class as soon as <body> exists so static-gradient
+    // patterns (dots, synapse) paint immediately on first frame.
+    if (pattern !== 'none') {
+      var apply = function() { document.body.classList.add('bg-pattern-' + pattern); };
+      if (document.body) apply();
+      else document.addEventListener('DOMContentLoaded', apply, { once: true });
+    }
+  } catch(e){}
+})();
+</script>
+<style>
+  :root { --bg-effect-intensity: 1; }
+  /* Background patterns — mirrors static/style.css "Background Patterns"
+     block so the theme's chosen bgPattern renders on login too. The
+     canvas-based effects (rain, constellations, perlin-flow, petals,
+     sparkles, embers) are spawned by the deferred theme.js import below;
+     the static gradient ones (dots, synapse) need these CSS rules. */
+  #synapse-canvas, #rain-canvas, #constellations-canvas,
+  #perlin-flow-canvas, #petals-canvas, #sparkles-canvas,
+  #embers-canvas { opacity: var(--bg-effect-intensity, 1); }
+  body.bg-pattern-dots {
+    background-image: radial-gradient(color-mix(in srgb, var(--bg-effect-color, var(--fg)) calc(5% * var(--bg-effect-intensity, 1)), transparent) 1px, transparent 1px);
+    background-size: 20px 20px; background-attachment: fixed;
+  }
+  body.bg-pattern-synapse {
+    background-image: linear-gradient(color-mix(in srgb, var(--bg-effect-color, var(--fg)) calc(3.5% * var(--bg-effect-intensity, 1)), transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--bg-effect-color, var(--fg)) calc(3.5% * var(--bg-effect-intensity, 1)), transparent) 1px, transparent 1px);
+    background-size: 24px 24px; background-attachment: fixed;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-family);
+    background: var(--bg); color: var(--fg);
+    display: flex; justify-content: center; align-items: flex-start;
+    min-height: 100vh; min-height: 100dvh;
+    padding-top: 15vh;
+    transition: padding-top 0.2s ease;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-l);
+    padding: 2rem; width: 360px; max-width: 90vw;
+    /* Sit above the bg-effect canvases (which spawn at z-index:0) so the
+       falling rain / drifting petals / etc. don't streak across the
+       login form. */
+    position: relative; z-index: 1;
+  }
+  .logo {
+    text-align: center; margin-bottom: 1.5rem;
+  }
+  .logo span {
+    font-family: var(--font-family);
+    font-size: 2rem; font-weight: 600;
+    letter-spacing: 0.04em;
+    /* Same gradient as the main app's welcome-screen "Odysseus" title
+       (static/style.css #welcome-screen .welcome-name) so the brand
+       wordmark is consistent across login + first-launch screens. */
+    background: linear-gradient(135deg, var(--brand-color, var(--red)), color-mix(in srgb, var(--brand-color, var(--red)) 60%, var(--fg)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .setup-note { color: color-mix(in srgb, var(--fg) 60%, transparent); font-size: 0.8rem; margin-bottom: 1rem; text-align: center; }
+  label { display: block; font-size: 0.85rem; margin-bottom: 0.3rem; color: color-mix(in srgb, var(--fg) 65%, transparent); }
+  input:not(.remember-check) {
+    width: 100%; padding: 0.6rem 0.8rem; margin-bottom: 1rem;
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-m);
+    color: var(--fg); font-size: 0.95rem; font-family: var(--font-family);
+  }
+  input:focus { outline: none; border-color: var(--red); }
+  /* On touch devices keep inputs at >=16px so iOS Safari doesn't zoom the whole
+     page when a field is focused (it auto-zooms any focused input under 16px).
+     This page has its own inline styles, so it doesn't inherit the main app's
+     equivalent rule in static/style.css; mirror it here. !important also lifts
+     the dynamically-inserted 2FA input, which pins font-size:14px inline. */
+  @media (hover: none) and (pointer: coarse) {
+    input:not(.remember-check) { font-size: 16px !important; }
+  }
+  /* Clear, visible focus ring for keyboard users on every focusable control. */
+  input:focus-visible, a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+  button {
+    width: 100%;
+    /* Asymmetric vertical padding nudges the label 1px down while keeping
+       the button's total height the same as 0.7rem all-around. */
+    padding: calc(0.7rem + 1px) 0.7rem calc(0.7rem - 1px);
+    border: none; border-radius: var(--radius-m);
+    /* Darken the brand red slightly so #fff label text clears the WCAG AA
+       4.5:1 contrast threshold (plain --red #e06c75 only reaches ~3.2:1). */
+    background: color-mix(in srgb, var(--red) 78%, #000); color: #fff; font-size: 1rem; cursor: pointer;
+    font-weight: 600; font-family: var(--font-family);
+  }
+  button:hover { background: color-mix(in srgb, var(--red) 66%, black); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .error { color: #e55; font-size: 0.85rem; margin-bottom: 0.75rem; display: none; }
+  .toggle { text-align: center; margin-top: calc(1rem + 4px); font-size: 0.85rem; color: color-mix(in srgb, var(--fg) 50%, transparent); }
+  .toggle a { color: var(--red); cursor: pointer; text-decoration: none; }
+  .toggle a:hover { text-decoration: underline; }
+  .pw-wrapper { position: relative; margin-bottom: 1rem; }
+  .pw-wrapper input:not(.remember-check) { padding-right: 2.5rem; margin-bottom: 0; }
+  .pw-toggle {
+    position: absolute; right: 8px; top: 50%;
+    /* +1px on the centering offset nudges the eye icon down 1px so it
+       lines up visually with the input text baseline. */
+    transform: translateY(calc(-50% + 1px));
+    background: none; border: none; padding: 4px; cursor: pointer;
+    color: color-mix(in srgb, var(--fg) 40%, transparent); width: auto;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pw-toggle:hover { color: var(--fg); background: none; }
+  .pw-toggle svg { display: block; }
+  .remember-toggle {
+    position: absolute !important; right: 13px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; padding: 2px; cursor: pointer;
+    width: 14px !important; height: 14px !important; display: flex !important;
+    align-items: center; justify-content: center;
+    font-size: 0; margin: 0; color: transparent;
+  }
+  /* Visually hide the native checkbox but keep it in the accessibility tree
+     and keyboard-focusable (display:none would drop it from tab order). It
+     overlays the dot so a click/tap still toggles it. */
+  .remember-toggle .remember-check {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%; margin: 0;
+    opacity: 0; cursor: pointer;
+  }
+  .remember-toggle .remember-check:focus-visible + .remember-dot {
+    outline: 2px solid var(--red); outline-offset: 2px;
+  }
+  .remember-toggle .remember-dot {
+    display: block; width: 10px; height: 10px; min-width: 10px; min-height: 10px;
+    border-radius: var(--radius-circle);
+    border: 2px solid color-mix(in srgb, var(--fg) 25%, transparent);
+    background: transparent;
+    transition: all 0.15s;
+  }
+  .remember-toggle .remember-check:checked + .remember-dot {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--fg) 40%, transparent);
+  }
+  .remember-toggle:hover .remember-dot {
+    border-color: color-mix(in srgb, var(--fg) 40%, transparent);
+  }
+  .version-label {
+    position: fixed; bottom: 12px; right: 16px;
+    font-size: 0.7rem; opacity: 0.25;
+    font-family: var(--font-family);
+    pointer-events: none; user-select: none;
+  }
+  /* Whirlpool-style spinner shown in the submit button while login /
+     account-creation work is in flight — replaces the previous "Loading…"
+     text. Two-color ring (muted base + accent arc) rotates continuously. */
+  .login-spinner {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid color-mix(in srgb, var(--fg, #fff) 22%, transparent);
+    border-top-color: var(--accent, var(--red, #e8a830));
+    border-radius: var(--radius-circle);
+    animation: login-spin 0.7s linear infinite;
+    vertical-align: -3px;
+  }
+  @keyframes login-spin { to { transform: rotate(360deg); } }
+
+  /* MyAI account entry — same Studio surfaces and typography as the app. */
+  :root {
+    --bg: #0f1c2b;
+    --fg: #eaf3fa;
+    --panel: #08111c;
+    --border: #1f3346;
+    --red: #34a8c9;
+    --green: #6cc78c;
+    --muted: #a8bed2;
+    color-scheme: dark;
+  }
+  body {
+    align-items: center;
+    padding: 32px 16px;
+    background:
+      radial-gradient(circle at 76% 8%, color-mix(in srgb, var(--red) 15%, transparent) 0, transparent 29rem),
+      radial-gradient(circle at 12% 94%, color-mix(in srgb, #5fcbe8 9%, transparent) 0, transparent 26rem),
+      var(--bg);
+    font-family: var(--font-ui);
+  }
+  .card {
+    width: 410px;
+    max-width: calc(100vw - 28px);
+    padding: 28px;
+    border: 1px solid color-mix(in srgb, var(--border) 82%, #5fcbe8);
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, var(--panel) 96%, transparent);
+    box-shadow: 0 34px 100px color-mix(in srgb, #000 52%, transparent);
+    backdrop-filter: blur(18px);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 22px;
+  }
+  .logo span {
+    color: var(--fg);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 780;
+    letter-spacing: -.035em;
+  }
+  .logo-mark {
+    width: 27px;
+    height: 27px;
+    fill: var(--red);
+    color: var(--red);
+    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--red) 45%, transparent));
+  }
+  .logo-mark circle { fill: var(--fg); }
+  .auth-intro { margin-bottom: 18px; text-align: center; }
+  .auth-intro h2 {
+    margin: 0 0 6px;
+    color: var(--fg);
+    font-size: 22px;
+    font-weight: 760;
+    letter-spacing: -.035em;
+  }
+  .auth-intro p,
+  .setup-note {
+    margin: 0 auto;
+    max-width: 320px;
+    color: color-mix(in srgb, var(--fg) 67%, transparent);
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .setup-note { margin-bottom: 14px; }
+  .auth-mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 18px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--bg);
+  }
+  .auth-mode-tab {
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-m);
+    background: transparent;
+    color: color-mix(in srgb, var(--fg) 62%, transparent);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .auth-mode-tab:hover:not(:disabled) { background: color-mix(in srgb, var(--fg) 6%, transparent); color: var(--fg); }
+  .auth-mode-tab.active {
+    border-color: color-mix(in srgb, var(--red) 38%, var(--border));
+    background: linear-gradient(100deg, color-mix(in srgb, var(--red) 18%, transparent), color-mix(in srgb, #5fcbe8 11%, transparent));
+    color: var(--fg);
+    box-shadow: inset 3px 0 0 var(--red);
+  }
+  .auth-mode-tab:disabled { cursor: not-allowed; opacity: .42; }
+  .account-creation-note {
+    margin: -8px 4px 15px;
+    padding: 9px 10px;
+    border: 1px solid color-mix(in srgb, #e0a862 35%, var(--border));
+    border-radius: var(--radius-m);
+    background: color-mix(in srgb, #e0a862 8%, transparent);
+    color: #e0a862;
+    font-size: 10px;
+    line-height: 1.45;
+    text-align: center;
+  }
+  .account-creation-note[hidden] { display: none; }
+  label {
+    margin: 0 0 6px 2px;
+    color: color-mix(in srgb, var(--fg) 72%, transparent);
+    font-size: 11px;
+    font-weight: 680;
+  }
+  input:not(.remember-check) {
+    min-height: 46px;
+    margin-bottom: 15px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+  }
+  input:not(.remember-check):hover { border-color: color-mix(in srgb, var(--fg) 25%, var(--border)); }
+  input:not(.remember-check):focus {
+    border-color: var(--red);
+    background: color-mix(in srgb, var(--bg) 94%, var(--red));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 13%, transparent);
+  }
+  .pw-wrapper { margin-bottom: 15px; }
+  .pw-wrapper input:not(.remember-check) { margin-bottom: 0; }
+  .pw-toggle { right: 10px; color: color-mix(in srgb, var(--fg) 45%, transparent); }
+  #submitBtn {
+    min-height: 46px;
+    margin-top: 3px;
+    border: 1px solid color-mix(in srgb, var(--red) 70%, #5fcbe8);
+    border-radius: var(--radius-l);
+    background: linear-gradient(135deg, #0f6f8c, #34a8c9);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 760;
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--red) 20%, transparent);
+  }
+  #submitBtn:hover:not(:disabled) { background: linear-gradient(135deg, #0c627c, #2c98b8); }
+  .error {
+    margin: 0 0 15px;
+    padding: 11px 12px;
+    border: 1px solid color-mix(in srgb, #e4737c 38%, var(--border));
+    border-radius: var(--radius-l);
+    background: color-mix(in srgb, #e4737c 9%, transparent);
+    color: #f29aa2;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .toggle { display: none !important; }
+  .version-label { color: var(--fg); font-family: inherit; }
+  /* MyAI U7: first start offers a new account or the account from another device. */
+  [hidden] { display: none !important; }
+  .myai-start { display: grid; gap: 10px; }
+  .myai-start-choice {
+    display: grid;
+    gap: 3px;
+    min-height: 64px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: inherit;
+    text-align: left;
+  }
+  .myai-start-choice:hover { border-color: var(--red); background: color-mix(in srgb, var(--bg) 92%, var(--red)); }
+  .myai-start-choice strong { font-size: 14px; font-weight: 720; }
+  .myai-start-choice span { color: var(--red); font-size: 12px; font-weight: 700; }
+  .myai-join-status { margin: 0 0 14px; color: var(--fg); font-size: 13px; line-height: 1.5; text-align: center; }
+  .myai-join-devices { display: grid; gap: 6px; margin-bottom: 12px; }
+  .myai-join-devices label { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 13px; color: var(--fg); }
+  .myai-join-devices input { width: auto; min-height: 0; margin: 0; }
+  .myai-join-hint, .myai-join-remote {
+    margin: -6px 2px 14px;
+    color: color-mix(in srgb, var(--fg) 62%, transparent);
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .myai-join-remote { margin: 14px 2px 0; text-align: center; }
+  #myaiJoinSubmit, #myaiJoinAgain {
+    min-height: 46px;
+    border: 1px solid color-mix(in srgb, var(--red) 70%, #5fcbe8);
+    border-radius: var(--radius-l);
+    background: linear-gradient(135deg, #0f6f8c, #34a8c9);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 760;
+  }
+  .myai-back {
+    margin-top: 12px;
+    min-height: 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: transparent;
+    color: color-mix(in srgb, var(--fg) 75%, transparent);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .myai-back:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); color: var(--fg); }
+  @media (max-width: 520px) {
+    body { align-items: flex-start; padding: 18px 12px; }
+    .card { max-width: 100%; padding: 22px 18px; border-radius: var(--radius-xl); }
+    .logo { margin-bottom: 18px; }
+    .auth-intro h2 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1 class="logo">
+    <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2 19.5 12.5 30 16 19.5 19.5 16 30 12.5 19.5 2 16 12.5 12.5Z"/><circle cx="16" cy="16" r="3"/></svg><span>MyAI</span>
+  </h1>
+  <div class="auth-intro">
+    <h2 id="authTitle">Willkommen zurück</h2>
+    <p id="authDescription">Melde dich an, dann geht es weiter mit deinen Chats, Mails und Projekten.</p>
+  </div>
+  <p class="setup-note" id="setupNote" style="display:none"></p>
+
+  <div class="auth-mode-tabs" id="authModeTabs" role="tablist" aria-label="Zugang">
+    <button type="button" class="auth-mode-tab active" id="loginTab" role="tab" aria-selected="true">Anmelden</button>
+    <button type="button" class="auth-mode-tab" id="signupTab" role="tab" aria-selected="false">Konto anlegen</button>
+  </div>
+  <p class="account-creation-note" id="accountCreationNote" hidden>Neue Konten sind hier ausgeschaltet. Frag die Person, die MyAI eingerichtet hat.</p>
+
+  <div class="error" id="error" role="alert" aria-live="assertive"></div>
+
+  <form id="authForm" autocomplete="on" method="post">
+    <label for="username">Benutzername</label>
+    <div class="pw-wrapper">
+      <input id="username" name="username" type="text" required autofocus autocomplete="username">
+      <label class="remember-toggle" id="rememberToggle" title="Angemeldet bleiben">
+        <input type="checkbox" class="remember-check" id="remember" checked aria-label="Angemeldet bleiben">
+        <span class="remember-dot" aria-hidden="true"></span>
+      </label>
+    </div>
+
+    <label for="password">Passwort</label>
+    <div class="pw-wrapper">
+      <input id="password" name="password" type="password" required autocomplete="current-password">
+      <button type="button" class="pw-toggle" id="pwToggle" tabindex="-1" aria-label="Passwort zeigen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><line x1="8" y1="16" x2="16" y2="8"/><line x1="8" y1="8" x2="16" y2="16"/></svg>
+      </button>
+    </div>
+
+    <div id="confirmGroup" style="display:none">
+      <label for="confirmPassword">Passwort wiederholen</label>
+      <div class="pw-wrapper">
+        <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password">
+        <button type="button" class="pw-toggle" id="pwToggleConfirm" tabindex="-1" aria-label="Passwort zeigen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><line x1="8" y1="16" x2="16" y2="8"/><line x1="8" y1="8" x2="16" y2="16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <button type="submit" id="submitBtn" disabled>Anmelden</button>
+  </form>
+
+  <section class="myai-start" id="myaiStart" aria-label="Wie möchtest du starten?" hidden>
+    <button type="button" class="myai-start-choice" id="myaiStartNew"><strong>Neu bei MyAI</strong><span>Konto anlegen</span></button>
+    <button type="button" class="myai-start-choice" id="myaiStartJoin"><strong>Ich nutze MyAI schon auf einem anderen Gerät</strong><span>Anmelden</span></button>
+  </section>
+
+  <section class="myai-join" id="myaiJoin" hidden>
+    <p class="myai-join-status" id="myaiJoinStatus" role="status" aria-live="polite"></p>
+    <div class="myai-join-devices" id="myaiJoinDevices" role="radiogroup" aria-label="Gefundene Geräte" hidden></div>
+    <form id="myaiJoinForm" hidden>
+      <label for="myaiJoinPassword">Dein MyAI-Passwort</label>
+      <div class="pw-wrapper">
+        <input id="myaiJoinPassword" name="password" type="password" required autocomplete="current-password">
+      </div>
+      <p class="myai-join-hint">Dasselbe Passwort wie auf deinem anderen Gerät.</p>
+      <button type="submit" id="myaiJoinSubmit">Anmelden</button>
+    </form>
+    <button type="button" id="myaiJoinAgain" hidden>Noch einmal suchen</button>
+    <p class="myai-join-remote">Anmelden klappt im selben WLAN. Von unterwegs geht es noch nicht.</p>
+  </section>
+  <button type="button" class="myai-back" id="myaiBack" hidden>Zurück</button>
+
+  <div class="toggle" id="toggleArea" style="display:none">
+    <span id="toggleText">Noch kein Konto? </span>
+    <a id="toggleLink" href="#">Konto anlegen</a>
+  </div>
+</main>
+
+<footer class="version-label" id="version-label"></footer>
+
+<script nonce="{{CSP_NONCE}}">
+(async () => {
+  // The footer can arrive after the login form is ready.
+  void fetch('/api/version').then(async response => {
+    if (!response.ok) return;
+    const {app} = await response.json();
+    if (app) document.getElementById('version-label').textContent = 'v' + app;
+  }).catch(() => {});
+
+  // Prefill last username
+  const usernameInput = document.getElementById('username');
+  const savedUser = localStorage.getItem('myai-last-user') || localStorage.getItem('odysseus-last-user');
+  if (savedUser && usernameInput) {
+    usernameInput.value = savedUser;
+    document.getElementById('password').focus();
+  }
+
+  const form = document.getElementById('authForm');
+  const errEl = document.getElementById('error');
+  const setupNote = document.getElementById('setupNote');
+  const confirmGroup = document.getElementById('confirmGroup');
+  const submitBtn = document.getElementById('submitBtn');
+  const toggleArea = document.getElementById('toggleArea');
+  const toggleLink = document.getElementById('toggleLink');
+  const toggleText = document.getElementById('toggleText');
+  const authTitle = document.getElementById('authTitle');
+  const authDescription = document.getElementById('authDescription');
+  const authModeTabs = document.getElementById('authModeTabs');
+  const loginTab = document.getElementById('loginTab');
+  const signupTab = document.getElementById('signupTab');
+  const accountCreationNote = document.getElementById('accountCreationNote');
+
+  let mode = 'login'; // 'login' | 'signup' | 'setup'
+  let signupAllowed = false;
+  let configured = false;
+  let policy = { password_min_length: 8, reserved_usernames: [] };
+
+  const rememberToggle = document.getElementById('rememberToggle');
+
+  function showError(message) {
+    errEl.textContent = message;
+    errEl.style.display = 'block';
+  }
+
+  function clearError() {
+    errEl.textContent = '';
+    errEl.style.display = 'none';
+  }
+
+  async function responseData(response) {
+    try { return await response.json(); }
+    catch (_) { return {}; }
+  }
+
+  function responseError(response, data, action) {
+    const detail = typeof data?.detail === 'string' ? data.detail : '';
+    if (response.status === 429) {
+      return action === 'login'
+        ? 'Zu viele Versuche. Warte eine Minute und versuch es dann noch einmal.'
+        : 'Zu viele Versuche. Warte ein paar Minuten und versuch es dann noch einmal.';
+    }
+    if (action === 'login' && response.status === 401) {
+      if (/2fa|verification code/i.test(detail)) {
+        return 'Der Code stimmt nicht oder ist abgelaufen. Gib den neuesten Code aus deiner Code-App ein.';
+      }
+      return 'Anmelden hat nicht geklappt: Benutzername oder Passwort passen nicht. Achte auf Groß- und Kleinschreibung. Bist du neu hier, wähle zuerst „Konto anlegen“.';
+    }
+    if (action === 'signup') {
+      if (response.status === 409) return 'Diesen Benutzernamen gibt es schon. Wähle einen anderen oder melde dich an.';
+      if (response.status === 403) return 'Neue Konten sind gerade ausgeschaltet. Frag die Person, die MyAI eingerichtet hat.';
+    }
+    if (response.status >= 500) return 'Bei MyAI ist gerade etwas schiefgegangen. Versuch es gleich noch einmal.';
+    return detail || (action === 'login' ? 'Anmelden hat nicht geklappt.' : 'Das Konto konnte nicht angelegt werden.');
+  }
+
+  function networkError(action) {
+    if (navigator.onLine === false) return 'Du bist offline. Verbinde dich mit dem Internet und versuch es noch einmal.';
+    return 'MyAI antwortet nicht. Prüfe, ob MyAI läuft, und versuch es dann noch einmal.';
+  }
+
+  function caughtError(error, action) {
+    return error instanceof TypeError ? networkError(action) : (error?.message || networkError(action));
+  }
+
+  // MyAI U7: on the first start, choose a new account or sign in with the account from another device.
+  const startSection = document.getElementById('myaiStart');
+  const joinSection = document.getElementById('myaiJoin');
+  const joinStatus = document.getElementById('myaiJoinStatus');
+  const joinDevices = document.getElementById('myaiJoinDevices');
+  const joinForm = document.getElementById('myaiJoinForm');
+  const joinPassword = document.getElementById('myaiJoinPassword');
+  const joinSubmit = document.getElementById('myaiJoinSubmit');
+  const joinAgain = document.getElementById('myaiJoinAgain');
+  const backButton = document.getElementById('myaiBack');
+  let joinSearch = 0;
+
+  function showOnly(section) {
+    form.hidden = section !== form;
+    startSection.hidden = section !== startSection;
+    joinSection.hidden = section !== joinSection;
+    authModeTabs.style.display = 'none';
+    setupNote.style.display = 'none';
+    accountCreationNote.hidden = true;
+    clearError();
+  }
+
+  function showStart() {
+    ++joinSearch;
+    showOnly(startSection);
+    backButton.hidden = true;
+    document.title = 'MyAI – Willkommen';
+    authTitle.textContent = 'Willkommen bei MyAI';
+    authDescription.textContent = 'Wie möchtest du starten?';
+    document.getElementById('myaiStartNew').focus();
+  }
+
+  function chosenDevice() {
+    return joinDevices.querySelector('input:checked')?.value || joinDevices.dataset.only || '';
+  }
+
+  function chosenName() {
+    return joinDevices.querySelector('input:checked')?.parentElement.textContent || joinDevices.dataset.name || 'deinem anderen Gerät';
+  }
+
+  let joinRetries = 0;
+
+  // MyAI U7: a QR link from the other device (#anmelden=…) names it; it leaves the address bar at once.
+  let joinLink = '';
+  if (location.hash.startsWith('#anmelden=')) {
+    try { joinLink = decodeURIComponent(location.hash.slice('#anmelden='.length)); } catch (_) { joinLink = ''; }
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  async function searchJoin(again = false, link = '') {
+    if (!again) joinRetries = 0;
+    const search = ++joinSearch;
+    joinForm.hidden = true;
+    joinAgain.hidden = true;
+    joinDevices.hidden = true;
+    joinDevices.replaceChildren();
+    delete joinDevices.dataset.only;
+    delete joinDevices.dataset.name;
+    clearError();
+    if (!again) joinStatus.textContent = 'MyAI sucht dein anderes Gerät im WLAN …';
+    let data;
+    try {
+      const response = link
+        ? await fetch('/api/auth/myai-join/link', {
+          method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({link}),
+        })
+        : await fetch('/api/auth/myai-join/search', {method: 'POST', credentials: 'same-origin'});
+      data = await responseData(response);
+      if (!response.ok) throw new Error(responseError(response, data, 'login'));
+    } catch (error) {
+      if (search !== joinSearch) return;
+      joinStatus.textContent = '';
+      showError(caughtError(error, 'login'));
+      joinAgain.hidden = false;
+      return;
+    }
+    if (search !== joinSearch) return;
+    const devices = data.devices || [];
+    if (!devices.length) {
+      joinStatus.textContent = data.help;
+      joinAgain.hidden = false;
+      // Keep looking for a while: the other MyAI may just be opening.
+      if (!joinSection.hidden && ++joinRetries <= 20) {
+        setTimeout(() => { if (search === joinSearch && !joinSection.hidden) void searchJoin(true); }, 3000);
+      }
+      return;
+    }
+    joinRetries = 0;
+    if (devices.length === 1) {
+      joinStatus.textContent = link ? `QR-Code von „${devices[0].name}“ erkannt.` : `MyAI auf „${devices[0].name}“ gefunden.`;
+      joinDevices.dataset.only = devices[0].id;
+      joinDevices.dataset.name = devices[0].name;
+    } else {
+      joinStatus.textContent = 'MyAI auf mehreren Geräten gefunden. Wähle dein Gerät:';
+      devices.forEach((device, index) => {
+        const label = document.createElement('label');
+        const radio = Object.assign(document.createElement('input'), {type: 'radio', name: 'myai-device', value: device.id, checked: index === 0});
+        label.append(radio, document.createTextNode(device.name));
+        joinDevices.append(label);
+      });
+      joinDevices.hidden = false;
+    }
+    joinForm.hidden = false;
+    joinPassword.focus();
+  }
+
+  function showJoin(link = '') {
+    showOnly(joinSection);
+    backButton.hidden = false;
+    document.title = 'MyAI – Anmelden';
+    authTitle.textContent = 'Bei deinem Konto anmelden';
+    authDescription.textContent = 'Melde dich mit demselben Konto an wie auf deinem anderen Gerät. Deine Chats, Notizen und Einstellungen kommen dann von dort.';
+    void searchJoin(false, typeof link === 'string' ? link : '');
+  }
+
+  document.getElementById('myaiStartNew').addEventListener('click', () => {
+    setMode('setup');
+    backButton.hidden = false;
+  });
+  document.getElementById('myaiStartJoin').addEventListener('click', showJoin);
+  backButton.addEventListener('click', showStart);
+  joinAgain.addEventListener('click', () => void searchJoin());
+  joinForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    clearError();
+    const password = joinPassword.value;
+    if (!password) return;
+    joinSubmit.disabled = true;
+    joinSubmit.textContent = 'Wird angemeldet …';
+    const status = joinStatus.textContent;
+    joinStatus.textContent = `Jetzt auf „${chosenName()}“: Tippe dort auf „Zulassen“. MyAI wartet bis zu zwei Minuten.`;
+    try {
+      const response = await fetch('/api/auth/myai-join', {
+        method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({device: chosenDevice(), password}),
+      });
+      const data = await responseData(response);
+      if (!response.ok) {
+        if (response.status === 404) void searchJoin();
+        if (response.status === 410) { joinForm.hidden = true; joinAgain.hidden = false; }
+        if (response.status === 401) { joinPassword.value = ''; joinPassword.focus(); }
+        throw new Error(typeof data?.detail === 'string' ? data.detail : 'Anmelden hat nicht geklappt. Versuch es noch einmal.');
+      }
+      joinStatus.textContent = `Angemeldet. MyAI holt deine Daten von „${data.device}“ …`;
+      const login = await fetch('/api/auth/login', {
+        method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({username: data.username, password, remember: true}),
+      });
+      if (!login.ok) throw new Error(responseError(login, await responseData(login), 'login'));
+      localStorage.setItem('myai-last-user', data.username);
+      window.location.replace('/');
+    } catch (error) {
+      joinStatus.textContent = status;
+      showError(caughtError(error, 'login'));
+      joinSubmit.disabled = false;
+      joinSubmit.textContent = 'Anmelden';
+    }
+  });
+
+  function setMode(m) {
+    if (m === 'signup' && !signupAllowed) m = 'login';
+    ++joinSearch;
+    showOnly(form);
+    backButton.hidden = true;
+    if (form._totpMode) {
+      form._totpMode = false;
+      form.querySelector('.totp-wrap')?.remove();
+    }
+    mode = m;
+    clearError();
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('confirmPassword');
+    const signingUp = m === 'setup' || m === 'signup';
+    passwordInput.autocomplete = signingUp ? 'new-password' : 'current-password';
+    confirmInput.required = signingUp;
+    authModeTabs.style.display = m === 'setup' ? 'none' : 'grid';
+    loginTab.classList.toggle('active', m === 'login');
+    loginTab.setAttribute('aria-selected', m === 'login' ? 'true' : 'false');
+    signupTab.classList.toggle('active', m === 'signup');
+    signupTab.setAttribute('aria-selected', m === 'signup' ? 'true' : 'false');
+    signupTab.disabled = configured && !signupAllowed;
+    signupTab.title = signupTab.disabled ? 'Neue Konten sind hier ausgeschaltet' : '';
+    accountCreationNote.hidden = !configured || signupAllowed || m !== 'login';
+    toggleArea.style.display = 'none';
+    if (m === 'setup') {
+      document.title = 'MyAI – Konto anlegen';
+      authTitle.textContent = 'Konto anlegen';
+      authDescription.textContent = 'Wähle einen Benutzernamen und ein Passwort. Das Passwort schützt deine Chats, Mails und Termine: Ohne es kann niemand sonst MyAI öffnen.';
+      setupNote.textContent = `Das Passwort braucht mindestens ${policy.password_min_length} Zeichen.`;
+      setupNote.style.display = 'block';
+      confirmGroup.style.display = 'block';
+      submitBtn.textContent = 'Konto anlegen';
+      rememberToggle.style.display = 'none';
+    } else if (m === 'signup') {
+      document.title = 'MyAI – Konto anlegen';
+      authTitle.textContent = 'Konto anlegen';
+      authDescription.textContent = 'Wähle einen Benutzernamen und ein Passwort. Das Passwort schützt deine Chats, Mails und Termine.';
+      setupNote.style.display = 'none';
+      confirmGroup.style.display = 'block';
+      submitBtn.textContent = 'Konto anlegen';
+      toggleText.textContent = 'Schon ein Konto? ';
+      toggleLink.textContent = 'Anmelden';
+      rememberToggle.style.display = 'none';
+    } else {
+      document.title = 'MyAI – Anmelden';
+      authTitle.textContent = 'Willkommen zurück';
+      authDescription.textContent = 'Melde dich an, dann geht es weiter mit deinen Chats, Mails und Projekten.';
+      setupNote.style.display = 'none';
+      confirmGroup.style.display = 'none';
+      submitBtn.textContent = 'Anmelden';
+      toggleText.textContent = 'Noch kein Konto? ';
+      toggleLink.textContent = 'Konto anlegen';
+      rememberToggle.style.display = '';
+    }
+  }
+
+  // The server enforces the policy. Its display may load after sign-in is ready.
+  void fetch('/api/auth/policy', { credentials: 'same-origin' }).then(async response => {
+    if (!response.ok) return;
+    policy = await response.json();
+    if (mode === 'setup') setupNote.textContent = `Das Passwort braucht mindestens ${policy.password_min_length} Zeichen.`;
+  }).catch(() => {});
+  try {
+    const ticket = /^#myai-start=([A-Za-z0-9_-]{43})$/.exec(location.hash);
+    if (ticket) {
+      history.replaceState(null, '', location.pathname + location.search);
+      const signin = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        credentials: 'same-origin',
+        body: JSON.stringify({username: '', password: '', remember: false, startup_ticket: ticket[1]})
+      }).catch(() => null);
+      if (signin?.ok) {
+        location.replace('/');
+        return;
+      }
+    }
+    const statusRes = await fetch('/api/auth/status', { credentials: 'same-origin' });
+    const data = await responseData(statusRes);
+    if (!statusRes.ok) throw new Error(responseError(statusRes, data, 'login'));
+    if (data.authenticated) {
+      window.location.replace('/');
+      return;
+    }
+    configured = !!data.configured;
+    signupAllowed = !!data.signup_enabled;
+    if (!data.configured) {
+      if (joinLink) showJoin(joinLink);
+      else showStart();
+    } else {
+      setMode('login');
+      // What signing out could not do (settings.js).
+      const notice = sessionStorage.getItem('myai-logout-notice');
+      if (notice) showError(notice);
+      sessionStorage.removeItem('myai-logout-notice');
+    }
+  } catch (e) {
+    setMode('login');
+    showError(caughtError(e, 'login'));
+  }
+
+  loginTab.addEventListener('click', () => setMode('login'));
+  signupTab.addEventListener('click', () => {
+    if (signupAllowed) setMode('signup');
+  });
+  toggleLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    setMode(mode === 'login' && signupAllowed ? 'signup' : 'login');
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearError();
+    submitBtn.disabled = true;
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    // If in TOTP mode, handle the code submission directly
+    if (form._totpMode) {
+      const totpInput = document.getElementById('totp-input');
+      const code = totpInput ? totpInput.value.trim() : '';
+      if (!code) { totpInput.focus(); submitBtn.disabled = false; return; }
+      const remember = document.getElementById('remember').checked;
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ username, password, remember, totp_code: code })
+        });
+        const data = await responseData(res);
+        if (!res.ok) throw new Error(responseError(res, data, 'login'));
+        if (!data.ok) throw new Error('Der Code konnte nicht geprüft werden. Nimm einen neuen Code und versuch es noch einmal.');
+        form._totpMode = false;
+        finishLogin();
+      } catch (err) {
+        showError(caughtError(err, 'login'));
+        submitBtn.disabled = false;
+      }
+      return;
+    }
+
+    // Validate confirm password for setup/signup
+    if (mode === 'setup' || mode === 'signup') {
+      const confirm = document.getElementById('confirmPassword').value;
+      if (password !== confirm) {
+        showError('Die beiden Passwörter sind nicht gleich. Gib das Passwort noch einmal ein.');
+        submitBtn.disabled = false;
+        return;
+      }
+      if (password.length < policy.password_min_length) {
+        showError(`Das Passwort braucht mindestens ${policy.password_min_length} Zeichen.`);
+        submitBtn.disabled = false;
+        return;
+      }
+      if (policy.reserved_usernames.includes(username.toLowerCase())) {
+        showError('Diesen Benutzernamen kannst du nicht nehmen. Wähle bitte einen anderen.');
+        submitBtn.disabled = false;
+        return;
+      }
+    }
+
+    // Setup or signup first
+    if (mode === 'setup' || mode === 'signup') {
+      const endpoint = mode === 'setup' ? '/api/auth/setup' : '/api/auth/signup';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ username, password })
+        });
+        const data = await responseData(res);
+        if (!res.ok) throw new Error(responseError(res, data, mode === 'signup' ? 'signup' : 'setup'));
+      } catch (err) {
+        showError(caughtError(err, mode === 'signup' ? 'signup' : 'setup'));
+        submitBtn.disabled = false;
+        return;
+      }
+    }
+
+    // Login (auto-login after setup/signup too)
+    const remember = document.getElementById('remember').checked;
+    function finishLogin() {
+      const _rem = document.getElementById('remember').checked;
+      if (_rem) localStorage.setItem('myai-last-user', username);
+      else localStorage.removeItem('myai-last-user');
+      localStorage.removeItem('odysseus-last-user');
+      sessionStorage.removeItem('ody-session-active');
+      submitBtn.innerHTML = '<span class="login-spinner" aria-hidden="true"></span>';
+      submitBtn.disabled = true;
+      Promise.all([
+        fetch('/api/sessions', { credentials: 'same-origin' }).then(r => r.json()),
+        fetch('/api/auth/features', { credentials: 'same-origin' }).then(r => r.json()),
+        fetch('/api/auth/settings', { credentials: 'same-origin' }).then(r => r.json()),
+      ]).then(([sess, feat, sett]) => {
+        sessionStorage.setItem('ody-prefetch-sessions', JSON.stringify(sess));
+        sessionStorage.setItem('ody-prefetch-features', JSON.stringify(feat));
+        sessionStorage.setItem('ody-prefetch-settings', JSON.stringify(sett));
+      }).catch(() => {}).finally(() => { window.location.replace('/'); });
+    }
+    async function doLogin(totpCode) {
+      const loginBody = { username, password, remember };
+      if (totpCode) loginBody.totp_code = totpCode;
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify(loginBody)
+      });
+      const data = await responseData(res);
+      if (!res.ok) throw new Error(responseError(res, data, 'login'));
+      return data;
+    }
+    try {
+      let data = await doLogin();
+      // 2FA required — show TOTP input
+      if (data.requires_totp) {
+        submitBtn.disabled = false;
+        // Only add TOTP input once
+        if (document.getElementById('totp-input')) return;
+        form._totpMode = true;
+        const totpWrap = document.createElement('div');
+        totpWrap.className = 'totp-wrap';
+        totpWrap.style.cssText = 'margin-top:12px;';
+        totpWrap.innerHTML = '<label for="totp-input" style="font-size:0.85em;opacity:0.7;display:block;margin-bottom:4px;">Bestätigungscode</label><input type="text" id="totp-input" placeholder="6-stelliger Code" aria-label="Bestätigungscode aus deiner Code-App" autocomplete="one-time-code" inputmode="numeric" maxlength="8" style="width:100%;padding:10px 12px;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:var(--radius-m);font-size:14px;box-sizing:border-box;text-align:center;letter-spacing:4px;">';
+        const formEl = submitBtn.parentElement;
+        formEl.insertBefore(totpWrap, submitBtn);
+        const totpInput = document.getElementById('totp-input');
+        totpInput.focus();
+        submitBtn.textContent = 'Bestätigen';
+        return;
+      }
+      finishLogin();
+    } catch (err) {
+      showError(caughtError(err, 'login'));
+      submitBtn.disabled = false;
+      return;
+    }
+  });
+
+  // Auth metadata loads asynchronously. Enable submission only once the
+  // handler is attached; credentials must never become a native GET query.
+  submitBtn.disabled = false;
+
+  // Password show/hide toggles
+  const eyeOpen = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const eyeClosed = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><line x1="8" y1="16" x2="16" y2="8"/><line x1="8" y1="8" x2="16" y2="16"/></svg>';
+
+  function wireToggle(btnId, inputId) {
+    const btn = document.getElementById(btnId);
+    const inp = document.getElementById(inputId);
+    if (!btn || !inp) return;
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.innerHTML = show ? eyeOpen : eyeClosed;
+      btn.setAttribute('aria-label', show ? 'Passwort verbergen' : 'Passwort zeigen');
+      inp.focus();
+    });
+  }
+  wireToggle('pwToggle', 'password');
+  wireToggle('pwToggleConfirm', 'confirmPassword');
+})();
+
+// Prevent login button and eye toggles from stealing focus on mobile (keeps keyboard open)
+document.querySelectorAll('#submitBtn, .pw-toggle').forEach(btn => {
+  btn.addEventListener('touchstart', (e) => { e.preventDefault(); }, { passive: false });
+  btn.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    btn.click();
+  });
+});
+
+// Mobile keyboard: shift card up when virtual keyboard opens
+if (window.visualViewport) {
+  const card = document.querySelector('.card');
+  window.visualViewport.addEventListener('resize', () => {
+    const vvh = window.visualViewport.height;
+    const wh = window.innerHeight;
+    if (vvh < wh * 0.8) {
+      document.body.style.paddingTop = '5vh';
+      // Keep the active input visible without jumping the whole card to the top
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+        document.activeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } else {
+      document.body.style.paddingTop = '';
+    }
+  });
+}
+</script>
+<script type="module" nonce="{{CSP_NONCE}}">
+// Drive the login page's bg effect off the user's saved theme. The
+// sync bootstrap above already set the body class + effect CSS vars so
+// the static-gradient patterns (dots, synapse) paint immediately; this
+// block imports theme.js's canvas implementations for the dynamic
+// patterns (rain, constellations, perlin-flow, petals, sparkles,
+// embers, synapse pulses).
+//
+// theme.js applies the stored look by itself only on the app page, so
+// `applyBgPattern` is called directly here with the pattern the
+// bootstrap already chose.
+try {
+  const tm = await import('/static/js/theme.js?v=20261222v11');
+  const pattern = window.__loginBgPattern;
+  if (pattern && tm.applyBgPattern) tm.applyBgPattern(pattern);
+} catch (e) {
+  console.error('[login-bg] failed:', e);
+}
+</script>
+</body>
+</html>

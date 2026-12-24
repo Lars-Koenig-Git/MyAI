@@ -1,0 +1,189 @@
+{
+  "sherpa_commit": "7e227a529be6c383134a358c5744d0eb1cb5ae1f",
+  "android_api": 26,
+  "ndk_version": "28.2.13676358",
+  "cmake_version": "4.4.5",
+  "ninja_version": "1.13.2.git.kitware.jobserver-pipe-1",
+  "cmake_options": [
+    "-DBUILD_PIPER_PHONMIZE_EXE=OFF",
+    "-DBUILD_PIPER_PHONMIZE_TESTS=OFF",
+    "-DBUILD_SHARED_LIBS=OFF",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_POLICY_DEFAULT_CMP0169=OLD",
+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+    "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
+    "-DSHERPA_ONNX_ENABLE_ASCEND_NPU=OFF",
+    "-DSHERPA_ONNX_ENABLE_AXCL=OFF",
+    "-DSHERPA_ONNX_ENABLE_AXERA=OFF",
+    "-DSHERPA_ONNX_ENABLE_BINARY=OFF",
+    "-DSHERPA_ONNX_ENABLE_CHECK=OFF",
+    "-DSHERPA_ONNX_ENABLE_C_API=OFF",
+    "-DSHERPA_ONNX_ENABLE_DIRECTML=OFF",
+    "-DSHERPA_ONNX_ENABLE_GPU=OFF",
+    "-DSHERPA_ONNX_ENABLE_JNI=ON",
+    "-DSHERPA_ONNX_ENABLE_PORTAUDIO=OFF",
+    "-DSHERPA_ONNX_ENABLE_PYTHON=OFF",
+    "-DSHERPA_ONNX_ENABLE_QNN=OFF",
+    "-DSHERPA_ONNX_ENABLE_RKNN=OFF",
+    "-DSHERPA_ONNX_ENABLE_SANITIZER=OFF",
+    "-DSHERPA_ONNX_ENABLE_SPACEMIT=OFF",
+    "-DSHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION=OFF",
+    "-DSHERPA_ONNX_ENABLE_TESTS=OFF",
+    "-DSHERPA_ONNX_ENABLE_TTS=ON",
+    "-DSHERPA_ONNX_ENABLE_WASM=OFF",
+    "-DSHERPA_ONNX_ENABLE_WASM_ASR=OFF",
+    "-DSHERPA_ONNX_ENABLE_WASM_KWS=OFF",
+    "-DSHERPA_ONNX_ENABLE_WASM_NODEJS=OFF",
+    "-DSHERPA_ONNX_ENABLE_WASM_SPEAKER_DIARIZATION=OFF",
+    "-DSHERPA_ONNX_ENABLE_WASM_SPEECH_ENHANCEMENT=OFF",
+    "-DSHERPA_ONNX_ENABLE_WASM_TTS=OFF",
+    "-DSHERPA_ONNX_ENABLE_WASM_VAD=OFF",
+    "-DSHERPA_ONNX_ENABLE_WASM_VAD_ASR=OFF",
+    "-DSHERPA_ONNX_ENABLE_WEBSOCKET=OFF",
+    "-DSHERPA_ONNX_LINK_LIBSTDCPP_STATICALLY=OFF"
+  ],
+  "source_inputs": {
+    "source": {
+      "file": "sherpa-onnx.tar.gz",
+      "sha256": "42159ca6ceb13a030fbec21ed5a199565a0dd035048ee50700c3f762bc87d6c5",
+      "url": "https://codeload.github.com/k2-fsa/sherpa-onnx/tar.gz/7e227a529be6c383134a358c5744d0eb1cb5ae1f",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    "kaldi_native_fbank": {
+      "file": "kaldi-native-fbank-1.22.3.tar.gz",
+      "sha256": "9176cc66fc7ce1edf85cf355b06e320c57db6297df74277f575183468893cf61",
+      "url": "https://codeload.github.com/csukuangfj/kaldi-native-fbank/tar.gz/refs/tags/v1.22.3",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    "kaldi_decoder": {
+      "file": "kaldi-decoder-0.2.10.tar.gz",
+      "sha256": "a3d602edc1f422acfe663153faf3f0a716305ec1f95b8fcf9d28d301d6827309",
+      "url": "https://codeload.github.com/k2-fsa/kaldi-decoder/tar.gz/refs/tags/v0.2.10",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    "simple-sentencepiece": {
+      "file": "simple-sentencepiece-0.7.tar.gz",
+      "sha256": "1748a822060a35baa9f6609f84efc8eb54dc0e74b9ece3d82367b7119fdc75af",
+      "url": "https://codeload.github.com/pkufool/simple-sentencepiece/tar.gz/refs/tags/v0.7",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    "piper_phonemize": {
+      "file": "piper-phonemize-78a788e0b719013401572d70fef372e77bff8e43.zip",
+      "sha256": "89641a46489a4898754643ce57bda9c9b54b4ca46485fdc02bf0dc84b866645d",
+      "url": "https://codeload.github.com/csukuangfj/piper-phonemize/zip/78a788e0b719013401572d70fef372e77bff8e43",
+      "notices": [
+        "LICENSE.md"
+      ]
+    },
+    "espeak_ng": {
+      "file": "espeak-ng-f6fed6c58b5e0998b8e68c6610125e2d07d595a7.zip",
+      "sha256": "70cbf4050e7a014aae19140b05e57249da4720f56128459fbe3a93beaf971ae6",
+      "url": "https://codeload.github.com/csukuangfj/espeak-ng/zip/f6fed6c58b5e0998b8e68c6610125e2d07d595a7",
+      "notices": [
+        "COPYING",
+        "COPYING.APACHE",
+        "COPYING.BSD2",
+        "COPYING.UCD"
+      ]
+    },
+    "eigen": {
+      "file": "eigen-3.4.0.tar.gz",
+      "sha256": "8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72",
+      "url": "https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz",
+      "notices": [
+        "COPYING.APACHE",
+        "COPYING.BSD",
+        "COPYING.GPL",
+        "COPYING.LGPL",
+        "COPYING.MINPACK",
+        "COPYING.MPL2",
+        "COPYING.README"
+      ]
+    },
+    "kissfft": {
+      "file": "febd4caeed32e33ad8b2e0bb5ea77542c40f18ec.zip",
+      "sha256": "497103e664168ebe39580b757adbe616f6cf85a16572af581ca7bc42d0ab13fd",
+      "url": "https://codeload.github.com/mborgerding/kissfft/zip/febd4caeed32e33ad8b2e0bb5ea77542c40f18ec",
+      "notices": [
+        "COPYING",
+        "LICENSES/BSD-3-Clause",
+        "LICENSES/Unlicense"
+      ]
+    },
+    "kaldifst": {
+      "file": "v1.7.17.tar.gz",
+      "sha256": "c4b701a23a400bda8032586b02c7e0d5e813a765832df60c23e6df9e62b010f4",
+      "url": "https://codeload.github.com/k2-fsa/kaldifst/tar.gz/refs/tags/v1.7.17",
+      "notices": [
+        "LICENSE"
+      ]
+    },
+    "openfst": {
+      "file": "sherpa-onnx-2024-06-19.tar.gz",
+      "sha256": "5c98e82cc509c5618502dde4860b8ea04d843850ed57e6d6b590b644b268853d",
+      "url": "https://codeload.github.com/csukuangfj/openfst/tar.gz/refs/tags/sherpa-onnx-2024-06-19",
+      "notices": [
+        "COPYING",
+        "AUTHORS"
+      ]
+    }
+  },
+  "onnxruntime": {
+    "version": "1.23.2",
+    "embedded_commit_prefix": "a83fc4d58c",
+    "nuget_declared_commit": "a83fc4d58cb48eb68890dd689f94f28288cf2278",
+    "aar_sha256": "82048d1f462218adae4ba76477089ab0ba76093d84f733540066db1a8ba6b827",
+    "aar_url": "https://repo.maven.apache.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.23.2/onnxruntime-android-1.23.2.aar",
+    "nuget_sha256": "25fe172f7fcdf34f2b5b02c8b997f6b88abc282956849d4af4335af23d0c4e4a",
+    "nuget_url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.23.2/microsoft.ml.onnxruntime.1.23.2.nupkg",
+    "nuget_android_aar_byte_equal_to_maven": true,
+    "notices_sha256": {
+      "LICENSE": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+      "ThirdPartyNotices.txt": "e00f828e0a33de591a355ae6606d2625f5758da7d2c844db7821c9dd3e3647b6"
+    }
+  },
+  "outputs": {
+    "x86_64": {
+      "libsherpa-onnx-jni.so": "5a95ae7268a738a8a8ced986872219f7185da077434835f0b54fa58cc32490bc",
+      "libonnxruntime.so": "972c17c056eaae946a415d9efdd8018b729639974df075e495f0092441478fb7"
+    },
+    "arm64-v8a": {
+      "libsherpa-onnx-jni.so": "fe95a2e0e08b5b77bdac1f91e50b1667f39cb900bdef45a2fe61d92361ebb467",
+      "libonnxruntime.so": "e40f09d07dc53726b8bfbf48a7907673b8f86718a057655a62790a39874a7302"
+    }
+  },
+  "notices": {
+    "ONNXRUNTIME-LICENSE": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674",
+    "ONNXRUNTIME-ThirdPartyNotices.txt": "e00f828e0a33de591a355ae6606d2625f5758da7d2c844db7821c9dd3e3647b6",
+    "eigen-COPYING.APACHE": "03379001a7b12a2ec997a25554247d985270b353c10d5bafee9ac8d6519820b7",
+    "eigen-COPYING.BSD": "51928dce36213c5333ba3172e847d735d4c6e9b7ff2722a326c49067155b82eb",
+    "eigen-COPYING.GPL": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "eigen-COPYING.LGPL": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+    "eigen-COPYING.MINPACK": "c87b7f8ee88f6195e91743820c00354833583aef091b72e2d4a49c8e28e798a0",
+    "eigen-COPYING.MPL2": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+    "eigen-COPYING.README": "c83230b770f17ef1386ea1fd3681271dd98aa93646bdbfb5bff3a1b7050fff9d",
+    "espeak_ng-COPYING": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "espeak_ng-COPYING.APACHE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "espeak_ng-COPYING.BSD2": "a8b0c1c7d7af6c0415c068be8cf373799d1a42b0707b79dc4ccfcaf593cd902d",
+    "espeak_ng-COPYING.UCD": "be029c50df83105a810e391778b6edcb522d6cb4b4e142332aca54437a499bf7",
+    "kaldi_decoder-LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "kaldi_native_fbank-LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "kaldifst-LICENSE": "a682d6efd1ee5dee08a8e405c233c2c198ea70ae0718129daa83ab58cfe31c5d",
+    "kissfft-COPYING": "a2840585f8411be8e6826a31ef15ae65c950bd74a2437a73b013398a934ad0c6",
+    "kissfft-LICENSES-BSD-3-Clause": "4d6bcab46f27d6d0c878e8305d4bdcfe040d52bf6656b9771f04c9fb9902c0ed",
+    "kissfft-LICENSES-Unlicense": "c543dab3c100d8741a83b02f397746b1e10fc0046f30b942f308191a68e99407",
+    "openfst-AUTHORS": "42f54b6ea5b32560043f101b33d023971eea4c98982843e0ee3c23e6a9c5ae90",
+    "openfst-COPYING": "9ba732713e5a28a183907aaba134490900bc258310a8fb37a391b47bc1c7f951",
+    "piper_phonemize-LICENSE.md": "13746d509d74e55ea2265fbef204bb7cdbf84a8315b0207e988326cb54387028",
+    "simple-sentencepiece-LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "source-LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+}

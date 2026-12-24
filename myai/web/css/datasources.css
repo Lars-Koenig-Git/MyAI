@@ -1,0 +1,128 @@
+/* Katalog „Datenquellen“ (myaiDataSources.js). Schrift, Ecken und Farben kommen aus tokens.css. */
+
+.myai-ds { display: grid; gap: 14px; font: 400 14px/1.5 var(--font-ui); color: var(--myai-ink); }
+.myai-ds-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.myai-ds-title { margin: 0; font: 600 22px/1.3 var(--font-ui); }
+.myai-ds-back { order: -1; }
+
+.myai-ds button,
+.myai-ds-link {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: none;
+  color: var(--myai-ink);
+  font: 500 13px/1.2 var(--font-ui);
+  cursor: pointer;
+}
+.myai-ds-link { display: inline-flex; align-items: center; border-color: transparent; padding-inline: 4px; text-decoration: underline; }
+.myai-ds button:hover:not(:disabled) { background: var(--myai-hover); }
+.myai-ds button:disabled { opacity: .5; cursor: default; }
+.myai-ds .is-primary,
+.myai-ds-chip.is-on { border-color: var(--myai-violet); background: var(--myai-hover); font-weight: 600; }
+.myai-ds .is-quiet { border-color: transparent; padding-inline: 4px; }
+.myai-ds button:focus-visible,
+.myai-ds-link:focus-visible,
+.myai-ds-input:focus-visible,
+.myai-ds-summary:focus-visible { outline: 2px solid var(--myai-violet); outline-offset: 2px; }
+
+.myai-ds-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--myai-line);
+  border-radius: var(--radius-m);
+  background: var(--myai-surface-raised);
+  color: var(--myai-ink);
+  font: inherit;
+  box-sizing: border-box;
+}
+.myai-ds-input::placeholder { color: var(--myai-muted); }
+
+.myai-ds-chips,
+.myai-ds-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* Die allgemeinen Regeln für „details“ und „summary“ (style.css) gelten hier nicht: kein Rahmen, kein Pfeil davor, keine Farbfläche. */
+.myai-ds details.myai-ds-entry,
+.myai-ds details.myai-ds-entry[open] {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--myai-line);
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+  transition: none;
+}
+.myai-ds details.myai-ds-entry > .myai-ds-body { animation: none; padding: 2px 0 18px; font-size: 14px; }
+.myai-ds details.myai-ds-entry > .myai-ds-summary,
+.myai-ds details.myai-ds-entry > .myai-ds-summary:hover {
+  display: grid;
+  background: none;
+  border: 0;
+  color: var(--myai-ink);
+  font: 400 14px/1.5 var(--font-ui);
+  user-select: auto;
+}
+.myai-ds details.myai-ds-entry > .myai-ds-summary::before { content: none; }
+
+.myai-ds-theme { margin: 22px 0 4px; font: 500 13px/1.4 var(--font-ui); color: var(--myai-muted); }
+.myai-ds-summary {
+  grid-template-columns: minmax(0, 1fr) 104px 128px 14px;
+  gap: 2px 14px;
+  align-items: center;
+  padding: 12px 0;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+.myai-ds-summary::-webkit-details-marker { display: none; }
+.myai-ds-summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid var(--myai-muted);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+  justify-self: center;
+}
+.myai-ds details.myai-ds-entry[open] > .myai-ds-summary::after { transform: rotate(-135deg); }
+.myai-ds-what { display: grid; min-width: 0; }
+.myai-ds-name { font-weight: 600; }
+.myai-ds-gives,
+.myai-ds-cost,
+.myai-ds-note,
+.myai-ds-status { font-size: 13px; color: var(--myai-muted); }
+.myai-ds-what > span,
+.myai-ds-facts dd { overflow-wrap: anywhere; }
+.myai-ds-state { font-size: 13px; }
+.myai-ds-state.is-ok { color: var(--myai-success); font-weight: 600; }
+.myai-ds-state.is-error { color: var(--myai-danger); font-weight: 600; }
+
+.myai-ds-body { display: grid; gap: 12px; padding: 2px 0 18px; }
+.myai-ds-reason { margin: 0; padding: 10px 12px; border-left: 3px solid var(--myai-muted-strong); background: var(--myai-surface-inset); font-weight: 600; }
+.myai-ds-facts { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 13px; }
+.myai-ds-facts dt { color: var(--myai-muted); }
+.myai-ds-facts dd { margin: 0; }
+.myai-ds-steps { margin: 0; padding-left: 20px; font-size: 13px; }
+.myai-ds-steps li { font-size: inherit; }
+.myai-ds-note,
+.myai-ds-status { margin: 0; }
+.myai-ds-status[data-state="error"] { color: var(--myai-danger); }
+.myai-ds-form { display: grid; gap: 10px; }
+.myai-ds-field { display: grid; gap: 4px; font-size: 13px; color: var(--myai-muted); }
+.myai-ds-empty { margin: 22px 0 4px; color: var(--myai-muted); }
+
+@media (max-width: 520px) {
+  .myai-ds-summary { grid-template-columns: auto auto minmax(0, 1fr) 14px; }
+  .myai-ds-what { grid-column: 1 / 4; }
+  .myai-ds-summary::after { grid-column: 4; grid-row: 1; }
+  .myai-ds-cost { grid-column: 1; grid-row: 2; }
+  .myai-ds-state { grid-column: 2; grid-row: 2; }
+}
+
+/* Mehrere Felder und der Höchstbetrag im Monat (Dienste, die Geld kosten) */
+.myai-ds-limit { display: grid; gap: 8px; justify-items: start; }
+.myai-ds-limit .myai-ds-field { width: min(100%, 220px); }

@@ -1,0 +1,3 @@
+# Desktop SQLCipher wheels verified for the existing Python versions.
+sqlcipher3==0.6.5 ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.13" --hash=sha256:117363b0b758be8c585fa91b3e181e2d4727174fad71d877ba45509ab1feb1a8
+sqlcipher3==0.6.5 ; sys_platform == "win32" and platform_machine == "AMD64" and python_version == "3.14" --hash=sha256:3e59cf9a4b197e82e96de0f88ae402e9c19c61f649d2f581eb8fbbb42e08a9ef

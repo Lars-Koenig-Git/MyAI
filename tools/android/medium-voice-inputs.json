@@ -1,0 +1,22 @@
+{
+  "format": "myai-android-medium-voice-v1",
+  "source": "https://huggingface.co/rhasspy/piper-voices/tree/cf910fb59f1d79ab3b625a63993a108751c6c25d/de/de_DE/thorsten/medium",
+  "repository_readme": "https://huggingface.co/rhasspy/piper-voices/resolve/cf910fb59f1d79ab3b625a63993a108751c6c25d/README.md",
+  "onnx_version": "1.19.1",
+  "model": "de_DE-thorsten-medium.onnx",
+  "card": "MODEL_CARD",
+  "output_model": "medium.onnx",
+  "inputs": {
+    "de_DE-thorsten-medium.onnx": "fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f",
+    "de_DE-thorsten-medium.onnx.json": "cf245c91668e74cb6716f38647ae3d6d9bac42965872596f65f9ab2b7d7221ed",
+    "MODEL_CARD": "c638118fb06eb07d59e60270097c250cf2de81a037320a8a6306fec652ad13b0",
+    "UPSTREAM-README.md": "33e93643fce5180886300f9f0070eeeab8af148efb8e84361f8904def80fd9fb"
+  },
+  "outputs": {
+    "medium.onnx": "9c2d2af1ce33512f5e5786d160bcd00f5455d23780e9487fee4c8cc883c132b1",
+    "tokens.txt": "e8a50ae0c75612d18cfcf3f90800dca79f961e3ed97f9574f3535194469187fd",
+    "MODEL_CARD": "c638118fb06eb07d59e60270097c250cf2de81a037320a8a6306fec652ad13b0",
+    "UPSTREAM-README.md": "33e93643fce5180886300f9f0070eeeab8af148efb8e84361f8904def80fd9fb",
+    "piper-settings.json": "01c3646ea96ac80c551463cf9f0e7dc680249df8c8ae3774f257a2e95ab4d862"
+  }
+}

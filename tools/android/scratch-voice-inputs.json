@@ -1,0 +1,15 @@
+{
+  "format": "myai-android-scratch-voice-v1",
+  "source": "https://huggingface.co/Thorsten-Voice/Piper-Scratch/tree/d3a970797980dbc61b50bba8852a1728426d46bc",
+  "onnx_version": "1.19.1",
+  "inputs": {
+    "de_DE-thorsten_scratch-medium.onnx": "96704e8b515096e84662182599e6c955eb3c5a10341b15619c18eff92ef83f75",
+    "de_DE-thorsten_scratch-medium.onnx.json": "d5909431612ff35daa899ed89c26fffa0de037a64559a9e4aecd80c7fddb9c41",
+    "README.md": "4aeee3d769e5172922f6edba9c299b4b12cb9064bb617ba134a0c34e27e1e01b"
+  },
+  "outputs": {
+    "voice.onnx": "6c06594ee76547ab258cc60446e7de38c5cc4704ac31fb669fe8520032f65fb6",
+    "tokens.txt": "e8a50ae0c75612d18cfcf3f90800dca79f961e3ed97f9574f3535194469187fd",
+    "MODEL_CARD": "4aeee3d769e5172922f6edba9c299b4b12cb9064bb617ba134a0c34e27e1e01b"
+  }
+}
